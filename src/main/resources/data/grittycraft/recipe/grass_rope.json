@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:workbench",
+  "pattern": [
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "grittycraft:grass_fiber"
+    }
+  },
+  "result": {
+    "id": "grittycraft:grass_rope",
+    "count": 1
+  },
+  "time": 60
+}

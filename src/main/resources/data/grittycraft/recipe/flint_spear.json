@@ -1,0 +1,28 @@
+{
+  "type": "grittycraft:workbench",
+  "pattern": [
+    "B",
+    "S"
+  ],
+  "key": {
+    "B": {
+      "item": "grittycraft:spear_blade"
+    },
+    "S": {
+      "item": "grittycraft:branch"
+    }
+  },
+  "result": {
+    "id": "grittycraft:flint_spear",
+    "count": 1
+  },
+  "time": 100,
+  "extras": [
+    {
+      "ingredient": {
+        "item": "grittycraft:grass_rope"
+      },
+      "count": 1
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 package com.grittycraft;
 
+import com.grittycraft.registry.GrittyBlockEntities;
+import com.grittycraft.registry.GrittyBlocks;
+import com.grittycraft.registry.GrittyCreativeTabs;
+import com.grittycraft.registry.GrittyItems;
+import com.grittycraft.registry.GrittyMenus;
+import com.grittycraft.registry.GrittyRecipes;
 import com.mojang.logging.LogUtils;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -11,6 +18,18 @@ public class GrittyCraft {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GrittyCraft(FMLJavaModLoadingContext context) {
+        IEventBus modEventBus = context.getModEventBus();
+
+        GrittyBlocks.BLOCKS.register(modEventBus);
+        GrittyItems.ITEMS.register(modEventBus);
+        GrittyBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        GrittyMenus.MENUS.register(modEventBus);
+        GrittyRecipes.SERIALIZERS.register(modEventBus);
+        GrittyRecipes.TYPES.register(modEventBus);
+        GrittyCreativeTabs.TABS.register(modEventBus);
+
+        GrittyEvents.register(modEventBus);
+
         LOGGER.info("GrittyCraft initialized");
     }
 }

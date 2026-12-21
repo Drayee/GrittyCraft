@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "grittycraft:block/dirt_workbench_side",
+    "down": "grittycraft:block/dirt_workbench_side",
+    "up": "grittycraft:block/dirt_workbench_top",
+    "north": "grittycraft:block/dirt_workbench_side",
+    "south": "grittycraft:block/dirt_workbench_side",
+    "west": "grittycraft:block/dirt_workbench_side",
+    "east": "grittycraft:block/dirt_workbench_side"
+  }
+}

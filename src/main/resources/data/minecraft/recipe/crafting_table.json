@@ -1,0 +1,12 @@
+{
+  "forge:condition": {
+    "type": "forge:false"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [],
+  "result": {
+    "count": 1,
+    "id": "minecraft:air"
+  }
+}

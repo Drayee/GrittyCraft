@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "minecraft:cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:stone_bricks",
+    "minecraft:smooth_stone",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone"
+  ]
+}
