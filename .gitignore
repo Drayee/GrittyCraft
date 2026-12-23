@@ -23,6 +23,7 @@ run
 run-data
 *.log
 .mcdata
+.gradle-home
 
 # Files from Forge MDK
 forge_README.txt
