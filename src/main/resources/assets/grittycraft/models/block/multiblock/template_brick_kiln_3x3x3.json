@@ -1,0 +1,509 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#brick",
+    "brick": "grittycraft:block/multiblock/kiln_brick",
+    "iron": "grittycraft:block/multiblock/iron_strap",
+    "ember": "grittycraft:block/multiblock/fire_ember",
+    "grate": "grittycraft:block/multiblock/iron_grate",
+    "stone": "minecraft:block/stone_bricks"
+  },
+  "elements": [
+    {
+      "name": "base_plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "iron_band_lower",
+      "from": [
+        -0.15,
+        2.2,
+        -0.15
+      ],
+      "to": [
+        16.15,
+        3.3,
+        16.15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "body_left",
+      "from": [
+        0.8,
+        3.3,
+        0.8
+      ],
+      "to": [
+        5.8,
+        10,
+        15.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "body_right",
+      "from": [
+        10.2,
+        3.3,
+        0.8
+      ],
+      "to": [
+        15.2,
+        10,
+        15.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "body_back",
+      "from": [
+        5.8,
+        3.3,
+        5.5
+      ],
+      "to": [
+        10.2,
+        10,
+        15.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "firebox_core",
+      "from": [
+        5.8,
+        3.5,
+        2.4
+      ],
+      "to": [
+        10.2,
+        8.2,
+        5.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ember"
+        },
+        "up": {
+          "texture": "#ember"
+        },
+        "north": {
+          "texture": "#ember"
+        },
+        "south": {
+          "texture": "#ember"
+        },
+        "west": {
+          "texture": "#ember"
+        },
+        "east": {
+          "texture": "#ember"
+        }
+      }
+    },
+    {
+      "name": "firebox_ledge",
+      "from": [
+        4.8,
+        2.9,
+        0.1
+      ],
+      "to": [
+        11.2,
+        3.8,
+        2.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "arch_lintel",
+      "from": [
+        5.8,
+        8.2,
+        0.8
+      ],
+      "to": [
+        10.2,
+        10,
+        5.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "corner_nw",
+      "from": [
+        0.6,
+        3.3,
+        0.6
+      ],
+      "to": [
+        2.1,
+        10.2,
+        2.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "corner_ne",
+      "from": [
+        13.9,
+        3.3,
+        0.6
+      ],
+      "to": [
+        15.4,
+        10.2,
+        2.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "corner_sw",
+      "from": [
+        0.6,
+        3.3,
+        13.9
+      ],
+      "to": [
+        2.1,
+        10.2,
+        15.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "corner_se",
+      "from": [
+        13.9,
+        3.3,
+        13.9
+      ],
+      "to": [
+        15.4,
+        10.2,
+        15.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "side_grate_east",
+      "from": [
+        15.1,
+        4.2,
+        5.8
+      ],
+      "to": [
+        15.4,
+        7.6,
+        10.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#grate"
+        },
+        "up": {
+          "texture": "#grate"
+        },
+        "north": {
+          "texture": "#grate"
+        },
+        "south": {
+          "texture": "#grate"
+        },
+        "west": {
+          "texture": "#grate"
+        },
+        "east": {
+          "texture": "#grate"
+        }
+      }
+    },
+    {
+      "name": "step_tier_mid",
+      "from": [
+        2.2,
+        10,
+        2.2
+      ],
+      "to": [
+        13.8,
+        12.6,
+        13.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "chimney_flue",
+      "from": [
+        5.6,
+        12.6,
+        5.6
+      ],
+      "to": [
+        10.4,
+        16,
+        10.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    }
+  ]
+}

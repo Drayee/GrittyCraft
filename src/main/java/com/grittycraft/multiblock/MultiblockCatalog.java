@@ -1,0 +1,84 @@
+package com.grittycraft.multiblock;
+
+import com.grittycraft.registry.GrittyBlocks;
+import com.grittycraft.registry.GrittyItems;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Registers all multiblock structural blocks, ports, hatches, controllers,
+ * and 4 showcase/blueprint blocks referencing assets/grittycraft/models/block/multiblock/*.json.
+ */
+public final class MultiblockCatalog {
+    private static final List<RegistryObject<Item>> ALL_ITEMS = new ArrayList<>();
+
+    // --- 4 Multiblock assembly / blueprint blocks ---
+    public static final RegistryObject<Block> BRICK_KILN = reg("brick_kiln", MapColor.COLOR_RED, SoundType.STONE, 3.5F, true);
+    public static final RegistryObject<Block> OBSIDIAN_BASALT_FURNACE = reg("obsidian_basalt_furnace", MapColor.COLOR_BLACK, SoundType.BASALT, 5.0F, true);
+    public static final RegistryObject<Block> BLAST_FURNACE_ASSEMBLY = reg("blast_furnace_assembly", MapColor.TERRACOTTA_ORANGE, SoundType.STONE, 4.5F, true);
+    public static final RegistryObject<Block> ADV_BLAST_FURNACE_ASSEMBLY = reg("adv_blast_furnace_assembly", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F, true);
+
+    // --- 9 Casings & structural blocks ---
+    public static final RegistryObject<Block> KILN_BRICK = reg("kiln_brick", MapColor.COLOR_RED, SoundType.STONE, 3.0F, false);
+    public static final RegistryObject<Block> REFRACTORY_BRICK = reg("refractory_brick", MapColor.TERRACOTTA_ORANGE, SoundType.STONE, 4.0F, false);
+    public static final RegistryObject<Block> ADVANCED_REFRACTORY_LINING = reg("advanced_refractory_lining", MapColor.COLOR_GRAY, SoundType.STONE, 5.0F, false);
+    public static final RegistryObject<Block> OBSIDIAN_WALL = reg("obsidian_wall", MapColor.COLOR_BLACK, SoundType.STONE, 8.0F, false);
+    public static final RegistryObject<Block> BASALT_CROWN = reg("basalt_crown", MapColor.COLOR_BLACK, SoundType.BASALT, 4.5F, false);
+    public static final RegistryObject<Block> STAINLESS_CASING = reg("stainless_casing", MapColor.METAL, SoundType.METAL, 5.0F, false);
+    public static final RegistryObject<Block> DARK_FRAME = reg("dark_frame", MapColor.COLOR_GRAY, SoundType.METAL, 4.5F, false);
+    public static final RegistryObject<Block> IRON_STRAP = reg("iron_strap", MapColor.METAL, SoundType.METAL, 4.0F, false);
+    public static final RegistryObject<Block> IRON_GRATE = reg("iron_grate", MapColor.METAL, SoundType.METAL, 3.5F, true);
+
+    // --- 9 Functional ports, hatches, & advanced controller ---
+    public static final RegistryObject<Block> ADVANCED_BLAST_FURNACE_CONTROLLER = reg("advanced_blast_furnace_controller", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F, false);
+    public static final RegistryObject<Block> COPPER_PIPE = reg("copper_pipe", MapColor.COLOR_ORANGE, SoundType.COPPER, 3.5F, true);
+    public static final RegistryObject<Block> GRAPHITE_ELECTRODE_MOUNT = reg("graphite_electrode_mount", MapColor.COLOR_BLACK, SoundType.METAL, 4.5F, false);
+    public static final RegistryObject<Block> HV_POWER_PORT = reg("hv_power_port", MapColor.COLOR_YELLOW, SoundType.METAL, 5.0F, false);
+    public static final RegistryObject<Block> ITEM_INPUT_HATCH = reg("item_input_hatch", MapColor.METAL, SoundType.METAL, 4.0F, false);
+    public static final RegistryObject<Block> ITEM_OUTPUT_HATCH = reg("item_output_hatch", MapColor.METAL, SoundType.METAL, 4.0F, false);
+    public static final RegistryObject<Block> TAP_HOLE = reg("tap_hole", MapColor.COLOR_ORANGE, SoundType.STONE, 4.0F, false);
+    public static final RegistryObject<Block> TUYERE_PORT = reg("tuyere_port", MapColor.COLOR_GRAY, SoundType.METAL, 4.0F, false);
+    public static final RegistryObject<Block> FIRE_EMBER = reg("fire_ember", MapColor.COLOR_ORANGE, SoundType.STONE, 2.5F, false);
+
+    private MultiblockCatalog() {
+    }
+
+    public static void init() {
+        // Trigger static initialization.
+    }
+
+    public static List<RegistryObject<Item>> allItems() {
+        return Collections.unmodifiableList(ALL_ITEMS);
+    }
+
+    private static RegistryObject<Block> reg(String name, MapColor color, SoundType sound, float strength, boolean noOcclusion) {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> {
+                    BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
+                            .mapColor(color)
+                            .sound(sound)
+                            .strength(strength);
+                    if (noOcclusion) {
+                        props = props.noOcclusion();
+                    }
+                    if ("fire_ember".equals(name)) {
+                        props = props.lightLevel(state -> 12);
+                    }
+                    return new Block(props);
+                }
+        );
+        RegistryObject<Item> item = GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ALL_ITEMS.add(item);
+        return block;
+    }
+}

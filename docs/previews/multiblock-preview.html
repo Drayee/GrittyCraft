@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GrittyCraft 多方块素材与结构预览（砖炉 / 高炉 / 高级高炉）</title>
+<style>
+  body { background:#16181d; color:#e6e8ec; font-family:system-ui,sans-serif; margin:0; padding:24px; }
+  h1 { font-size:19px; margin:0 0 6px; }
+  h2 { font-size:15px; margin:20px 0 10px; color:#d9b382; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
+  .card { background:#22262e; border:1px solid #353b47; border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; }
+  .card img { width:64px; height:64px; image-rendering:pixelated; border:1px solid #434a59; border-radius:4px; }
+  .name { font-size:13px; font-weight:600; }
+  .tier { font-size:10px; color:#7ca8c4; border:1px solid #3f586b; padding:1px 6px; border-radius:3px; }
+  .desc { font-size:11px; color:#9aa3b2; }
+  .swatches { display:flex; gap:4px; margin-top:2px; }
+  .swatches span { width:14px; height:9px; border-radius:2px; border:1px solid #111; }
+  .iso-wrap { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:8px; }
+  .iso-card { background:#22262e; border:1px solid #353b47; border-radius:10px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  canvas { background:#181b21; border-radius:6px; border:1px solid #323845; }
+  .ctrl { display:flex; gap:12px; align-items:center; font-size:12px; color:#b8c0cc; background:#22262e; padding:10px 14px; border-radius:8px; width:fit-content; margin-bottom:12px; }
+</style>
+</head>
+<body>
+  <h1>GrittyCraft 多方块素材与非完整结构预览</h1>
+  <div class="hint">包含 12 张单方块 16×16 贴图 + 3 个成型后的非完整多方块等轴测结构（<code>3×3×3</code> 砖炉 / <code>3×3×4</code> 高炉 / <code>3×3×5</code> 高级高炉）</div>
+
+  <h2>一、成型多方块结构（可拖动滑块切层查看内部结构）</h2>
+  <div class="ctrl">
+    <label>显示高度切层：<input type="range" id="slice" min="1" max="5" value="5" /> <span id="slice-v">全部 (5 层)</span></label>
+  </div>
+  <div class="iso-wrap">
+    <div class="iso-card"><canvas id="c1" width="300" height="270"></canvas><div class="name">XX 砖炉（3×3×3 非完整）</div><div class="desc">阶梯炉身 + 拱形火口 + 顶部烟道</div></div>
+    <div class="iso-card"><canvas id="c2" width="300" height="290"></canvas><div class="name">多方块高炉（3×3×4 非完整）</div><div class="desc">出料口 + 控制器 + 左右鼓风口 + 渐收炉喉</div></div>
+    <div class="iso-card"><canvas id="c3" width="300" height="310"></canvas><div class="name">高级高炉（3×3×5 非完整）</div><div class="desc">高压接口 + 输出/输入仓 + 高级控制器 + 3 根石墨电极</div></div>
+  </div>
+
+  <h2>二、全部 12 个多方块单方块贴图（16×16 像素放大）</h2>
+  <div class="grid"><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nGM8U5f8nwEHmHDoIkOkliwuaYbl1x4zsDAQAJ+/fccrz/L6w2e8Cr78+IlXnjHGwQSnF4gBLJYiPHDO8TdfGArs9BnwhQmyerABj1+9RfCY2AnaiKIeZAADGiAUJtQPg0gC8UwwHXwmEM8E08EXAvFMSJ7lwAv8gUZIngXmx503nzC8+/ufQYiZkcFdXQbMB9HIAORnxu/fGSxkRREGwPxoJSvMsOXBG4afv3+D/Q3iY/O/NDsTw47rD8FsbWEezDAwlRKE+/vow9cM1vIQ20BsBnYOuEYYoDgdAAA5DmeWlVovuwAAAABJRU5ErkJggg==" />
+              <div class="name">XX砖炉块</div>
+              <div class="tier">3×3×3 砖炉</div>
+              <div class="desc">砌筑主材，带轻微烟熏质感</div>
+              <div class="swatches"><span style="background:#CC7E63"></span><span style="background:#A86048"></span><span style="background:#783E2D"></span><span style="background:#5C4034"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAlElEQVR4nGN8dnzOfwYcoGPiQobUKA9c0gyzl+1gYGEgAL59+YJXnuXd23d4FXz9+g2vPGNehC1OLxADWDzs9OGcHYcuMlTkxzPgCxNk9WADnj19RpKN6OpZ0BUQChOqhwHj5U2t//HFM8F08I1APBNMB18JxDPN0wEjchgQ42eMdIDuR0J+xkgH6H4k5Gd0QHEYAAC5glH/wN7rtgAAAABJRU5ErkJggg==" />
+              <div class="name">耐火砖</div>
+              <div class="tier">3×3×4 高炉</div>
+              <div class="desc">高铝暖米色耐火砌体</div>
+              <div class="swatches"><span style="background:#E6C79C"></span><span style="background:#C9A679"></span><span style="background:#9C7B52"></span><span style="background:#6E583D"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJ0lEQVR4nGNs7Z7yn4ECwAIijh4+QJkBIFAZpMyADmav3sfgZ6fNgA3MO/qF4c7tWwgDQIqxgU2HrmIVZ2CWB1MsML67pQbD5B1PGYgBuR7SDEtPfQezmWCCT5+/hCtYyPcNQ5NUjQUDNrVM2GyI/8SFIfas5QRW17DAGFcevGdgYOAFs4/bPcGq2PKQDEItMx+qASnBdgxl885DOBGGWA1gOPQarrZjw0NUA759/YqwKQuiEBdAVssEY3z59gNDYXJaNhijA2S1LKjxDQkDGJg7aypWF4DVoqcDCVEhBgaGd2Dax06HYcuhK2AaGcxZe4iBg52Nwd5IAzMdOBkrgulfv36B/Qjig2hkDAIqktwMmw5cghvKCMqNVMlMoIxBClBRVQPrAQDURXPgGxwoKAAAAABJRU5ErkJggg==" />
+              <div class="name">高炉控制器</div>
+              <div class="tier">3×3×4 高炉</div>
+              <div class="desc">铁框炉门观测缝+状态指示</div>
+              <div class="swatches"><span style="background:#858B94"></span><span style="background:#383C42"></span><span style="background:#FF7A26"></span><span style="background:#FFD257"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXUlEQVR4nGO8v2fifwYcoGXyMobMSHdc0gzTl+9kYGEgAL59+4pXnuXtu/d4FXz59h2vPGOyvzlWL3Crojr96+2d2A1Y15sKN2DroUsMNblRDP073oL5d27fBNMqqupwQ7zt9FC98Oz5SxQBdM0w9rs3r0HuYjBEU8+CzdkwzacO7wXTolIyYJqfX4hhyfEvDDGWPAgDzt9GmMitiqkZBF4/ewI25OPHd2BDkPWwIMfzojMMRAGYHlA6YALFMwwjBxjM2eheAAFk9SzI8eyh8J1hxwMRaIChGgLTXBepgZI2GLGlg6tvuME0yM/ImrVFMFMl45kVdWAD1u89z/Di1SsGCTExhkBnQ4acyUdQFE7JtQH7mZ2Dk8HFTBUuzgLzi7ulGsPCja8Yfv/+BfZfV7IhigEwdVqyfAzr9pwDsy20pVHDAAQcTJThftx57AaDu5UGnA0DII14w4AUAACgWqVYKzn+CAAAAABJRU5ErkJggg==" />
+              <div class="name">鼓风口</div>
+              <div class="tier">3×3×4 高炉</div>
+              <div class="desc">铸铁八角进风喷嘴</div>
+              <div class="swatches"><span style="background:#6E747E"></span><span style="background:#4A4F57"></span><span style="background:#292C30"></span><span style="background:#141214"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABFklEQVR4nGO8ua37PwMO0Dp1FUN6mCMuaYaZq/YzsDAQAF+/fMErz/L23Xv8Bnz7gVeeMc7bFKcXiAEs3jZacM7WI9cYqrPDGPCFCbJ6sAHPnr9EEciZdASPfVIM6OqZGCgELOfvvsUqcf3sURS+prE1mEZXz4Iezw3Lb+K1EVk9OB18xRPPjyPZwLTs8l9wMXT1LHjjOcWWgWHXdQYGhmcIA9DUs6w/cBlNlxScJeu8F8NMdPWMRxeWgRPSpoOXGZ6/fMPw/K8Ug/iPh1gd9JJDnkGZ+y2Do4kykhegfnI2VmRYsu0NXCEuoC7Nw7Bh/0Uw20xDAjMMspyF4ew9p+4wuJipwNmfv31nYGAQBmuEe4HSvAAAy+BsmhHVtnQAAAAASUVORK5CYII=" />
+              <div class="name">出料口</div>
+              <div class="tier">3×3×4 高炉</div>
+              <div class="desc">下部熔融铁水排渣槽口</div>
+              <div class="swatches"><span style="background:#45484F"></span><span style="background:#1C1514"></span><span style="background:#FF6E1A"></span><span style="background:#FFD257"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtklEQVR4nGO8dv/FfwYKAAuIuHT5KpgjLCwEl3j79h2c/enTJzibj48Pzt64YSMDE0yjiZEBw7y588EaYZpBGmGaQRpBGKQJpBYGGEFeePrsOVE2ogOQYSzIziVWI0YYfCJRI3JYsZCrEeZqFmI044odFBdgA8REKwu5GmGuZiFXI4oLhMnQiOGFt2QkJBAAJ2WQZlDyBKUs9KSLDrAm5SNHjxNtIwjAvAzKO2Av7N+3n6AmXAAAOt1v/IlskaQAAAAASUVORK5CYII=" />
+              <div class="name">不锈钢工业外壳</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">拉丝斜向金属光泽+铆钉</div>
+              <div class="swatches"><span style="background:#D6DFE8"></span><span style="background:#A8B2BD"></span><span style="background:#59626E"></span><span style="background:#383F47"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4nGPMyyz+z4ADyDDeZ7jwhgeXNIOByBcGFgYC4OvXL7glRRgYWD5+/IhTXkaAgeHnz594jGdnYNEWeIfXBU5q7HjlWfbeRNjgrM7O8OS/Im4XMd5nQFYPNuD1m9cInroMAyGAoh5kAAMaIBQm6ICxKysIZzQSA1gIxTPBdPCVQDwTTAc/CcQzwXTgRCCeCaaDC0h+JMbPGOkAxY9E+BkjHaD6kbCf0QHF6QAAVQ5QliDn5wsAAAAASUVORK5CYII=" />
+              <div class="name">高级耐火内衬砖</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">致密镁碳暗砖+暖陶缝线</div>
+              <div class="swatches"><span style="background:#6E6973"></span><span style="background:#4F4B52"></span><span style="background:#322F36"></span><span style="background:#8A6A52"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/klEQVR4nGM8fvHOfwYKAAuIOH78OJgjISEBl3jx4gWc/eXLFzibh4cHzt63ZzcDE0yjn48Xw7Ili8EaYZpBGmGaQRpBGKQJpBbFBSDg4eoMpm9cvcRACIDUZuUXg9lM6M4lFbCg+9GyoR+vhuMNhSjhxYJLASEAczULesiGb+jAULwyoAKnQSykKEYGMG+zoEvcLuLAqkG17wcKH+ZqFkIKCQEm9BR4RBERHuhAb3s2dgMYkIDNfUSUooNLnlMxxMBeAEXJjt17GQoKChnMLCzBEsgxgwxASXnChH6GTVu2gfmMoNy4e/duuAJcGpEBzMugvAN2wakTkNxIDgAAmRNca8G9DcQAAAAASUVORK5CYII=" />
+              <div class="name">高级高炉控制器</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">不锈钢机箱+数显温控条</div>
+              <div class="swatches"><span style="background:#C7D1DC"></span><span style="background:#242930"></span><span style="background:#5DA9BF"></span><span style="background:#FF9B38"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA80lEQVR4nGM8cenOfwYKAAuIOH36DJgjJiYGl3j16hWc/fnzZzibl5cXzt61YxvEAJDG6sIMsOChKRxg2q79Byo/B5W/9mkVmGYEeeHhw0dE2YgO4C54BdUM0rhp3Rq8fo6OT8QMg89INoKAopIKVs33793BCCsmZKfCnNvjxIKVRtYMczUTNn8+unEbKw3TiBxeTNicuu/cPaw0DIC8DPM2EzYDnIyUsNIwzciuZkHWCPPfpGeKWGls3mVB1oge2sQAFhgDFjCgeCY2IcENAGme2F4HFsCVdPEm5X379hNtIwjAvLxk0QKIC44fPUych7EAACGWge7d0lfeAAAAAElFTkSuQmCC" />
+              <div class="name">高压电力接口</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">高压警示条+三相铜端子</div>
+              <div class="swatches"><span style="background:#E6B82E"></span><span style="background:#59606B"></span><span style="background:#E5A26F"></span><span style="background:#C77A4A"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKElEQVR4nGPccejMfwYKAAuIOH7sBJgjISEBl3jx4gWc/fXrFzibm5sHzj58cB8DE0xjbEwkw+qVy8AaYZpBGmGaQRpBGKQJpBYGGEFeuH/vAVYbC1Wfg+lZz1SxOh/ughdYbIRpBoE0qds4w4AJm1Nhmt26j4AxCLAdmALXBPIyLLyYkAMHhGG2wTSCgGHparghMI0wVzMhhyw2za9fQVwz8fwnMP1uRQ1KeLHg9BySZnSAHK1MyBKw0N5VaoOhOd+QD0y/N02AexnDAAkJCYZN/2wZFizbCdeArhkWVihekEBPgQ454ABDNuSXQw4DNxbvMCFrRE4PMKfCNOMC8IQESp6glIWcHkAa0TVjTcp7du+BCyD7DxeAeRmUd8BhcO7MKYKacAEAQe2gVTC7yh4AAAAASUVORK5CYII=" />
+              <div class="name">石墨电极座</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">铜夹环固定高密石墨柱</div>
+              <div class="swatches"><span style="background:#B8C2CC"></span><span style="background:#E5A26F"></span><span style="background:#2B2D33"></span><span style="background:#16171A"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+0lEQVR4nGM8d/3BfwYKAAuIOHf+EpgjKioMl3j9+i2c/enTJzibj48Pzt66ZRMDE0yjg501w4L588EaYZpBGmGaQRpBGKQJpBYGGEFeePzkKVE2ogOQYSzIzgVpXLVsMV4/p2Rko/CZ0J26w/cNTs0wOZCXYeHFhOxUEL556zVWQ0BiIDmYRpirmdD9mX9TE8MQmGaQHHIggwALNqeCFE5kuM6wwxfCh2nGFsgsuPwLMwTGRtcMczULsibkhISuEVe0smDTSApggTFgAQOKZ2ITEgiAYwGkGZQ8QSkLPemiA6xJ+cDBI0TbCAIwL4PyDtgLhw8dIKgJFwAAc/mPabtKBhgAAAAASUVORK5CYII=" />
+              <div class="name">物料输入仓</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">工业橙向下投料仓门</div>
+              <div class="swatches"><span style="background:#CED7E0"></span><span style="background:#383E47"></span><span style="background:#F08B33"></span><span style="background:#C9651E"></span></div>
+            </div><div class="card">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8klEQVR4nGM8d/3BfwYKAAuIOHf+EpgjKioMl3j9+i2c/enTJzibj48Pzt66ZRMDE0yjg501w4L588EaYZpBGmGaQRpBGKQJpBYGGEFeePzkKVE2ogOQYSzIzgVpXLVsMV4/p2RkY4bBJyQbiQHIYcWCz6khM5aA6TUZMRiaYa5mwqf54uUrYAwzCKYRObyYsDkRpvn21A4wRjcEOXaY8GmGAWRDkKMVwwBRUWEMzeiGwNIDihdERYXhgYNNM7Ih6IAFOXBAABTPxCYkuAtAmkHJE5Sy0JMuOsCalA8cPEK0jSAA8y4o74C9cPjQAYKacAEA/qeYnbfu83wAAAAASUVORK5CYII=" />
+              <div class="name">输出仓</div>
+              <div class="tier">3×3×5 高级高炉</div>
+              <div class="desc">工业青色排料闸门</div>
+              <div class="swatches"><span style="background:#CED7E0"></span><span style="background:#383E47"></span><span style="background:#8CD6EB"></span><span style="background:#5DA9BF"></span></div>
+            </div></div>
+
+<script>
+const C = {
+  kiln: ['#C4785E','#A86048','#783E2D'],
+  refr: ['#E0BF93','#C9A679','#9C7B52'],
+  ctrl: ['#858B94','#4A4E54','#26292E'],
+  glow: ['#FFD257','#FF7A26','#CC4A14'],
+  tuy:  ['#6E747E','#4A4F57','#292C30'],
+  tap:  ['#5C5F66','#3D4047','#1F1A18'],
+  steel:['#CFD8E2','#A8B2BD','#6A737E'],
+  advr: ['#6E6973','#4F4B52','#322F36'],
+  actrl:['#5DA9BF','#383E47','#20252C'],
+  hv:   ['#E6B82E','#59606B','#323740'],
+  elec: ['#383B42','#2B2D33','#16171A'],
+  cu:   ['#E5A26F','#C77A4A','#854828'],
+  inp:  ['#F08B33','#59606B','#323740'],
+  out:  ['#5DA9BF','#59606B','#323740'],
+};
+
+function drawBox(ctx, ox, oy, x, y, z, w, h, d, col, s=16) {
+  const iso = (X, Y, Z) => [ox + (X - Z) * s * 0.866, oy + (X + Z) * s * 0.45 - Y * s];
+  const p = (X,Y,Z) => iso(X,Y,Z);
+  // Top
+  ctx.fillStyle = col[0]; ctx.beginPath();
+  [p(x,y+h,z), p(x+w,y+h,z), p(x+w,y+h,z+d), p(x,y+h,z+d)].forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));
+  ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(0,0,0,0.35)'; ctx.lineWidth=1; ctx.stroke();
+  // Front-left (Z = z+d)
+  ctx.fillStyle = col[1]; ctx.beginPath();
+  [p(x,y,z+d), p(x+w,y,z+d), p(x+w,y+h,z+d), p(x,y+h,z+d)].forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Front-right (X = x+w)
+  ctx.fillStyle = col[2]; ctx.beginPath();
+  [p(x+w,y,z), p(x+w,y,z+d), p(x+w,y+h,z+d), p(x+w,y+h,z)].forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+}
+
+function renderAll() {
+  const maxL = +document.getElementById('slice').value;
+  document.getElementById('slice-v').textContent = maxL >= 5 ? '全部 (5 层)' : `显示前 ${maxL} 层`;
+
+  // 1. 3x3x3 Brick Kiln
+  const g1 = document.getElementById('c1').getContext('2d'); g1.clearRect(0,0,300,270);
+  if (maxL >= 1) drawBox(g1,150,210,0,0,0,3,0.9,3,C.kiln,28);
+  if (maxL >= 2) {
+    drawBox(g1,150,210,0.2,0.9,0.2,2.6,1.0,2.6,C.kiln,28);
+    drawBox(g1,150,210,1.05,0.9,2.78,0.9,0.75,0.12,C.glow,28);
+  }
+  if (maxL >= 3) {
+    drawBox(g1,150,210,0.55,1.9,0.55,1.9,0.65,1.9,C.kiln,28);
+    drawBox(g1,150,210,1.05,2.55,1.05,0.9,0.5,0.9,C.kiln,28);
+  }
+
+  // 2. 3x3x4 Blast Furnace
+  const g2 = document.getElementById('c2').getContext('2d'); g2.clearRect(0,0,300,290);
+  if (maxL >= 1) {
+    drawBox(g2,150,235,0,0,0,3,0.95,3,C.refr,28);
+    drawBox(g2,150,235,1.1,0.15,2.95,0.8,0.6,0.2,C.tap,28);
+    drawBox(g2,150,235,1.25,0.25,3.12,0.5,0.25,0.08,C.glow,28);
+  }
+  if (maxL >= 2) {
+    drawBox(g2,150,235,0.2,0.95,0.2,2.6,1.0,2.6,C.refr,28);
+    drawBox(g2,150,235,1.05,1.1,2.75,0.9,0.75,0.15,C.ctrl,28);
+    drawBox(g2,150,235,1.25,1.3,2.88,0.5,0.28,0.06,C.glow,28);
+    drawBox(g2,150,235,2.75,1.15,1.1,0.2,0.6,0.8,C.tuy,28);
+  }
+  if (maxL >= 3) drawBox(g2,150,235,0.4,1.95,0.4,2.2,1.0,2.2,C.refr,28);
+  if (maxL >= 4) drawBox(g2,150,235,0.7,2.95,0.7,1.6,0.95,1.6,C.refr,28);
+
+  // 3. 3x3x5 Advanced Blast Furnace
+  const g3 = document.getElementById('c3').getContext('2d'); g3.clearRect(0,0,300,310);
+  if (maxL >= 1) {
+    drawBox(g3,150,260,0,0,0,3,0.95,3,C.steel,26);
+    drawBox(g3,150,260,2.95,0.15,1.05,0.2,0.65,0.9,C.hv,26);
+  }
+  if (maxL >= 2) {
+    drawBox(g3,150,260,0.2,0.95,0.2,2.6,0.95,2.6,C.advr,26);
+    drawBox(g3,150,260,1.0,1.08,2.75,1.0,0.7,0.15,C.out,26);
+  }
+  if (maxL >= 3) {
+    drawBox(g3,150,260,0.2,1.9,0.2,2.6,1.0,2.6,C.steel,26);
+    drawBox(g3,150,260,1.0,2.05,2.75,1.0,0.75,0.15,C.actrl,26);
+  }
+  if (maxL >= 4) {
+    drawBox(g3,150,260,0.4,2.9,0.4,2.2,0.95,2.2,C.steel,26);
+    drawBox(g3,150,260,1.0,3.05,2.55,1.0,0.65,0.15,C.inp,26);
+  }
+  if (maxL >= 5) {
+    drawBox(g3,150,260,0.5,3.85,0.5,2.0,0.35,2.0,C.advr,26);
+    for (const ex of [0.72, 1.32, 1.92]) {
+      drawBox(g3,150,260,ex,4.2,1.3,0.38,0.2,0.4,C.cu,26);
+      drawBox(g3,150,260,ex+0.04,4.4,1.34,0.3,0.85,0.32,C.elec,26);
+    }
+  }
+}
+document.getElementById('slice').oninput = renderAll;
+renderAll();
+</script>
+</body>
+</html>

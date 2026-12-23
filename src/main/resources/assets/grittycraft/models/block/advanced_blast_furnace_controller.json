@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "grittycraft:block/multiblock/stainless_casing",
+    "side": "grittycraft:block/multiblock/stainless_casing",
+    "front": "grittycraft:block/multiblock/advanced_blast_furnace_controller"
+  }
+}

@@ -24,7 +24,9 @@ import net.minecraft.world.phys.Vec3;
 
 public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, MenuProvider {
     public static final int GRID_SIZE = WorkbenchConfig.GRID_SIZE;
-    public static final int TOOL_START = GRID_SIZE;
+    public static final int AUX_START = GRID_SIZE;
+    public static final int MAX_AUX_SLOTS = WorkbenchConfig.MAX_MATERIAL_SLOTS;
+    public static final int TOOL_START = AUX_START + MAX_AUX_SLOTS;
     public static final int MAX_TOOL_SLOTS = WorkbenchConfig.MAX_TOOL_SLOTS;
     public static final int OUTPUT_SLOT = TOOL_START + MAX_TOOL_SLOTS;
     public static final int SLOT_COUNT = OUTPUT_SLOT + 1;

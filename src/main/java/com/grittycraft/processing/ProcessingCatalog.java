@@ -60,7 +60,7 @@ public final class ProcessingCatalog {
         return GrittyItems.ITEMS.register(id, () -> new Item(new Item.Properties()));
     }
 
-    /** All 17 ore vein texture IDs supplied by the art agent. */
+    /** All 20 ore vein texture IDs supplied by the art agent. */
     public static final List<String> ORE_VEIN_IDS = List.of(
             "argentite",
             "bauxite",
@@ -71,12 +71,15 @@ public final class ProcessingCatalog {
             "chalcopyrite",
             "chromite",
             "galena",
+            "halite",
             "hematite",
+            "ilmenite",
             "limonite",
             "magnetite",
             "malachite",
             "native_sulfur",
             "pentlandite",
+            "pyrolusite",
             "sphalerite",
             "wolframite"
     );

@@ -16,76 +16,80 @@ import net.minecraft.world.phys.Vec3;
 
 public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int GRID_SIZE = WorkbenchConfig.GRID_SIZE;
-    public static final int TOOL_START = GRID_SIZE;
 
-    // Compact vanilla crafting-table geometry (176x166)
+    // Compact Vanilla+ layout with dedicated top row for aux materials (left) & tools (right)
     public static final int GUI_WIDTH = 176;
-    public static final int GUI_HEIGHT = 166;
-    public static final int GRID_X = 16;
-    public static final int GRID_Y = 17;
-    public static final int OUTPUT_Y = 35;
+    public static final int GUI_HEIGHT = 196;
+
+    public static final int TOP_ROW_Y = 18;
+    public static final int AUX_START_X = 12;
+    public static final int TOOL_RIGHT_EDGE_X = 164;
+
+    public static final int GRID_X = 24;
+    public static final int GRID_Y = 46;
+    public static final int ARROW_X = 92;
+    public static final int ARROW_Y = 66;
+    public static final int OUTPUT_X = 128;
+    public static final int OUTPUT_Y = 64;
+
+    public static final int INV_X = 8;
+    public static final int INV_Y = 114;
+    public static final int HOTBAR_Y = 172;
 
     private final DirtWorkbenchBlockEntity workbench;
     private final WorkbenchConfig config;
+    private final int auxMenuStart;
+    private final int toolMenuStart;
     private final int outputMenuSlotIndex;
     private final int playerInvStart;
     private final int playerInvEnd;
-    private final int toolX;
-    private final int arrowX;
-    private final int outputX;
+    private final int toolStartX;
 
     public WorkbenchMenu(int containerId, Inventory inventory, DirtWorkbenchBlockEntity workbench) {
         super(GrittyMenus.WORKBENCH.get(), containerId);
         this.workbench = workbench;
         this.config = workbench.getConfig();
 
+        int auxCount = this.config.materialSlots();
         int toolCount = this.config.toolSlots();
-        int toolCols = toolCount == 0 ? 0 : (toolCount <= 3 ? 1 : 2);
-        if (toolCols == 0) {
-            this.toolX = 0;
-            this.arrowX = 86;
-            this.outputX = 128;
-        } else if (toolCols == 1) {
-            this.toolX = 80;
-            this.arrowX = 106;
-            this.outputX = 138;
-        } else {
-            this.toolX = 78;
-            this.arrowX = 119;
-            this.outputX = 147;
-        }
+        this.toolStartX = TOOL_RIGHT_EDGE_X - toolCount * 18;
 
-        // 3x3 material grid (only first config.materialSlots() from top-left are enabled)
+        // 1. Full 3x3 crafting grid (always all 9 slots enabled)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 int index = col + row * 3;
-                boolean enabled = this.config.isMaterialSlotEnabled(index);
-                this.addSlot(new MaterialSlot(workbench, index, GRID_X + col * 18, GRID_Y + row * 18, enabled));
+                this.addSlot(new ActiveSlot(workbench, index, GRID_X + col * 18, GRID_Y + row * 18));
             }
         }
 
-        // Configurable tool slots on the right side of the 3x3 grid
-        for (int i = 0; i < toolCount; i++) {
-            int col = i / 3;
-            int row = i % 3;
-            this.addSlot(new ToolSlot(workbench, DirtWorkbenchBlockEntity.TOOL_START + i,
-                    this.toolX + col * 18, GRID_Y + row * 18));
+        // 2. Top-left horizontal auxiliary material slots (rope, glue, etc.)
+        this.auxMenuStart = GRID_SIZE;
+        for (int i = 0; i < auxCount; i++) {
+            this.addSlot(new ActiveSlot(workbench, DirtWorkbenchBlockEntity.AUX_START + i,
+                    AUX_START_X + i * 18, TOP_ROW_Y));
         }
 
-        // Output slot
-        this.outputMenuSlotIndex = GRID_SIZE + toolCount;
-        this.addSlot(new OutputSlot(workbench, DirtWorkbenchBlockEntity.OUTPUT_SLOT, this.outputX, OUTPUT_Y));
+        // 3. Top-right horizontal tool slots
+        this.toolMenuStart = this.auxMenuStart + auxCount;
+        for (int i = 0; i < toolCount; i++) {
+            this.addSlot(new ActiveSlot(workbench, DirtWorkbenchBlockEntity.TOOL_START + i,
+                    this.toolStartX + i * 18, TOP_ROW_Y));
+        }
+
+        // 4. Output slot
+        this.outputMenuSlotIndex = this.toolMenuStart + toolCount;
+        this.addSlot(new OutputSlot(workbench, DirtWorkbenchBlockEntity.OUTPUT_SLOT, OUTPUT_X, OUTPUT_Y));
 
         this.playerInvStart = this.outputMenuSlotIndex + 1;
 
-        // Player inventory (standard vanilla coordinates)
+        // 5. Player inventory (standard 9x3 + 9x1 hotbar)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            this.addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y));
         }
         this.playerInvEnd = this.playerInvStart + 36;
 
@@ -100,7 +104,6 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         if (inventory.player.level().getBlockEntity(pos) instanceof DirtWorkbenchBlockEntity workbench) {
             return workbench;
         }
-        // Use the actual block state at pos so client fallback renders the exact configured slot count.
         BlockState state = inventory.player.level().getBlockState(pos);
         if (state.isAir()) {
             state = GrittyBlocks.DIRT_WORKBENCH.get().defaultBlockState();
@@ -116,20 +119,20 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         return this.config;
     }
 
+    public int getAuxMenuStart() {
+        return this.auxMenuStart;
+    }
+
+    public int getToolMenuStart() {
+        return this.toolMenuStart;
+    }
+
+    public int getToolStartX() {
+        return this.toolStartX;
+    }
+
     public int getOutputMenuSlotIndex() {
         return this.outputMenuSlotIndex;
-    }
-
-    public int getToolX() {
-        return this.toolX;
-    }
-
-    public int getArrowX() {
-        return this.arrowX;
-    }
-
-    public int getOutputX() {
-        return this.outputX;
     }
 
     public boolean isActive() {
@@ -145,7 +148,11 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     }
 
     public boolean isPoweredMachine() {
-        return this.workbench instanceof com.grittycraft.workbench.AlloyWorkbenchBlockEntity;
+        if (this.workbench.getBlockState().getBlock() instanceof com.grittycraft.workbench.WorkbenchStationBlock station) {
+            return station.archetype() == com.grittycraft.workbench.WorkbenchArchetype.BASIC_MACHINE
+                    || station.archetype() == com.grittycraft.workbench.WorkbenchArchetype.ALLOY_MACHINE;
+        }
+        return false;
     }
 
     public int getEnergyStored() {
@@ -170,15 +177,8 @@ public class WorkbenchMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else {
-            int enabledMat = this.config.materialSlots();
-            boolean moved = false;
-            if (enabledMat > 0) {
-                moved = this.moveItemStackTo(stack, 0, enabledMat, false);
-            }
-            if (!moved && this.config.toolSlots() > 0) {
-                moved = this.moveItemStackTo(stack, GRID_SIZE, GRID_SIZE + this.config.toolSlots(), false);
-            }
-            if (!moved) {
+            // Try 3x3 crafting grid first, then aux materials, then tools
+            if (!this.moveItemStackTo(stack, 0, this.outputMenuSlotIndex, false)) {
                 return ItemStack.EMPTY;
             }
         }
@@ -201,27 +201,8 @@ public class WorkbenchMenu extends AbstractContainerMenu {
                 && player.distanceToSqr(Vec3.atCenterOf(this.workbench.getBlockPos())) <= 64.0D;
     }
 
-    private final class MaterialSlot extends Slot {
-        private final boolean enabled;
-
-        private MaterialSlot(Container container, int slot, int x, int y, boolean enabled) {
-            super(container, slot, x, y);
-            this.enabled = enabled;
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return this.enabled && !WorkbenchMenu.this.workbench.isActive();
-        }
-
-        @Override
-        public boolean mayPickup(Player player) {
-            return this.enabled && !WorkbenchMenu.this.workbench.isActive();
-        }
-    }
-
-    private final class ToolSlot extends Slot {
-        private ToolSlot(Container container, int slot, int x, int y) {
+    private final class ActiveSlot extends Slot {
+        private ActiveSlot(Container container, int slot, int x, int y) {
             super(container, slot, x, y);
         }
 

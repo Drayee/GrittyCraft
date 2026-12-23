@@ -1,0 +1,645 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#refractory",
+    "refractory": "grittycraft:block/multiblock/refractory_brick",
+    "brick": "grittycraft:block/multiblock/kiln_brick",
+    "stone": "minecraft:block/stone_bricks",
+    "iron": "grittycraft:block/multiblock/iron_strap",
+    "ember": "grittycraft:block/multiblock/fire_ember",
+    "grate": "grittycraft:block/multiblock/iron_grate",
+    "controller": "grittycraft:block/multiblock/blast_furnace_controller",
+    "tuyere": "grittycraft:block/multiblock/tuyere_port",
+    "tap": "grittycraft:block/multiblock/tap_hole"
+  },
+  "elements": [
+    {
+      "name": "stone_hearth_base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4.2,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "north": {
+          "texture": "#stone"
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        }
+      }
+    },
+    {
+      "name": "tap_spout",
+      "from": [
+        6.2,
+        1.4,
+        -2.0
+      ],
+      "to": [
+        9.8,
+        2.8,
+        0.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        },
+        "north": {
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        }
+      }
+    },
+    {
+      "name": "molten_stream",
+      "from": [
+        7.2,
+        0.4,
+        -2.4
+      ],
+      "to": [
+        8.8,
+        2.1,
+        -1.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ember"
+        },
+        "up": {
+          "texture": "#ember"
+        },
+        "north": {
+          "texture": "#ember"
+        },
+        "south": {
+          "texture": "#ember"
+        },
+        "west": {
+          "texture": "#ember"
+        },
+        "east": {
+          "texture": "#ember"
+        }
+      }
+    },
+    {
+      "name": "crucible_tray",
+      "from": [
+        5.6,
+        0,
+        -3.2
+      ],
+      "to": [
+        10.4,
+        1.1,
+        -0.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "tuyere_pipe_east",
+      "from": [
+        15.8,
+        1.5,
+        5.2
+      ],
+      "to": [
+        17.8,
+        2.9,
+        6.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tuyere"
+        },
+        "up": {
+          "texture": "#tuyere"
+        },
+        "north": {
+          "texture": "#tuyere"
+        },
+        "south": {
+          "texture": "#tuyere"
+        },
+        "west": {
+          "texture": "#tuyere"
+        },
+        "east": {
+          "texture": "#tuyere"
+        }
+      }
+    },
+    {
+      "name": "tuyere_pipe_west",
+      "from": [
+        -1.8,
+        1.5,
+        5.2
+      ],
+      "to": [
+        0.2,
+        2.9,
+        6.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#tuyere"
+        },
+        "up": {
+          "texture": "#tuyere"
+        },
+        "north": {
+          "texture": "#tuyere"
+        },
+        "south": {
+          "texture": "#tuyere"
+        },
+        "west": {
+          "texture": "#tuyere"
+        },
+        "east": {
+          "texture": "#tuyere"
+        }
+      }
+    },
+    {
+      "name": "side_grate_east",
+      "from": [
+        15.9,
+        1.0,
+        7.6
+      ],
+      "to": [
+        16.2,
+        3.6,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#grate"
+        },
+        "up": {
+          "texture": "#grate"
+        },
+        "north": {
+          "texture": "#grate"
+        },
+        "south": {
+          "texture": "#grate"
+        },
+        "west": {
+          "texture": "#grate"
+        },
+        "east": {
+          "texture": "#grate"
+        }
+      }
+    },
+    {
+      "name": "mid_brick_shaft",
+      "from": [
+        1.4,
+        4.2,
+        1.4
+      ],
+      "to": [
+        14.6,
+        9.8,
+        14.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "steel_beam_top",
+      "from": [
+        1.0,
+        9.4,
+        1.0
+      ],
+      "to": [
+        15.0,
+        10.4,
+        15.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "steel_corner_nw",
+      "from": [
+        0.9,
+        4.2,
+        0.9
+      ],
+      "to": [
+        2.2,
+        10.4,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "steel_corner_ne",
+      "from": [
+        13.8,
+        4.2,
+        0.9
+      ],
+      "to": [
+        15.1,
+        10.4,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "steel_corner_sw",
+      "from": [
+        0.9,
+        4.2,
+        13.8
+      ],
+      "to": [
+        2.2,
+        10.4,
+        15.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "steel_corner_se",
+      "from": [
+        13.8,
+        4.2,
+        13.8
+      ],
+      "to": [
+        15.1,
+        10.4,
+        15.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "controller_window",
+      "from": [
+        5.6,
+        5.2,
+        0.9
+      ],
+      "to": [
+        10.4,
+        8.6,
+        1.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#controller"
+        },
+        "up": {
+          "texture": "#controller"
+        },
+        "north": {
+          "texture": "#controller"
+        },
+        "south": {
+          "texture": "#controller"
+        },
+        "west": {
+          "texture": "#controller"
+        },
+        "east": {
+          "texture": "#controller"
+        }
+      }
+    },
+    {
+      "name": "ladder_rail_l",
+      "from": [
+        14.6,
+        4.2,
+        6.4
+      ],
+      "to": [
+        15.2,
+        10.2,
+        6.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "ladder_rail_r",
+      "from": [
+        14.6,
+        4.2,
+        9.4
+      ],
+      "to": [
+        15.2,
+        10.2,
+        9.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "throat_tier",
+      "from": [
+        3.0,
+        10.4,
+        3.0
+      ],
+      "to": [
+        13.0,
+        13.4,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "north": {
+          "texture": "#brick"
+        },
+        "south": {
+          "texture": "#brick"
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "east": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "throat_collar",
+      "from": [
+        4.4,
+        13.4,
+        4.4
+      ],
+      "to": [
+        11.6,
+        16,
+        11.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "throat_glow",
+      "from": [
+        5.4,
+        15.2,
+        5.4
+      ],
+      "to": [
+        10.6,
+        15.9,
+        10.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ember"
+        },
+        "up": {
+          "texture": "#ember"
+        },
+        "north": {
+          "texture": "#ember"
+        },
+        "south": {
+          "texture": "#ember"
+        },
+        "west": {
+          "texture": "#ember"
+        },
+        "east": {
+          "texture": "#ember"
+        }
+      }
+    }
+  ]
+}

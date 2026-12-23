@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "grittycraft:block/multiblock/item_output_hatch"
+  }
+}

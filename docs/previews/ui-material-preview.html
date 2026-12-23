@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GrittyCraft UI 材质预览（工作台 + 炉子）</title>
+<style>
+  body { background:#16181d; color:#e6e8ec; font-family:system-ui,sans-serif; margin:0; padding:24px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  h2 { margin:0; font-size:18px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; background:#22262e; padding:10px 14px; border-radius:8px; max-width:860px; }
+  button { background:#303642; color:#e6e8ec; border:1px solid #485063; border-radius:5px; padding:5px 10px; cursor:pointer; font-size:12px; }
+  button.active { background:#c9782c; border-color:#ffa957; color:#fff; }
+  .tabs button.active { background:#4b7f94; border-color:#74b3cc; }
+  .stage { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  canvas { image-rendering:pixelated; border:1px solid #3c424f; box-shadow:0 12px 32px rgba(0,0,0,.55); }
+  label { font-size:12px; display:flex; align-items:center; gap:6px; }
+  .hint { font-size:12px; color:#9aa3b2; }
+</style>
+</head>
+<body>
+  <h2>GrittyCraft UI 材质预览（工作台 176×196 / 炉子 176×166 @ 3× 缩放）</h2>
+  <div class="bar tabs">
+    <button id="tab-wb" class="active">工作台（11 种材质）</button>
+    <button id="tab-fn">炉子（8 种材质）</button>
+  </div>
+  <div class="bar" id="theme-buttons"></div>
+  <div class="bar" id="wb-controls">
+    <label>左上辅料格 (绳子/胶水) <input type="range" id="mat" min="0" max="4" value="2" /><span id="mat-v">2</span></label>
+    <label>右上工具格 <input type="range" id="tool" min="0" max="4" value="1" /><span id="tool-v">1</span></label>
+    <label>进度 <input type="range" id="wb-prog" min="0" max="100" value="45" /></label>
+  </div>
+  <div class="bar" id="fn-controls" style="display:none">
+    <label>火焰燃烧 <input type="range" id="burn" min="0" max="100" value="72" /></label>
+    <label>冶炼进度 <input type="range" id="smelt" min="0" max="100" value="58" /></label>
+    <label>炉温仪表 <input type="range" id="temp" min="0" max="100" value="68" /></label>
+  </div>
+  <div class="stage">
+    <canvas id="cv" width="176" height="196" style="width:528px;height:588px"></canvas>
+    <div class="hint" id="desc"></div>
+  </div>
+<script>
+const WB = [
+  { id:'dirt', name:'泥土工作台', style:'earth', mat:2, tool:1, bg:'#8C694B', hi:'#B08A68', sh:'#543C28', out:'#2B1D12', hdr:'#6B8A3E', acc:'#8AB34E', gl:'#9C7858', gd:'#75553A', sbg:'#644933', xbg:'#5B4A38', sd:'#332316', sl:'#C2A07E', txt:'#F7F2E8', ae:'#5A412C', ab:'#2E1F13', af:'#7CB842', shadowTxt:true },
+  { id:'sand', name:'沙子工作台', style:'sand', mat:2, tool:1, bg:'#DDCFA8', hi:'#F5ECD2', sh:'#9E8C62', out:'#3D321D', hdr:'#CCB98B', acc:'#B59E6B', gl:'#E8DCB9', gd:'#C9B78C', sbg:'#B3A179', xbg:'#A89978', sd:'#695B3D', sl:'#F5ECD5', txt:'#3B301B', ae:'#B3A179', ab:'#594C31', af:'#D49A35' },
+  { id:'red_sand', name:'红沙工作台', style:'sand', mat:2, tool:1, bg:'#C9875D', hi:'#E8B088', sh:'#824F31', out:'#331B0E', hdr:'#B36F46', acc:'#D99364', gl:'#D6966C', gd:'#B37249', sbg:'#9C603C', xbg:'#915D42', sd:'#57321D', sl:'#EBB691', txt:'#361C0E', ae:'#9C603C', ab:'#4F2C19', af:'#E6A445' },
+  { id:'clay', name:'黏土工作台', style:'clay', mat:2, tool:1, bg:'#B2BDC7', hi:'#DFE6EC', sh:'#6A7580', out:'#23292E', hdr:'#97A4B0', acc:'#788B9E', gl:'#C0CAD4', gd:'#9EA9B5', sbg:'#86929E', xbg:'#7E8D99', sd:'#465059', sl:'#E1E8EE', txt:'#262E36', ae:'#86929E', ab:'#414A52', af:'#529EB0' },
+  { id:'wood', name:'橡木工作台', style:'wood', mat:3, tool:2, bg:'#B89265', hi:'#DFC197', sh:'#6E502E', out:'#2B1D0E', hdr:'#9C764C', acc:'#C9A06B', gl:'#C7A173', gd:'#A37E52', sbg:'#8A6B46', xbg:'#7E6648', sd:'#47331D', sl:'#E3C69E', txt:'#332312', ae:'#8A6B46', ab:'#45311B', af:'#73AD42' },
+  { id:'stone', name:'石制工作台', style:'stone', mat:4, tool:3, bg:'#ADAFB3', hi:'#D9DCE0', sh:'#66696E', out:'#232529', hdr:'#919499', acc:'#787B82', gl:'#BABDC2', gd:'#999CA1', sbg:'#808387', xbg:'#7A7F87', sd:'#41444A', sl:'#E1E4E8', txt:'#282A2E', ae:'#808387', ab:'#3B3E42', af:'#6DA64B' },
+  { id:'brick', name:'砖制工作台', style:'brick', mat:4, tool:3, bg:'#BA8168', hi:'#E0B19B', sh:'#704533', out:'#2E1810', hdr:'#9E664E', acc:'#D19A80', gl:'#C78F75', gd:'#A66E56', sbg:'#8F5F4B', xbg:'#825B4B', sd:'#4A2B1F', sl:'#E3B7A2', txt:'#361C12', ae:'#8F5F4B', ab:'#45271C', af:'#E08843' },
+  { id:'metal', name:'铁/钢工作台', style:'metal', mat:4, tool:3, bg:'#9AA3AD', hi:'#CFD6DE', sh:'#555D66', out:'#1E2226', hdr:'#7B8591', acc:'#C4CCD4', gl:'#A8B1BA', gd:'#88919C', sbg:'#707882', xbg:'#697582', sd:'#343A40', sl:'#D5DCE3', txt:'#1F2429', ae:'#707882', ab:'#2E343B', af:'#5CA6C4' },
+  { id:'copper', name:'铜/青铜工作台', style:'metal', mat:4, tool:3, bg:'#B87F5C', hi:'#E0B090', sh:'#6E432B', out:'#2E1A0E', hdr:'#996242', acc:'#5FA38E', gl:'#C78E6B', gd:'#A36C4C', sbg:'#87593F', xbg:'#687A75', sd:'#45291A', sl:'#E3B698', txt:'#2B170B', ae:'#87593F', ab:'#3D2315', af:'#5EB59C' },
+  { id:'brass', name:'黄铜工作台', style:'metal', mat:4, tool:3, bg:'#C4A75A', hi:'#E8D190', sh:'#755E29', out:'#2E240D', hdr:'#A68941', acc:'#E0C87E', gl:'#D1B66B', gd:'#AD9149', sbg:'#91783A', xbg:'#827248', sd:'#4A3B17', sl:'#EDD99F', txt:'#2E230B', ae:'#91783A', ab:'#423414', af:'#69B552' },
+  { id:'alloy', name:'合金多功能台', style:'alloy', mat:4, tool:4, bg:'#525864', hi:'#7A8394', sh:'#2B2F36', out:'#14161A', hdr:'#3A404A', acc:'#5DA9BF', gl:'#5E6573', gd:'#464B57', sbg:'#363B45', xbg:'#33404A', sd:'#1B1E24', sl:'#7E8799', txt:'#E8EFF5', ae:'#313640', ab:'#171A1F', af:'#5DA9BF', shadowTxt:true },
+];
+const FN = [
+  { id:'mud_brick', name:'泥砖炉', style:'brick', temp:false, by:false, bg:'#9E8770', hi:'#C4AF97', sh:'#5E4E3E', out:'#2E241C', hdr:'#7D6955', acc:'#C98B4B', gl:'#AD967E', gd:'#87725D', sbg:'#756250', sd:'#3D3125', sl:'#D4C1AB', txt:'#F7F0E6', fe:'#473A2E', fo:'#D96426', fi:'#F5C94C', ae:'#6B5948', ab:'#382C21', af:'#E0883D', tl:'#7A2618', tm:'#E07328', th:'#FFE57F', shadowTxt:true },
+  { id:'stone_brick', name:'石砖炉', style:'stone', temp:false, by:false, bg:'#A3A7AD', hi:'#D2D6DC', sh:'#5E6269', out:'#212429', hdr:'#82878F', acc:'#E08B3E', gl:'#B2B6BC', gd:'#8E9299', sbg:'#787C82', sd:'#3C4047', sl:'#D9DDE3', txt:'#262A30', fe:'#45494F', fo:'#E06624', fi:'#FFD154', ae:'#70747A', ab:'#363A40', af:'#E68A39', tl:'#8A2B1B', tm:'#E67829', th:'#FFEB8A' },
+  { id:'sandstone', name:'砂岩砖炉', style:'stone', temp:false, by:false, bg:'#D9C79E', hi:'#F5E8C8', sh:'#948158', out:'#3B301B', hdr:'#C2AE80', acc:'#D98738', gl:'#E6D5AF', gd:'#C2AF85', sbg:'#AB986E', sd:'#615335', sl:'#F2E5C6', txt:'#382D18', fe:'#66583B', fo:'#E36B24', fi:'#FFD85E', ae:'#A18E67', ab:'#574A2E', af:'#E38B34', tl:'#8F301B', tm:'#EB8028', th:'#FFEB8F' },
+  { id:'brick', name:'红砖炉', style:'brick', temp:true, by:false, bg:'#B5725C', hi:'#DEA38E', sh:'#6B3A2B', out:'#2B150E', hdr:'#945440', acc:'#F09A42', gl:'#C4806A', gd:'#9E5E49', sbg:'#87503E', sd:'#47241A', sl:'#E3B09D', txt:'#FDF2EC', fe:'#4D291E', fo:'#EB6621', fi:'#FFD452', ae:'#7D4837', ab:'#3D1E15', af:'#F08D35', tl:'#781D15', tm:'#EB6C23', th:'#FFE77A', shadowTxt:true },
+  { id:'obsidian', name:'黑曜石炉', style:'obsidian', temp:true, by:false, bg:'#3C334A', hi:'#64567A', sh:'#1F1929', out:'#0E0B14', hdr:'#2D2538', acc:'#A66CE0', gl:'#493E59', gd:'#30283B', sbg:'#272030', sd:'#130F1A', sl:'#6F5F87', txt:'#EDE6F7', fe:'#1B1524', fo:'#9E4CE8', fi:'#E0B3FF', ae:'#241D2E', ab:'#120E17', af:'#B86BFF', tl:'#4B216E', tm:'#9E4CE8', th:'#E8C7FF', shadowTxt:true },
+  { id:'basalt', name:'玄武岩炉', style:'metal', temp:true, by:false, bg:'#4F5259', hi:'#787D87', sh:'#2A2C30', out:'#121317', hdr:'#3B3E45', acc:'#E67D35', gl:'#5D6069', gd:'#42454C', sbg:'#35383E', sd:'#1B1D21', sl:'#828791', txt:'#F0F2F5', fe:'#222429', fo:'#EB6421', fi:'#FFCB52', ae:'#2F3238', ab:'#17191C', af:'#F08330', tl:'#6E2216', tm:'#EB6E23', th:'#FFDF73', shadowTxt:true },
+  { id:'coke', name:'焦炉控制器', style:'brick', temp:true, by:true, ctrl:true, bg:'#8F5949', hi:'#BA8473', sh:'#522D22', out:'#21110C', hdr:'#6E3F31', acc:'#EB9B38', gl:'#9E6655', gd:'#7A493A', sbg:'#633A2E', sd:'#331B14', sl:'#C79585', txt:'#F7ECE6', fe:'#3B211A', fo:'#E66A20', fi:'#FFCC4D', ae:'#593328', ab:'#2B1610', af:'#E68D30', tl:'#5E2012', tm:'#E07022', th:'#FFE475', shadowTxt:true },
+  { id:'blast', name:'高炉控制器', style:'metal', temp:true, by:true, ctrl:true, bg:'#5C5856', hi:'#8C8682', sh:'#302E2C', out:'#141312', hdr:'#423E3C', acc:'#FF8C2E', gl:'#6B6663', gd:'#4D4947', sbg:'#3D3A38', sd:'#1E1C1B', sl:'#948E8A', txt:'#F7F2ED', fe:'#262423', fo:'#FF5E1A', fi:'#FFE066', ae:'#363331', ab:'#1A1817', af:'#FF8E2B', tl:'#7A1C12', tm:'#FF6E1A', th:'#FFF4B8', shadowTxt:true },
+];
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let mode = 'wb', idx = 0;
+const W = 176, HH = 12;
+const rect = (x,y,w,h,c) => { ctx.fillStyle = c; ctx.fillRect(x,y,w,h); };
+const hash = (x,y) => { let n = Math.imul(x,374761393)+Math.imul(y,668265263); n = Math.imul(n^(n>>>13),1274126177); return (n^(n>>>16))>>>0; };
+const hex2rgb = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const lerp = (a,b,t) => { const A=hex2rgb(a),B=hex2rgb(b); return '#'+[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,'0')).join(''); };
+const slot = (x,y,w,h,bg,d,l) => { rect(x,y,w,h,bg); rect(x,y,w-1,1,d); rect(x,y,1,h-1,d); rect(x+1,y+h-1,w-1,1,l); rect(x+w-1,y+1,1,h-1,l); };
+const mottled = (x,y,w,h,base,light,dark,cell) => {
+  const al=lerp(base,light,.55), ad=lerp(base,dark,.5), sp=lerp(base,dark,.78);
+  for(let py=0;py<h;py+=cell) for(let px=0;px<w;px+=cell){
+    const n=hash(px/cell|0,py/cell|0)&7;
+    const c=(n===0||n===1)?al:(n===2||n===3)?ad:(n===4?sp:base);
+    if(c!==base) rect(x+px,y+py,Math.min(cell,w-px),Math.min(cell,h-py),c);
+  }
+};
+const bricks = (x,y,w,h,base,light,dark,sh,bw,bh) => {
+  const m=lerp(base,sh,.22), wb=lerp(base,light,.26), cb=lerp(base,dark,.24), te=lerp(base,light,.34);
+  for(let r=0;r*bh<h;r++){
+    const by=r*bh, ch=Math.min(bh,h-by), off=(r%2)*(bw>>1);
+    for(let bx=-off;bx<w;bx+=bw){
+      const dx=Math.max(0,bx), dw=Math.min(w,bx+bw)-dx; if(dw<=0) continue;
+      const n=hash((bx+32)/bw|0,r)&3;
+      rect(x+dx,y+by,dw,ch,n===0?wb:n===1?cb:base);
+      if(ch>1) rect(x+dx,y+by,dw,1,te);
+      rect(x+dx,y+by+ch-1,dw,1,m);
+      if(bx>=0) rect(x+bx,y+by,1,ch,m);
+    }
+  }
+};
+const metal = (x,y,w,h,base,hi,dark,cool) => {
+  const ss=lerp(base,hi,.26), sp=lerp(base,hi,cool?.42:.5), sh=lerp(base,dark,.18);
+  for(let py=0;py<h;py++) for(let px=0;px<w;px+=4){
+    const d=(px+py*2)%Math.max(24,w);
+    let c=base;
+    if(d>=14&&d<26) c=sp; else if(d>=8&&d<34) c=ss; else if(d>=44&&d<56) c=sh; else if(py%4===0) c=lerp(base,hi,.12);
+    if(c!==base) rect(x+px,y+py,Math.min(4,w-px),1,c);
+  }
+};
+const arrow = (x,y,ratio,e,b,f) => {
+  rect(x,y+4,16,6,b); rect(x+1,y+5,15,4,e);
+  for(let i=0;i<7;i++){ rect(x+15+i,y+i,1,14-2*i,b); if(i<6) rect(x+15+i,y+i+1,1,12-2*i,e); }
+  const fw=Math.round(22*ratio);
+  if(fw>0){ rect(x+1,y+5,Math.min(15,fw),4,f); for(let i=0;i<6;i++) if(x+15+i<x+1+fw) rect(x+15+i,y+i+1,1,12-2*i,f); }
+};
+function drawPanel(t, H) {
+  rect(0,0,W,H,t.bg);
+  if(t.style==='earth'||t.style==='sand'||t.style==='clay'||t.style==='obsidian') mottled(1,HH+1,W-2,H-HH-2,t.bg,t.gl,t.gd,t.style==='sand'?2:3);
+  else if(t.style==='wood'){ for(let py=HH+1;py<H-1;py++){ const s=((py-HH)/14|0)%2===0?t.gl:t.gd; if((py-HH)%14===0) rect(1,py,W-2,1,lerp(t.bg,t.sh,.28)); else if((py-HH)%7===3) rect(1,py,W-2,1,lerp(t.bg,s,.25)); } }
+  else if(t.style==='stone') bricks(1,HH+1,W-2,H-HH-2,t.bg,t.gl,t.gd,t.sh,20,12);
+  else if(t.style==='brick') bricks(1,HH+1,W-2,H-HH-2,t.bg,t.gl,t.gd,t.sh,16,9);
+  else metal(1,HH+1,W-2,H-HH-2,t.bg,t.hi,t.gd,t.style==='alloy');
+
+  rect(1,1,W-2,HH-1,t.hdr);
+  if(t.style==='metal'||t.style==='alloy') metal(1,1,W-2,HH-1,t.hdr,t.hi,t.sh,t.style==='alloy');
+  if(t.style==='earth'){ mottled(1,1,W-2,HH-1,t.hdr,t.acc,lerp(t.hdr,t.out,.25),2); for(let tx=3;tx<W-5;tx+=7) rect(tx,HH-1,3,((tx*13)&3)===0?3:2,t.acc); }
+  rect(1,HH,W-2,1,(t.style==='alloy'||t.ctrl)?t.acc:t.sh);
+  rect(1,HH+1,W-2,1,t.hi);
+  if(t.style==='metal'||t.style==='alloy'||t.style==='wood'||t.ctrl){
+    rect(3,H-5,2,2,t.sh); rect(3,H-5,1,1,t.hi);
+    rect(W-5,H-5,2,2,t.sh); rect(W-5,H-5,1,1,t.hi);
+    rect(W-6,5,2,2,t.sh); rect(W-6,5,1,1,t.acc);
+  }
+  rect(0,0,W-1,1,t.hi); rect(0,0,1,H-1,t.hi); rect(1,H-1,W-1,1,t.sh); rect(W-1,1,1,H-1,t.sh);
+}
+function render() {
+  const list = mode==='wb'?WB:FN, t = list[idx];
+  const H = mode==='wb'?196:166;
+  cv.height = H; cv.style.height = (H*3)+'px';
+  drawPanel(t, H);
+  if(mode==='wb'){
+    const mat=+document.getElementById('mat').value, tool=+document.getElementById('tool').value, prog=+document.getElementById('wb-prog').value/100;
+    document.getElementById('mat-v').textContent=mat; document.getElementById('tool-v').textContent=tool;
+    // Top row: aux materials (left, horizontal) + tools (right, horizontal)
+    if(mat>0){
+      slot(9,15,mat*18+4,22,t.gd,t.sh,t.hi);
+      for(let i=0;i<mat;i++){ const sx=11+i*18, sy=17; slot(sx,sy,18,18,t.xbg,t.sd,t.sl); rect(sx+2,sy+14,2,2,t.sl); }
+    }
+    if(tool>0){
+      const tx = 164 - tool*18;
+      slot(tx-3,15,tool*18+4,22,t.gd,t.sh,t.hi);
+      for(let i=0;i<tool;i++){ const sx=tx+i*18-1, sy=17; slot(sx,sy,18,18,t.xbg,t.sd,t.sl); rect(sx+13,sy+2,3,1,t.acc); rect(sx+15,sy+2,1,3,t.acc); }
+    }
+    // Horizontal divider
+    rect(6,40,W-12,1,t.sh); rect(6,41,W-12,1,t.hi);
+    // Full 3x3 crafting grid
+    slot(21,43,60,60,t.gd,t.sh,t.hi);
+    for(let r=0;r<3;r++) for(let c=0;c<3;c++) slot(23+c*18,45+r*18,18,18,t.sbg,t.sd,t.sl);
+    arrow(92,66,prog,t.ae,t.ab,t.af);
+    rect(125,61,22,22,t.out); slot(126,62,20,20,t.sbg,t.sd,t.sl);
+    for(let r=0;r<3;r++) for(let c=0;c<9;c++) slot(7+c*18,113+r*18,18,18,t.sbg,t.sd,t.sl);
+    for(let c=0;c<9;c++) slot(7+c*18,171,18,18,t.sbg,t.sd,t.sl);
+    ctx.font='8px monospace'; ctx.fillStyle=t.txt; ctx.fillText('物品栏',8,110);
+    document.getElementById('desc').textContent=`${t.name} · 左上 ${mat} 格辅料（横排） + 右上 ${tool} 格工具（横排） + 完整 3×3 合成`;
+  } else {
+    const burn=+document.getElementById('burn').value/100, smelt=+document.getElementById('smelt').value/100, temp=+document.getElementById('temp').value/100;
+    slot(48,14,24,58,t.gd,t.sh,t.hi);
+    slot(51,16,18,18,t.sbg,t.sd,t.sl); slot(51,52,18,18,t.sbg,t.sd,t.sl);
+    const ws=[2,2,4,6,8,8,10,10,10,10,8,6,4], fr=Math.round(ws.length*burn);
+    ws.forEach((w,r)=>{ const sx=54+((12-w)>>1), rf=ws.length-1-r; rect(sx,36+r,w,1,rf<fr?t.fo:t.fe); if(rf<fr&&w>=6&&rf>=1&&rf<=6){const iw=Math.max(2,w-4); rect(54+((12-iw)>>1),36+r,iw,1,t.fi);} });
+    if(t.temp){ rect(21,16,10,54,t.out); rect(22,17,8,52,t.fe); const fh=Math.round(50*temp); for(let i=0;i<fh;i++){ const f=i/50; rect(23,67-i,6,1,f<0.4?t.tl:(f<0.78?t.tm:t.th)); } }
+    arrow(80,36,smelt,t.ae,t.ab,t.af);
+    rect(111,32,22,22,t.out); slot(112,33,20,20,t.sbg,t.sd,t.sl);
+    if(t.by){ slot(143,34,18,18,t.sbg,t.sd,t.sl); rect(156,36,3,1,t.acc); rect(158,36,1,3,t.acc); }
+    for(let r=0;r<3;r++) for(let c=0;c<9;c++) slot(7+c*18,83+r*18,18,18,t.sbg,t.sd,t.sl);
+    for(let c=0;c<9;c++) slot(7+c*18,141,18,18,t.sbg,t.sd,t.sl);
+    ctx.font='8px monospace'; ctx.fillStyle=t.txt; ctx.fillText('物品栏',8,80);
+    document.getElementById('desc').textContent=`${t.name} · 风格: ${t.style}${t.temp?' · 含炉温条':''}${t.by?' · 含副产物槽':''}`;
+  }
+  ctx.font='bold 8px monospace';
+  if(t.shadowTxt){ ctx.fillStyle='#00000088'; ctx.fillText(t.name,9,10); }
+  ctx.fillStyle=t.txt; ctx.fillText(t.name,8,9);
+}
+function rebuildButtons(){
+  const wrap=document.getElementById('theme-buttons'); wrap.innerHTML='';
+  const list=mode==='wb'?WB:FN;
+  list.forEach((t,i)=>{ const b=document.createElement('button'); b.textContent=t.name; if(i===idx)b.className='active'; b.onclick=()=>{ idx=i; if(mode==='wb'){document.getElementById('mat').value=t.mat; document.getElementById('tool').value=t.tool;} rebuildButtons(); render(); }; wrap.appendChild(b); });
+}
+document.getElementById('tab-wb').onclick=()=>{ mode='wb'; idx=0; document.getElementById('tab-wb').className='active'; document.getElementById('tab-fn').className=''; document.getElementById('wb-controls').style.display='flex'; document.getElementById('fn-controls').style.display='none'; rebuildButtons(); render(); };
+document.getElementById('tab-fn').onclick=()=>{ mode='fn'; idx=0; document.getElementById('tab-fn').className='active'; document.getElementById('tab-wb').className=''; document.getElementById('fn-controls').style.display='flex'; document.getElementById('wb-controls').style.display='none'; rebuildButtons(); render(); };
+['mat','tool','wb-prog','burn','smelt','temp'].forEach(id=>document.getElementById(id).oninput=render);
+rebuildButtons(); render();
+</script>
+</body>
+</html>

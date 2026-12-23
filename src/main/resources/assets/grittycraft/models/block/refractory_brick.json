@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "grittycraft:block/multiblock/refractory_brick"
+  }
+}

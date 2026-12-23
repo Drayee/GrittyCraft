@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "grittycraft:block/item_output_hatch"
+    }
+  }
+}

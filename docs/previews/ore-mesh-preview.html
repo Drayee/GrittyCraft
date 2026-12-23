@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GrittyCraft 筛网 / 矿脉 / 粗矿 / 矿石碎片 纹理总览（20 种矿物）</title>
+<style>
+  body { background:#16181d; color:#e6e8ec; font-family:system-ui,sans-serif; margin:0; padding:24px; }
+  h1 { font-size:19px; margin:0 0 6px; }
+  h2 { font-size:15px; margin:22px 0 10px; color:#d9b382; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+  .mesh-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
+  .card { background:#22262e; border:1px solid #353b47; border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .card.is-new { border-color:#d98b3a; box-shadow:0 0 0 1px rgba(217,139,58,.3); }
+  .mesh-pair, .ore-row { display:flex; gap:8px; }
+  .tile, .checker, .wood-bg { width:56px; height:56px; border-radius:4px; border:1px solid #434a59; display:flex; align-items:center; justify-content:center; background:#2b303a; }
+  .checker { background-image:linear-gradient(45deg,#333 25%,transparent 25%),linear-gradient(-45deg,#333 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#333 75%),linear-gradient(-45deg,transparent 75%,#333 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  .wood-bg { background:#6E5030; }
+  .stone-bg { background:#7D7D7D; border-radius:2px; }
+  img { width:48px; height:48px; image-rendering:pixelated; }
+  .name { font-size:13px; font-weight:600; display:flex; align-items:center; gap:4px; }
+  .sub { font-size:11px; color:#8f98a8; }
+  .badge { font-size:9px; background:#d97b29; color:#fff; padding:1px 4px; border-radius:3px; }
+  .shape { font-size:10px; color:#7ca8c4; font-weight:400; border:1px solid #3f586b; padding:1px 4px; border-radius:3px; }
+  .swatches { display:flex; gap:4px; }
+  .swatches span { width:14px; height:10px; border-radius:2px; border:1px solid #111; }
+</style>
+</head>
+<body>
+  <h1>GrittyCraft 筛网 / 矿脉 / 粗矿 / 矿石碎片 16×16 纹理总览（20 种矿物）</h1>
+  <div class="hint">每张矿物卡片从左到右：<strong>矿脉叠加（石头底）</strong> / <strong>粗矿 raw_*.png（XX矿→粗XX，非“矿”名→本体名）</strong> / <strong>矿石碎片 *_shard.png</strong>；橙框为本次新增（软锰矿、钛铁矿、岩盐）。粗铬铁 (Cr) 与粗黑钨 (W) 已在库中。</div>
+  <h2>五阶筛网（左：透明棋盘格底 / 右：木架深底）</h2>
+  <div class="mesh-grid"><div class="card">
+              <div class="mesh-pair">
+                <div class="checker"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARklEQVR4nGOsSrX4Hx7iyPDk0VMGEDh66hYDKXyGizsr/0NY5PGZ4CZBAal8JgYKAQvITyBnIfuRFD7DaBgwjIYBw3AIAwCnJdOjpSHhnwAAAABJRU5ErkJggg==" /></div>
+                <div class="wood-bg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARklEQVR4nGOsSrX4Hx7iyPDk0VMGEDh66hYDKXyGizsr/0NY5PGZ4CZBAal8JgYKAQvITyBnIfuRFD7DaBgwjIYBw3AIAwCnJdOjpSHhnwAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">草绳网 (T1)</div>
+              <div class="sub">grass.png</div>
+            </div><div class="card">
+              <div class="mesh-pair">
+                <div class="checker"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAY0lEQVR4nGP8/vXdnW2bVjGYWVh/ExGT5nrz6um3UyeOcnn5hTEQI86wdvmMOwxQ8Pj+5UswNrHiTCCTYAIgG2BsYsUZQV4g1dnI4gzkOBtZnIkcZyOLM47GAsNoLFweBHkBABFjVCVNiGZLAAAAAElFTkSuQmCC" /></div>
+                <div class="wood-bg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAY0lEQVR4nGP8/vXdnW2bVjGYWVh/ExGT5nrz6um3UyeOcnn5hTEQI86wdvmMOwxQ8Pj+5UswNrHiTCCTYAIgG2BsYsUZQV4g1dnI4gzkOBtZnIkcZyOLM47GAsNoLFweBHkBABFjVCVNiGZLAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">丝线网 (T2)</div>
+              <div class="sub">silk.png</div>
+            </div><div class="card">
+              <div class="mesh-pair">
+                <div class="checker"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR4nGN8uij//4JlOxmcjJQYQEBOQ5WBFD7D8Sqv/5TQjCDGvnP3GBKi3Bke3bgNNpQkfquHBtgkcmkWkEkMDAz/QX46bqT0H+RHUvgMo2HwfzQMlIZDGAAA+M87jQLdE5YAAAAASUVORK5CYII=" /></div>
+                <div class="wood-bg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR4nGN8uij//4JlOxmcjJQYQEBOQ5WBFD7D8Sqv/5TQjCDGvnP3GBKi3Bke3bgNNpQkfquHBtgkcmkWkEkMDAz/QX46bqT0H+RHUvgMo2HwfzQMlIZDGAAA+M87jQLdE5YAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">铜丝网 (T3)</div>
+              <div class="sub">copper.png</div>
+            </div><div class="card">
+              <div class="mesh-pair">
+                <div class="checker"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGO8cuPe/0uXrzDo6eowEKInTJzEUJCfh0IzLFu96T8DA2E6JbMAK80CMhmkiBiagYHhP8hmZJphwFzg5OQ0QC5wgtpMNRcwEpsOQGDfvn0MIJuRaQaqhEFKZsF/XDRMMbrf4WGQgsNkYmkW9JSFHs+EaOq7gFibqeYCAEE5Tk7dLPvwAAAAAElFTkSuQmCC" /></div>
+                <div class="wood-bg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGO8cuPe/0uXrzDo6eowEKInTJzEUJCfh0IzLFu96T8DA2E6JbMAK80CMhmkiBiagYHhP8hmZJphwFzg5OQ0QC5wgtpMNRcwEpsOQGDfvn0MIJuRaQaqhEFKZsF/XDRMMbrf4WGQgsNkYmkW9JSFHs+EaOq7gFibqeYCAEE5Tk7dLPvwAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">铁丝网 (T4)</div>
+              <div class="sub">iron.png</div>
+            </div><div class="card">
+              <div class="mesh-pair">
+                <div class="checker"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAO0lEQVR4nGPYceHBf7eguP91/fPANKl8BqjgAjCHgYFkPgO5NsP4DOTaDOMzjIbBgtEweDAaBhceLAAA11gdvwfVMkgAAAAASUVORK5CYII=" /></div>
+                <div class="wood-bg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAO0lEQVR4nGPYceHBf7eguP91/fPANKl8BqjgAjCHgYFkPgO5NsP4DOTaDOMzjIbBgtEweDAaBhceLAAA11gdvwfVMkgAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">合金细网 (T5)</div>
+              <div class="sub">alloy.png</div>
+            </div></div>
+  <h2>全部 20 种拟真矿物（矿脉 + 粗矿 + 碎片）</h2>
+  <div class="grid"><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAiElEQVR4nGNgGGjAiMxZ7GH9/+qT1wyX3n0B87c9e4Yijw0wIWt+6R7N8PL7LwZxTjbyXFCho/YfRJPiAooBI7EKkcMH2WVMpGgGAVD4eElJ/SfagMVImkEBDMIkAy8pqf/ItuK0qQIaC6QAJnRn9vRPI2wbEmCEMQYkDaC4ABfAFf8kAXyxAAC51FZ/KT1xfAAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_hematite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgGGjAiEvCQEz8PzL/wquXWNWy4NJYbKSCIt57juE/NoNY0DXDNF598houLpJcwODxZAKM+x/ZEEZ8ml99/wWmxTjZ4HwQe8erj3CXMKF7AdlmbODSuy+4w+Aqks0gm5BtBoEXUBoZMMEYICeBnIYO0DU/+/MXJSCZcDkVpBEUeLhshgFGdAFQYEqxMGNVjG47VgOwJSJCiYlhhAMApQpZJwQzr3YAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 hematite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNgGAWMxASBgZj4fxj7wquXKHpYiNFcbKQCZr90j2ZgaG/8j2wIIzGarz55Dea/+v6L4cX3XwzP/vyFu4SJVM3ogAWfC0Ca0TUi206UF6RYmOEasQUiQQAyBDkWRgENAABxHT55M6lxSAAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">粗赤铁 (Fe) <span class="shape">chunk</span></div>
+              <div class="swatches"><span style="background:#A3483B"></span><span style="background:#782C26"></span><span style="background:#4A1A1A"></span><span style="background:#8C8F96"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdElEQVR4nGNgoDZYsefif7I151W0/rd28Pgvq6BGtCFMyJrPnjgMZsspKDEQawgjMgdk+6MH98Dsxw9uocgNDrCCFgHMSKxmWADDACisQOHESKwLQLajaybZj7IKarjTSB4ZiQiekPLITEQgAPfH4E9EuAAALGxJG+5Cr7kAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_magnetite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR4nGNgoCUQl5T7D8Jka86raP2/Ys9FvIYw4tIcHp8OZp89cZjB2MKWYeXCmQwvnz/CUM9ESDMyDZPHaoA4mgRM06ePH8AYBEBeQlfLhGwruiEwjR/ev4OLiUlI4faCiroWXs37d25G4aMYcBbqZJAhIDa6QjZ2DgZsgBE5DGAuANmObgAM/Pr5AyU2mGAMkOCdm9cwnA3SAMLYNKO4AAbQAxKmASSOLR0wjAIGAAHAb30NJThwAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 magnetite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaUlEQVR4nGNgGDlAXFLuPwiTrTmvovX/ij0XMQxhIUZzeHw6w9kTh8EYHbAQq/nTxw8MH96/w1DDSEjz/p2bwXyQ5l8/fzC8fP4IRQ8TPhfAnIxLM14XwFzBxs6BUzNRQJzcqBsFDEQDAFakPGuthlEuAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗磁铁 (Fe) <span class="shape">crystal</span></div>
+              <div class="swatches"><span style="background:#6E7885"></span><span style="background:#3B4048"></span><span style="background:#1D2026"></span><span style="background:#A8BCD1"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAh0lEQVR4nGNgoBa4uTL6/7RYlf+VHjL/SdHHCCKOdFn/v3T5JVzw2PUPDEvOvAHLEQJMIAJZM6mAEcaIMRGBO51Y26kCGIkJ3L1bTsL5WYvvMGKEAS4AClxkzeheJWjAJbTABcUOyV6IoXXgMuIKMGITEyOMgZ4aiTUERRKUF2ABRdfERBEAAEd7SOrPHjoWAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="粗矿 raw_limonite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nGNgGGjAiEvCSkXkPzL/2J03WNWy4NLYlaaOIl42i+E/NoNY0DXDNF66/BIu7uxjzhBjCef/RzaEEZ/mJ29+gGkZEQ44H8RecvwD3CVM6F5AthkbOHb9A+4wuIRkM8gmZJtB4NFrCI0MmOAm33nDCHIaOkDXfO8DakAy4XIqSCMo8HDZDAOM6AKgwFQSwK4Y3XasBmBLRIQSE8MIBwCq8lW6xhHqagAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="碎片 limonite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZklEQVR4nGNgGAWMxASBlYrIfxj72J03jCQZYKUi8r8rTR3MFpVXYEis3oliCCMxmi9dfgnmP3nzg+HR6x8M9z4gXMJEqmZ0wILPBSDN6BqRbSfKC0oCCI3YApEgABmCHAujgAYAAAA5OginQOviAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗褐铁 (Fe) <span class="shape">chunk</span></div>
+              <div class="swatches"><span style="background:#C48A3B"></span><span style="background:#965D24"></span><span style="background:#5C3414"></span><span style="background:#D9A95B"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAm0lEQVR4nGNgoBAwwhjdD5b8P37jGsO1U7cZ3px+wPBm82m4HD7ABCJEfE3/z120ES5YPjkfLEa0ASCgZaYKth0EOnMnEu0CRhgD2UZiNdMHiPia/gcFcNCOqv8aTaH/cYYBLs0ipgoMsNhJjvPHCFxGfJrtsl3hAQsC2KKXEZcBMEOQ+TQJXEZkDjmpkQnGIDc1osQCualxYAEAmgJZ0UHoQNMAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_malachite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAq0lEQVR4nGNgGGjAiE1QyEjtPzbxd+duYahnxKbRoS0ELnbt1G0w/WrDRayGMCJrhmmEaUqO8wfTkzsXMXBJ8jO8Of2A4d/TjyiGsKA7CaQZpnHuoo0M355/xOV97AbANIIASDPIZpiBnacnMhAMA7EAfbitMM0gL3x78h4shu4FJgwjGRgYcsvj4C4AewOqmaAX3kFM/j8XygdpRNaMbjuGF8hJB6OAgXIAAKtYWjtzQg2fAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 malachite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYUlEQVR4nGNgGAWMhIJAyEjtPzL/3blbjEQbIGSk9t+hLQTMvnbqNsOb0w8Y/j39iGIICyHNlhpacAOwASZ8LgBpmty5CMwG2Y4NMBLygliAPlwzuvMJGoAeiOiaR8FgAQCqfitkGhPEHQAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">孔雀石 (Cu) <span class="shape">banded</span></div>
+              <div class="swatches"><span style="background:#52B87A"></span><span style="background:#288255"></span><span style="background:#144D35"></span><span style="background:#8BE0A4"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR4nGNgoDa4dyj6/4pu3f9pARL/iVHPhK751MlLDIcvZNDeZgyQFiBBvmaag3t4vMdEjOaBCdh7h6LBGonWfI9M25go9ScjiADZvO/oa7DArA0vwGIjCAAA44ZLAlJiw7gAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_chalcopyrite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4nGNgGGjAiE3Q3ljsPzbxg2dfYahnxKZxfr8rXOzUyUtgevqKl1gNYUTWDNMI03T4QgaYlhXpY1CQ4WLYd/Q1w83H/1AMYUF3EkgzTKOtwQyGB0++4fI+dgNgGkEApBlkM8jAx29AIs0M6IAJxgA5K7FwN1wjsmaQF35/xdSMYgAyePymCEyDDAG55t7Drwy4ACO6ACgwMyPEwZrRNaIHIFYDSE0Ho4CBcgAA+5FXJK/iKjwAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 chalcopyrite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAa0lEQVR4nGNgGAWMhILA3ljsPzL/4NlXKHpYCGme3+8KZp86eYlh39HXDAwMYv+RDWEhpLl3phWYb2twCas6JnwuANkqK9IHZkNsJzEM7I3F/mdGiMM133z8DyMMGPEZADMExkbXPAoGCwAAAHQolBc+uiEAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">粗黄铜 (Cu) <span class="shape">banded</span></div>
+              <div class="swatches"><span style="background:#DEC25B"></span><span style="background:#A88B2D"></span><span style="background:#665018"></span><span style="background:#6B5B95"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAg0lEQVR4nGNgGGjACGNEpRX8v3P9Klzi1OHdcDl8gAnGAGkWMXaDS8gpafwnyQAQeHN2FwOpgBGZg2zro3s3iPIC0QAURma2rv/RvcZErGZYAOv4JaO4lIkYA5BjBz2cGBmIBDQLH0Zcfn3x9DFRNjEhc5ATk4S0LFGJCcMGmqYFmgAABOU6DuQloHgAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_chalcocite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNgGGjAiEtCQkr+PzL/xbOHWNUy4tLo5BOIIr5vy3qsBrGga4ZpvHP9KlxcxNiNQU5ZDcb9j2wIIz7NXz5/AtM8vHxwPoj96O4tuEuY0L2AbDM28OLpYwacXriDZDPIJmSbwfSnjxgGMsFNfvaQEeQ0dICu+deP7ygByYTLqSCNoMDDZTPeaGTj4MSqGN12rAZgS0SEEhPDCAcAUYJW1IWhP6MAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 chalcocite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGNgGAWMxASBhJT8fxj7xbOHjCQZICEl/9/JJxDM/sAlzXBu1RQUQxiJ0Xzn+lUw/8vnTwxfPn1k+PXjO9wQJlI1owMWfC4AaUbXiGw7UV5g4+CEa8QWiAQByBDkWBgFNAAAFJI94+XeVVkAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">粗辉铜 (Cu) <span class="shape">chunk</span></div>
+              <div class="swatches"><span style="background:#5A6670"></span><span style="background:#363D45"></span><span style="background:#1E2228"></span><span style="background:#4A708B"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAR0lEQVR4nGNgoCa4cv7kfy8Lvf9kG6AmI/4fhKnqqtrUULCrKDJYjRiXeVFqy+AK6FpqBRwDNYEXIRddoVcqrKVb+NAtYQEA9Mw1i898OOwAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_cassiterite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR4nGNgGGjAiE1QRlzsP7rYk5evsKplxKYx0c8ezGeW1mc4tWMVmG3mEcYwZ/okDIMYkTWDNII0gQBM4/vPXxlmL1nGUJaZitUQFmTT0G0EgZ2r54M1gwzC6wUZcbH/eooScBvXbNwN1izIy41i2NuPXxi+/f4PdwUjehikZOaBXQEyCKQZRt958hKsBlkzCDChOwmm2T00EW5z1/TZWJ2P4QJkV4DAsjmTGZABuu0kpQN8aWEUMFAGAMUKZwkhgWbjAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 cassiterite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaklEQVR4nGNgGAWMhIJARlzsPzL/yctXKHqYCGlOycxjSPSzZ9BTlGAAsdENZCKk+dSOVQxnL99k6Jo+G6s6FnwuAGl+//krg3toIkOQrx8+pbhd0dDQ8l9NRhyM0Z1PciA+QQvAUTBYAACkPSX6zBseGgAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">锡石 (Sn) <span class="shape">spotted</span></div>
+              <div class="swatches"><span style="background:#7D6555"></span><span style="background:#4A382E"></span><span style="background:#261C17"></span><span style="background:#D4CFC9"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbklEQVR4nGNgoBAwwhjrth36f+TwUTC7r70SLk4IMMEYIM2ygooMF86eJskFLDAGSOMFBtI00xes23bof1Fl+3+cYUAIgMKI1PAhCjDikiA2WplwSRAbrSy4JAYmWtfhiCp8alDCgJiooll0kg0A/JU+/fmVvncAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_galena.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR4nGNgoCXQ0TP7D8Jka1637dD//q4VeA1hwqW5qaMHzH78/j4DiI3LECZ8mo8cPopCw+SxGqCDJgHT9PLFczAGAZCX0NUyIduKbghM4/OnT+Bi+sYWuL3g5h2IV/Pa1WtQ+CgGHIE6GWQIiI2uUExChgEbYEQOA5gLQLajGwADr148Ybhy6RQjhguuXDrFuGvregxngzSAMDbNIMCCzIFKogQkTIMOA8N/dM2jgAEMANVOcvJ0A2ulAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 galena_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGNgGDlAR8/sPwiTrXndtkP/+7tWYBjCQozmpo4ehiOHj2KVZyFW88sXzxmeP32CoYaRkOa1q9eA+SDNr148Ybhy6RSKHiZ8LoA5G5dmvC6AuUJMQganZqKADrlRNwoYiAYAT808Kil/J2sAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">粗方铅 (Pb) <span class="shape">crystal</span></div>
+              <div class="swatches"><span style="background:#AEB6C2"></span><span style="background:#727987"></span><span style="background:#424652"></span><span style="background:#8F8AA8"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVUlEQVR4nGNgoDZ4sSPtP9maj3dZ/O8Klvvvqy1AviG+lGimKXhBq7BhIkbz4ZPPGB6++clgq8GHEUaMxLgAZPvhG5/A7M1XPzAO8TRwfHgnNgZyAADG4zaGojwcpAAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_sphalerite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgoCUwkhf6D8Jkaz7eZfH/xY40vIYw4dI8NVsNzF40ewcDiI3LECZ8mg+ffIZCw+SxGmCEJgHT9PjtTzAGAZCX0NUyIduKbghM44PXEBoErBVZcXshwoQHr+Zl2+6j8FEMOAx1MsgQEBtdoTTPPwZsgBE5DGAuANmObgAMPP3CxHDu4TtGDBece/iOccWZLxjOBmkAYWyaQYAFmQOV/I8cNHAN8kL/0TWPAgYwAAAeCmyx8kCIewAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="碎片 sphalerite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbUlEQVR4nGNgGDnASF7oPwiTrfl4l8X/FzvSMAxhIUbz1Gw1hsMnn4ExOmAhVvPjtz8ZHrz+ycDAwISihpGQ5mXb7oP5IM1PvzAxnHv4DkUPEz4XwJyMSzNeF8BcIc3zD6dmooARuVE3ChiIBgBlejsoDtZfVwAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">粗闪锌 (Zn) <span class="shape">crystal</span></div>
+              <div class="swatches"><span style="background:#C78A38"></span><span style="background:#8A531E"></span><span style="background:#4D2B10"></span><span style="background:#E8B866"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4nGNgoAX4////f2LVMqEL3Hjw4v/8FVsYkjJLiTYERTOCx0CaIfOWb/5PijhJBv0nIUzgXgEZRFY4UOR8bJrJcsV/ND8T7ZJ5ePxN0CU30NLA4AE3oFGKSx4jL6ADDQUJxiOHDlHdYXAAAMOMSuG5VOzwAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="粗矿 raw_argentite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR4nGNgGGjAiE3Q1tHzP7rY4f3bsaplxKZx9vz5YP6KBXMY5NT1wexHNy8y7D14FMMgRmTNII0gTSAA0/j40SOGurIshvkrtmA1hAXZNHQbwTZwCoI1gwzCBpiQOSDNIIWJET5wzbJycmDD/n9/D+arauighBEjehg421vDDQJphtFHDh0Cq7l94wqKF5jQnQTTDLIR5g2Yi7ABRnQBmCvA4fDyI4ocuu1YDcCVDvClhVHAQBkAAGcSYaChF7UIAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 argentite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcElEQVR4nGNgGAWMhILA1tHzPzL/8P7tKHpYCGl2trdmiEhIYTh2/DTDo5sXQcL/kQ1hIqRZTl0frDkxwgerOhZ8LgBpfvzoEcP/7+8ZkrMOkR4GtlBXPHr5Ecy/feMKRhgw4jMAZgiMja55FAwWAAAF5SutAq6jIwAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">粗辉银 (Ag) <span class="shape">spotted</span></div>
+              <div class="swatches"><span style="background:#D8E0E8"></span><span style="background:#9EA7B3"></span><span style="background:#626975"></span><span style="background:#FFFFFF"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjklEQVR4nGNgoBAwwhhXqsL/X7l+H8yOWH8KLk4IMIGIx1va4JqtkwMY8vRk/5NkwMdjF+ECR+duYCAFMMIYyLZOuvSYaC/QB1ypCv+/ItDsPyis0MOHkRjNsACGgWN3n8O9yUTIAH4rfRQ+KJZIcgEIoDsbayBfgfqTlDSANSGVtmWSlJAYYYzBnQ5oCgBceERMVu1dtgAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_bauxite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuklEQVR4nGNgGGjAiE3QRUHyP7rYngfPsaplxKZxQpQdmL+GTZdB4+ImMPuGvh/DkQVTMQxiRNYM0gjSBAIwjU/ef2EIL4lhODp3A1ZDWJBNQ7cRBHgOLANrBhmEDTAhc0CaQQqtkwPgmmUEecCGfXGIAvO1+FhQwogRPQxsErLhBoE0w+hjd5+D1Vz79AfFC0zoToJpBtkI8wbMRdgAI7oAzBUg8G7dTBQ5dNuxGoArHeBLC6OAgTIAADBzX5Q6p9jxAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 bauxite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcklEQVR4nGNgGAWMhILARUHyPzJ/z4PnKHpYCGm2SchmCPl1meHK9fsMN/T9GBgWTP2PbAgTIc0aFzeBNVsnB2BVx4LPBSDNT95/YfjiEMVwrGo66WHgAnXFu3Uzwfxrn/5ghAEjPgNghsDY6JpHwWABAK9WLsbLdLu+AAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗铝土 (Al) <span class="shape">spotted</span></div>
+              <div class="swatches"><span style="background:#D47A57"></span><span style="background:#A85136"></span><span style="background:#6E2E1D"></span><span style="background:#E3B486"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAX0lEQVR4nGNgoCZ4+2jnf2T+xX1t/+d1h6GI4QWJwQbEKybHdYn4LLiI5lx075AMEtFsIzk8yA6nt4T8Sgq4iMXZOMPmLZGBhtN1ibQKNJKj9SIOm2maSgkCqkYtOgAA5N9OoJfptZcAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_pentlandite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAv0lEQVR4nGNgGGjAiE3Q1lT5P7rY4dN3saplxKZxSmcymL/+0D8GOe5LYPajr3oMe7fOxzCIEVkzSCNIEwjAND5++o4hp6iUYePKuVgNYUE2Dd1GiA0HwJpBBjEIYHqBCZkD0gxS6B8O8QLjhwMMstJCYMP+CziA+SpyvChhxIgeBs7eiXCDQJph9OETt8Bq7jz6jOIFJnQnwTSDbIR5A+YibIARXQDmChB4eHkNihy67VgNwJUO8KWFUcBAGQAALeNjpy9jq0IAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 pentlandite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcklEQVR4nGNgGAWMhILA1lT5PzL/8Om7KHpYCGl29k5kCLRjYjh79gLDo696DAwM8/8jG8JESLMc9yWwZv/wZKzqWPC5AKT58dN3DP8FHBhKCstJDwNbqCseXl4D5t959BkjDBjxGQAzBMZG1zwKBgsAAGXUKuj2eCWQAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗镍黄铁 (Ni) <span class="shape">spotted</span></div>
+              <div class="swatches"><span style="background:#D1BE86"></span><span style="background:#9E8B56"></span><span style="background:#615330"></span><span style="background:#EDE2B9"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgGAgQHhTw30BH+z+IzUKqRmVZSYZtew8xPH/5CizGSKzGm7duw/kgzS9fv2YkaEA4Ho0wwEjIqbg0YjUgnAgbsRoQToZGGGABETDNpGgcuMQjLioKTkAwwEKMRpAXkcMIGTDi00hMVGI1ANmZgzdQYQAAmPlerPW1RJ8AAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_chromite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgGGjAiE1QRFj0PzbxN29fY6hnxKbR2d4aLnbz1m0w/eT5K6yGMCJrhmmEafJytgPTqzZtZ+Dh5mZ4/vIVw99/qIawoDsJpBmmcdveQwxfvn7F5X3sBsA0ggBIM8hmmIFzl61hIBgGMpJicFthmkFe+PwFIobuBSYMIxkYGML8POEuALkGphkbYEQXQHYFukZ027EaQGo6GAUMlAMAwdFVSDRvJnYAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 chromite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYElEQVR4nGNgGAWMhIJARFj0PzL/zdvXjEQbICIs+t/Z3hrMvnnrNsPzl68Y/v5DNYSJkGZlWUkwxgWY8LkAZOuqTdvBbJDt2AAjIS/ISIrBNaM7n6AB6IGIrnkUDBYAAHFgJw5wRy15AAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗铬铁 (Cr) <span class="shape">banded</span></div>
+              <div class="swatches"><span style="background:#575250"></span><span style="background:#302C2B"></span><span style="background:#171515"></span><span style="background:#7A6F69"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAK0lEQVR4nGNgoBWYvXjDf7I1xyRm/9cztPgvIib1f6RoJgWMBu7wDKABBwAo0zrIqZ0oBgAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_wolframite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgGGjAiE1QSFj8Pzbxd29fYqhnxKbRyy8ELnbpwlkw/eTRfayGMCJrhmmEacotqgDT7Y1VDDy8fAzPnj5i+Pf3L4ohLOhOAmmGaZzc18Hw5fMnXN7HbgBMIwiANINshhlYWZzFQDAMZOQU4bbCNIO88OnTB7AYuheYMIwE2VTfBncByDUwzdgAI7oAsivQNaLbjtUAUtPBKGCgHAAAf/hXg/Lb74wAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 wolframite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYUlEQVR4nGNgGAWMhIJASFj8PzL/3duXjEQbICQs/t/LLwTMvnThLMOzp48Y/v39i2IICyHN9k6ucAOwASZ8LgBpam+sArNBtmMDjIS8ICOnCNeM7nyCBqAHIrrmUTBYAAC+LSsFwo17pwAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">粗黑钨 (W) <span class="shape">banded</span></div>
+              <div class="swatches"><span style="background:#5C616B"></span><span style="background:#2E3138"></span><span style="background:#14161A"></span><span style="background:#9BA3B0"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGNgGGjACCLiUkv/P39yn+HBvVsYChSU1FDE3755yfDu7UtGFANAQEhY/D8DEQBZ8+AAjMgcV8+Q/+jhYGnnznD80E4UMeRwYEQ3kZiwGFzhwIjud2x+xhb/KAYQ4/fB5W8GJIDVWdjSAwyAwmjLukW40wEM4AsT5PAAAAYGRAnialeuAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="粗矿 raw_bituminous_coal.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnklEQVR4nGNgGGjAiEtCUEjsPzL//btXWNUy4tJoYm6HIn7m5CGsBrGga4ZpfHDvFlzc0s6dQQTB/49sCCM+zd+/fQXTnFzccD6I/eb1C7hLmNC9gGwzNvD2zUsGnF54gGQzyCZkm0Hg27cvGAYywRggJ4Gchg7QNf///x8lIJlwORWkERR4uGzGG42MjNiTB7rtWA3AlogIJSaGEQ4AOidZPuq0ojQAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="碎片 bituminous_coal_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGNgGAWMxASBoJDYfxj7/btXjCQZICgk9t/E3A7MlpRRZNi8diGKIYzEaH5w7xaY//3bV4Zv374w/P//H24IE6ma0QELPheANKNrRLadKC8wMjLCNWILRIIAZAhyLIwCGgAAV6c81YNWtqcAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">炼焦烟煤 (C) <span class="shape">chunk</span></div>
+              <div class="swatches"><span style="background:#454954"></span><span style="background:#25272E"></span><span style="background:#121317"></span><span style="background:#5E6575"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVR4nGNgoCb4/////0/vn/2/dv7Af2L1MMIYII1PHtyCS1w4f44hKqkILo8LMMEYfIJSBBUTBZbN6/sPwgyDDvxHCmBkF7IQoxmk8fqFg/gDER9Ajh10wMhAJEB2Ntbo/Y/Dj4QAE4zx+cNzuFMNDI1QbMQHGEly5vAEADb/UJbGwOmpAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="粗矿 raw_calcite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR4nGNgoCVIigv/D8Jka/70/tl/ECDZkCSoZhC+dv4AmMZlCBM2zRMm9oPZTx7cQqFh8lgNSEKTgGl6+eIFGIMAyCXoalnQbEUxBKbx+fNncLHYyECGxcvXY/dCSWEmXs1nTxxC4aMY8ATqZJAhIDa6QhcHcwZsgBE5DGAuANmObgAM7DlwkmHeopWMGC6Yt2glY0//dAxngzSAMDbN8ECEAagkSkAiafiPrnkUMIABAHhphOCWuJzOAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 calcite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAa0lEQVR4nGNgGDkgKS78PwiTrfnT+2f/QQDdEBZiNE+Y2M/w5MEtBgYGEEYFLMRqfvniBcPz588w1DAS0nz2xCEwH6R5z4GTDPMWrUTRw4TPBRBn49ZMECTFhf9fNq+P/NAHAYo0jwIGogAAxbJCyWXGrKwAAAAASUVORK5CYII=" /></div>
+              </div>
+              <div class="name">方解石 (CaCO3) <span class="shape">crystal</span></div>
+              <div class="swatches"><span style="background:#F2EFE6"></span><span style="background:#D6CFC0"></span><span style="background:#A69E8E"></span><span style="background:#FFFFFF"></span></div>
+            </div><div class="card ">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4nGNgoDb4/2Pmf7I1f30W/P/KDrX/IJpYPUzImu9fugxmg+j+UhHSXdJfKgJ2AVmaaQ7+QwOXrED+ihS46IHMRIxm5MAFgVn9B+HyjMS4ABaors5CDLv3vmMo7H7DOPAJCGsY3Cc3AYEASOPgTECEAACSw1pWjYF/lwAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_native_sulfur.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR4nGNgoCUI8xD5D8Jka/76LPj//x8zSTckDKoZhK/sUAPTuAxhwqZ5/jx7MPv+pcsoNEweqwFhaBJwzQ++gzEIgFyCrpYJ2VYMQ6Aa79yF0CAQG8CJ2wt1BUJ4Ne/bdAqFj2LAfaiTQYaA2OgKLXUZsAJG5DCAuQBkO7oBMHD8MgPDqh1vGDFcsGrHG8amCe8wnA3SAMLYNIMACzIHKokSkAgNIv/RNY8CBjAAACX3eBRM1AxPAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 native_sulfur_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbUlEQVR4nGNgGDkgzEPkPwiTrfnrs+D//3/MxDCEhRjN8+fZM9y/dJmBgQGEUQELsZrvP/jOcOfudww1jIQ079t0CswHaT5+mYFh1Y43KHqY8LkA4mzcmvG6AOYKS10GnJqJAmHkRt0oYCAaAABO5Dv2SdyfGwAAAABJRU5ErkJggg==" /></div>
+              </div>
+              <div class="name">自然硫 (S) <span class="shape">crystal</span></div>
+              <div class="swatches"><span style="background:#F5E653"></span><span style="background:#D4B826"></span><span style="background:#8F7514"></span><span style="background:#FFF899"></span></div>
+            </div><div class="card is-new">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhUlEQVR4nGNgoDaoKGj9j8wXEZJA4eMFkaGJYMX6Omb/SdYsAlUMMgRkAMwQdBcRdLY+VDPIQJihMMMIAn0sToexiXIJTUEFkgtIClxssUN0mOCLHRhgZCACwDR9/vKJ4dOnD2CxN+9eYOqtwBLSRMdIJNSJJAcQshOVFDRIT8K4nEs3AAC1QUxLDDf1IQAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="粗矿 raw_pyrolusite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtUlEQVR4nGNgoBUQ5Bf9j42NDphwaU5PLIBr9HDzwWkIEy5bHz69wyAnq8gQGZr4/9r1qzhdwoTLVhgAaf785RPYMEFBYQx5RnQXgJwL04gMQIZ8+vSB4e/fvwzvP75mxOoCDzcfsEZ5aRUUjTDN2LzKiCwIciZMEy8PH5wNAsgGILuCCSYIEnj0+D6Ks58+e8RACDAhc2CGgGyDaQaxwwJisdqO4gVkAPMjSCF6qCNrHgVUAgAvTHAsR/T4IQAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="碎片 pyrolusite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4nGNgGDlAkF/0PzZxJmI1picWYDWEkZBmDzcfMPva9asMjx7fB7Pff3zNSNAFglDNII3y0ioMn798YmBmZmYg2gWC/KL/5WQVwRo/ffoAF//79y9xLnj/8TUjyMlhAbFwjeiaiQKC0IDDFQujYDAAAEh/NUIBgjAfAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗软锰 (Mn) <span class="badge">NEW</span><span class="shape">radial</span></div>
+              <div class="swatches"><span style="background:#595561"></span><span style="background:#2F2C36"></span><span style="background:#141218"></span><span style="background:#787085"></span></div>
+            </div><div class="card is-new">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAk0lEQVR4nGNgGGjACGOsmH3o/7Fz2+ASFy+dZ7j/8C7Doyd34GqwARYYA6QZpAkdyMmo/MdnCCMyx97a/T/IVhAQFBBieP/hHZhNyBUDCxgJKSAUuCyEDMAVuDDAQsgAZM0fPr7HkGdkIAKAohKZjxwrjDBGXmbFf1ISEAwwgQhQQCE7V1FeGcNWXABuCz5nDm4AAHR8UAVF3BplAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="粗矿 raw_ilmenite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVR4nGNgGGjAiE1QXFTmPzbxl6+fYKhnxKYxPCQGzLcy8gLTx85tA9Mr1yzBMIQRWTNM48VL53E6+catqyiGMKErwKcZBNjZOVC8yIRN84eP7+E4M6EaLg/iowNGZC9oqGljKBLgF4Sz7z+8C6YfPbnDiDMQNbAYAgLvP7yDs3/+/AEPB0Z0hSBDQP7EBZA1YzUAXzrAlRZGAQNlAABnAUzRFX8GYAAAAABJRU5ErkJggg==" /></div>
+                <div class="tile" title="碎片 ilmenite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4nGNgGAWM+IJAXFTmP7rYy9dPUPSw4NMcHhLDYGXkBeYfO7eN4eKl8yDmf2RDGPFphmqAgw8f3zO8//CO4efPH3CXMOFyAUgzSAMIZyZUg8VAmtG9wYjPC+zsHBjiyLbjNYDYQBwFgwEAAKYyOV+B1WF8AAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">粗钛铁 (Ti) <span class="badge">NEW</span><span class="shape">plate</span></div>
+              <div class="swatches"><span style="background:#6E6978"></span><span style="background:#3F3B47"></span><span style="background:#1E1C24"></span><span style="background:#A89BC2"></span></div>
+            </div><div class="card is-new">
+              <div class="ore-row">
+                <div class="tile" title="矿脉叠加 (石头)"><img class="stone-bg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR4nGNgoBb4////QzB+/eEhKfpYkDkf7z5kuH72AgNZBpxYtZFhcIP/OMKIhRRDsIUREyWaaQf+k5AmWCh1Mgs2QZqmif9Q7+F1AT5A39ggBgAANyZIMUQ/81YAAAAASUVORK5CYII=" /></div>
+                <div class="tile" title="粗矿 raw_halite.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVR4nGNgGGjAiC5QkpT5EJvCnnnT5QmaVpKU+fD///+o+PUHMI3LYBZsgh/voqn9+IEh2N0dxHqI7homXK7h5xcAYzBbWZ7BIsyfobuznbALPkJtv3vzJpgWkRBHEYe5BOYKJmy2v3nxEquh6OJYXXD97AUU/uunzxk0jQ0wxEmOxmCI0xnW7txJXJRiMxiX4aOAgTIAAJlJUiE0ngZBAAAAAElFTkSuQmCC" /></div>
+                <div class="tile" title="碎片 halite_shard.png"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaUlEQVR4nGNgGAWMuIKgJCnzIbpYz7zp8kQFWUlS5sP///8j8OsPD7EZCAIs+Az6eBei582LlwzB7u4g5kN0VzDh08zPLwDW/Prpc5yWsOCSuH72Agp/7c6dWMOAEZcB6H4mOgBHwQAAAEQ6M3ShPdhKAAAAAElFTkSuQmCC" /></div>
+              </div>
+              <div class="name">岩盐 (NaCl) <span class="badge">NEW</span><span class="shape">cube</span></div>
+              <div class="swatches"><span style="background:#FFFFFF"></span><span style="background:#F0DCE0"></span><span style="background:#C7A9B0"></span><span style="background:#FFEBF0"></span></div>
+            </div></div>
+</body>
+</html>

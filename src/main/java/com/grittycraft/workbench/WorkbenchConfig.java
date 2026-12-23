@@ -4,27 +4,25 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * Code-driven slot configuration for a workbench.
- * Controls how many slots (from top-left) are enabled in the 3x3 material grid
- * and how many tool slots appear on the right side.
+ * The main 3x3 grid is always fully available for crafting recipes.
+ * {@code materialSlots} controls top-left horizontal auxiliary material slots (rope, glue, etc.).
+ * {@code toolSlots} controls top-right horizontal tool slots.
  */
 public record WorkbenchConfig(int materialSlots, int toolSlots) {
     public static final int GRID_SIZE = 9;
-    public static final int MAX_TOOL_SLOTS = 6;
+    public static final int MAX_MATERIAL_SLOTS = 4;
+    public static final int MAX_TOOL_SLOTS = 4;
 
-    public static final WorkbenchConfig DEFAULT = new WorkbenchConfig(4, 1);
-    public static final WorkbenchConfig MOUND = new WorkbenchConfig(4, 1);
-    public static final WorkbenchConfig TABLE = new WorkbenchConfig(6, 2);
-    public static final WorkbenchConfig SMITH_STATION = new WorkbenchConfig(9, 3);
-    public static final WorkbenchConfig BASIC_MACHINE = new WorkbenchConfig(9, 3);
-    public static final WorkbenchConfig ALLOY_MACHINE = new WorkbenchConfig(9, 4);
+    public static final WorkbenchConfig DEFAULT = new WorkbenchConfig(2, 1);
+    public static final WorkbenchConfig MOUND = new WorkbenchConfig(2, 1);
+    public static final WorkbenchConfig TABLE = new WorkbenchConfig(3, 2);
+    public static final WorkbenchConfig SMITH_STATION = new WorkbenchConfig(4, 3);
+    public static final WorkbenchConfig BASIC_MACHINE = new WorkbenchConfig(4, 3);
+    public static final WorkbenchConfig ALLOY_MACHINE = new WorkbenchConfig(4, 4);
 
     public WorkbenchConfig {
-        materialSlots = Math.max(0, Math.min(GRID_SIZE, materialSlots));
+        materialSlots = Math.max(0, Math.min(MAX_MATERIAL_SLOTS, materialSlots));
         toolSlots = Math.max(0, Math.min(MAX_TOOL_SLOTS, toolSlots));
-    }
-
-    public boolean isMaterialSlotEnabled(int gridIndex) {
-        return gridIndex >= 0 && gridIndex < this.materialSlots;
     }
 
     public static WorkbenchConfig forBlock(Block block) {

@@ -1,6 +1,7 @@
 package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
+import com.grittycraft.multiblock.MultiblockCatalog;
 import com.grittycraft.processing.CraftingToolCatalog;
 import com.grittycraft.processing.ProcessingCatalog;
 import com.grittycraft.station.StationCatalog;
@@ -95,6 +96,19 @@ public final class GrittyCreativeTabs {
                         out.accept(ProcessingCatalog.COPPER_MESH.get());
                         out.accept(ProcessingCatalog.IRON_MESH.get());
                         out.accept(ProcessingCatalog.ALLOY_MESH.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> MULTIBLOCKS = TABS.register(
+            "multiblocks",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.multiblocks"))
+                    .icon(() -> new ItemStack(MultiblockCatalog.ADVANCED_BLAST_FURNACE_CONTROLLER.get()))
+                    .displayItems((params, out) -> {
+                        out.accept(StationCatalog.COKE_OVEN_CONTROLLER.get());
+                        out.accept(StationCatalog.BLAST_FURNACE_CONTROLLER.get());
+                        MultiblockCatalog.allItems().forEach(item -> out.accept(item.get()));
                     })
                     .build()
     );

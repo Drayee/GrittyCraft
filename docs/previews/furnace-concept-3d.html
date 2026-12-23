@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GrittyCraft 熔炉演进蓝图（2×2 等轴测体素预览）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: #14222c;
+    background-image:
+      linear-gradient(rgba(120,165,195,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,165,195,.12) 1px, transparent 1px),
+      linear-gradient(rgba(120,165,195,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,165,195,.05) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+    color: #eef3f7; font-family: system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .frame {
+    width: 100%; max-width: 920px;
+    border: 2px solid #968762; padding: 12px;
+    background: rgba(17, 29, 38, 0.72);
+    box-shadow: 0 20px 50px rgba(0,0,0,.55);
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(180,200,215,.22);
+  }
+  .cell {
+    padding: 16px 18px 12px; position: relative;
+    border: 1px solid rgba(180,200,215,.16);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .meta { width: 100%; text-align: left; margin-bottom: 6px; }
+  .title { font-size: 16px; font-weight: 700; color: #f7f4ec; }
+  .en { font-size: 12px; color: #d8dee6; font-weight: 600; }
+  .sub { font-size: 11px; color: #9db0bf; margin-top: 2px; }
+  canvas { display: block; }
+  .bar { display: flex; gap: 14px; align-items: center; font-size: 12px; color: #c4d2de; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span><strong>GrittyCraft 熔炉演进蓝图</strong> · 与 <code>models/block/multiblock/*.json</code> 结构一一对应</span>
+    <label>切层预览：<input type="range" id="cut" min="1" max="5" value="5" /> <span id="cut-v">全部</span></label>
+  </div>
+  <div class="frame">
+    <div class="grid">
+      <div class="cell">
+        <div class="meta">
+          <div class="title">1. 简易xx砖炉</div>
+          <div class="en">(Simple Brick Kiln - 3×3×3)</div>
+          <div class="sub">阶梯炉身 · 拱形火口 · 顶部烟道 · 锻铁铆钉</div>
+        </div>
+        <canvas id="c1" width="380" height="310"></canvas>
+      </div>
+      <div class="cell">
+        <div class="meta">
+          <div class="title">2. 简易黑曜石/玄武岩炉</div>
+          <div class="en">(Obsidian &amp; Basalt Furnace - 3×3×3)</div>
+          <div class="sub">耐高温石炉 · 锻铁加固 · 排渣口 · 铜箍鼓风口</div>
+        </div>
+        <canvas id="c2" width="380" height="310"></canvas>
+      </div>
+      <div class="cell">
+        <div class="meta">
+          <div class="title">3. 多方块高炉</div>
+          <div class="en">(Multi-Block Blast Furnace - 3×3×4)</div>
+          <div class="sub">多层阶梯 · 左右鼓风 · 出铁槽 · 爬梯与炉喉</div>
+        </div>
+        <canvas id="c3" width="380" height="330"></canvas>
+      </div>
+      <div class="cell">
+        <div class="meta">
+          <div class="title">4. 高级高炉 / 电弧高炉</div>
+          <div class="en">(Advanced Blast Furnace - 3×3×5)</div>
+          <div class="sub">不锈钢外壳 · 电力接口 · 石墨电极 · 铜冷管</div>
+        </div>
+        <canvas id="c4" width="380" height="350"></canvas>
+      </div>
+    </div>
+  </div>
+
+<script>
+const P = {
+  brick: ['#C87B5F','#A86048','#783E2D'],
+  stone: ['#9A9FA6','#7D828A','#565A61'],
+  iron:  ['#7C828C','#52575F','#34373D'],
+  obs:   ['#3B2B4F','#221830','#120C1C'],
+  basalt:['#707680','#52565E','#383B42'],
+  copper:['#E8A878','#C77A4A','#854828'],
+  steel: ['#CED7E0','#A5B0BC','#6E7782'],
+  frame: ['#6E7480','#454952','#2B2E33'],
+  elec:  ['#42454D','#292B30','#16171A'],
+  insul: ['#D9CFC1','#B8AE9E','#857C6E'],
+  hv:    ['#F0C63C','#C79B20','#2A2A2D'],
+  glow:  ['#FFF2A6','#FF9B26','#D94E18'],
+  red:   ['#E05A47','#B83D2E','#7A2218'],
+  cyan:  ['#8CE0F5','#5DA9BF','#336D80'],
+};
+
+function box(ctx, ox, oy, x, y, z, w, h, d, col, s) {
+  const iso = (X, Y, Z) => [ox + (X - Z) * s * 0.866, oy + (X + Z) * s * 0.45 - Y * s];
+  const poly = (pts, fill) => {
+    ctx.fillStyle = fill; ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(...iso(...p)) : ctx.moveTo(...iso(...p)));
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.42)'; ctx.lineWidth = 1; ctx.stroke();
+  };
+  poly([[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z+d],[x,y+h,z+d]], col[0]);
+  poly([[x,y,z+d],[x+w,y,z+d],[x+w,y+h,z+d],[x,y+h,z+d]], col[1]);
+  poly([[x+w,y,z],[x+w,y,z+d],[x+w,y+h,z+d],[x+w,y+h,z]], col[2]);
+}
+
+function drawSmoke(ctx, cx, cy, t, count=5) {
+  for (let i = 0; i < count; i++) {
+    const k = (t * 0.0005 + i / count) % 1;
+    const r = 6 + k * 14;
+    ctx.fillStyle = `rgba(210,220,230,${(1 - k) * 0.28})`;
+    ctx.beginPath();
+    ctx.arc(cx + Math.sin(k * 6 + i) * 7, cy - k * 42, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function render(t) {
+  const cut = +document.getElementById('cut').value;
+  document.getElementById('cut-v').textContent = cut >= 5 ? '全部' : `前 ${cut} 层`;
+
+  // 1. Simple Brick Kiln (3x3x3)
+  const g1 = document.getElementById('c1').getContext('2d'); g1.clearRect(0,0,380,310);
+  if (cut >= 1) {
+    box(g1,190,235,0,0,0,3,0.65,3,P.brick,34);
+    box(g1,190,235,-0.04,0.45,-0.04,3.08,0.22,3.08,P.iron,34);
+  }
+  if (cut >= 2) {
+    box(g1,190,235,0.18,0.67,0.18,2.64,1.25,2.64,P.brick,34);
+    box(g1,190,235,0.14,0.67,2.54,0.3,1.28,0.3,P.iron,34);
+    box(g1,190,235,2.56,0.67,2.54,0.3,1.28,0.3,P.iron,34);
+    box(g1,190,235,0.92,0.72,2.78,1.16,0.92,0.14,P.glow,34);
+    box(g1,190,235,0.8,0.52,2.76,1.4,0.2,0.35,P.stone,34);
+    // Side grate
+    box(g1,190,235,2.78,0.88,1.0,0.12,0.65,0.9,P.iron,34);
+  }
+  if (cut >= 3) {
+    box(g1,190,235,0.45,1.92,0.45,2.1,0.55,2.1,P.brick,34);
+    box(g1,190,235,1.05,2.47,1.05,0.9,0.75,0.9,P.brick,34);
+    box(g1,190,235,1.18,3.15,1.18,0.64,0.1,0.64,P.iron,34);
+    drawSmoke(g1,190,82,t);
+  }
+
+  // 2. Obsidian & Basalt Furnace (3x3x3)
+  const g2 = document.getElementById('c2').getContext('2d'); g2.clearRect(0,0,380,310);
+  if (cut >= 1) {
+    box(g2,190,235,0,0,0,3,0.72,3,P.basalt,34);
+    box(g2,190,235,1.0,0.08,2.95,1.0,0.42,0.55,P.iron,34);
+  }
+  if (cut >= 2) {
+    box(g2,190,235,0.16,0.72,0.16,2.68,1.28,2.68,P.obs,34);
+    box(g2,190,235,0.12,0.72,0.12,2.76,0.18,2.76,P.iron,34);
+    box(g2,190,235,0.12,1.88,0.12,2.76,0.18,2.76,P.iron,34);
+    box(g2,190,235,0.95,0.96,2.8,1.1,0.82,0.12,P.glow,34);
+    box(g2,190,235,0.88,0.9,2.88,1.24,0.94,0.1,P.iron,34);
+    // Copper tuyere on right
+    box(g2,190,235,2.78,1.05,1.08,0.2,0.7,0.84,P.copper,34);
+    box(g2,190,235,2.95,1.18,1.22,0.3,0.44,0.56,P.iron,34);
+  }
+  if (cut >= 3) {
+    box(g2,190,235,0.5,2.06,0.5,2.0,0.52,2.0,P.basalt,34);
+    box(g2,190,235,1.1,2.58,1.1,0.8,0.68,0.8,P.basalt,34);
+    drawSmoke(g2,190,82,t+600);
+  }
+
+  // 3. Multi-Block Blast Furnace (3x3x4)
+  const g3 = document.getElementById('c3').getContext('2d'); g3.clearRect(0,0,380,330);
+  if (cut >= 1) {
+    box(g3,190,255,0,0,0,3,0.95,3,P.stone,32);
+    box(g3,190,255,1.08,0.28,2.96,0.84,0.34,0.48,P.iron,32);
+    box(g3,190,255,1.25,-0.02,3.15,0.5,0.46,0.22,P.glow,32);
+    box(g3,190,255,0.95,-0.05,3.05,1.1,0.24,0.65,P.stone,32);
+    // Side blast pipes
+    box(g3,190,255,2.95,0.3,0.85,0.52,0.32,0.32,P.iron,32);
+    box(g3,190,255,2.95,0.3,1.85,0.52,0.32,0.32,P.iron,32);
+  }
+  if (cut >= 2) {
+    box(g3,190,255,0.25,0.95,0.25,2.5,1.25,2.5,P.brick,32);
+    box(g3,190,255,0.18,2.05,0.18,2.64,0.22,2.64,P.iron,32);
+    box(g3,190,255,0.98,1.15,2.7,1.04,0.75,0.14,P.glow,32);
+    // Ladder rungs on right
+    for (let r = 0; r < 4; r++) box(g3,190,255,2.74,1.08+r*0.28,1.12,0.16,0.08,0.76,P.iron,32);
+  }
+  if (cut >= 3) {
+    box(g3,190,255,0.55,2.27,0.55,1.9,0.78,1.9,P.brick,32);
+  }
+  if (cut >= 4) {
+    box(g3,190,255,0.88,3.05,0.88,1.24,0.55,1.24,P.iron,32);
+    box(g3,190,255,1.05,3.52,1.05,0.9,0.12,0.9,P.glow,32);
+    drawSmoke(g3,190,68,t+1200);
+  }
+
+  // 4. Advanced / Electric Arc Blast Furnace (3x3x5)
+  const g4 = document.getElementById('c4').getContext('2d'); g4.clearRect(0,0,380,350);
+  if (cut >= 1) {
+    box(g4,190,272,0.12,0,0.12,2.76,0.95,2.76,P.steel,30);
+    box(g4,190,272,0.05,0,0.05,2.9,0.18,2.9,P.frame,30);
+    // Bottom slag valve + ember spark
+    box(g4,190,272,1.15,0.22,2.82,0.7,0.34,0.48,P.frame,30);
+    box(g4,190,272,1.35,-0.06,3.08,0.3,0.32,0.18,P.glow,30);
+  }
+  if (cut >= 2) {
+    box(g4,190,272,0.12,0.95,0.12,2.76,1.25,2.76,P.steel,30);
+    box(g4,190,272,0.05,0.95,0.05,2.9,0.16,2.9,P.frame,30);
+    // Bright viewport
+    box(g4,190,272,0.82,1.2,2.84,1.26,0.78,0.12,P.glow,30);
+    // HV yellow/black port on right
+    box(g4,190,272,2.84,1.18,0.85,0.14,0.85,0.95,P.hv,30);
+  }
+  if (cut >= 3) {
+    box(g4,190,272,0.12,2.2,0.12,2.76,1.15,2.76,P.steel,30);
+    box(g4,190,272,0.05,3.2,0.05,2.9,0.18,2.9,P.frame,30);
+    // Side ladder
+    box(g4,190,272,2.88,0.15,2.08,0.14,3.2,0.1,P.frame,30);
+    box(g4,190,272,2.88,0.15,2.52,0.14,3.2,0.1,P.frame,30);
+  }
+  if (cut >= 4) {
+    for (const ex of [0.58, 1.24, 1.9]) {
+      box(g4,190,272,ex,3.38,1.1,0.52,0.34,0.68,P.insul,30);
+    }
+  }
+  if (cut >= 5) {
+    for (const ex of [0.68, 1.34, 2.0]) {
+      box(g4,190,272,ex,3.72,1.22,0.3,0.9,0.4,P.elec,30);
+    }
+    box(g4,190,272,0.72,4.15,0.8,1.58,0.18,0.18,P.copper,30);
+    box(g4,190,272,2.15,2.8,2.15,0.18,1.4,0.18,P.copper,30);
+  }
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>GrittyCraft 炉子 UI 预览（Vanilla+）</title>
+<style>
+  body { background:#181a1f; color:#e6e8ec; font-family:system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:24px; gap:16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#232730; padding:12px 16px; border-radius:8px; }
+  button { background:#333947; color:#fff; border:1px solid #4c5569; border-radius:5px; padding:6px 10px; cursor:pointer; }
+  button.active { background:#d97b29; border-color:#ffaa5e; }
+  canvas { image-rendering:pixelated; border:1px solid #3c424f; box-shadow:0 12px 32px rgba(0,0,0,.55); }
+  label { font-size:13px; display:flex; align-items:center; gap:6px; }
+</style>
+</head>
+<body>
+  <h2 style="margin:0">GrittyCraft 炉子 UI 预览（176×166 @ 3× 缩放）</h2>
+  <div class="controls" id="themes"></div>
+  <div class="controls">
+    <label>燃烧火焰 <input type="range" id="burn" min="0" max="100" value="72" /></label>
+    <label>冶炼进度 <input type="range" id="smelt" min="0" max="100" value="58" /></label>
+    <label>炉温仪表 <input type="range" id="temp" min="0" max="100" value="68" /></label>
+  </div>
+  <canvas id="cv" width="176" height="166" style="width:528px;height:498px"></canvas>
+<script>
+const THEMES = [
+  { id:'mud_brick', name:'泥砖炉', style:'brick', temp:false, by:false, bg:'#9E8770', hi:'#C4AF97', sh:'#5E4E3E', out:'#2E241C', hdr:'#7D6955', acc:'#C98B4B', gl:'#AD967E', gd:'#87725D', sbg:'#756250', sd:'#3D3125', sl:'#D4C1AB', txt:'#F7F0E6', fe:'#473A2E', fo:'#D96426', fi:'#F5C94C', ae:'#6B5948', ab:'#382C21', af:'#E0883D', tl:'#7A2618', tm:'#E07328', th:'#FFE57F' },
+  { id:'stone_brick', name:'石砖炉', style:'stone', temp:false, by:false, bg:'#A3A7AD', hi:'#D2D6DC', sh:'#5E6269', out:'#212429', hdr:'#82878F', acc:'#E08B3E', gl:'#B2B6BC', gd:'#8E9299', sbg:'#787C82', sd:'#3C4047', sl:'#D9DDE3', txt:'#262A30', fe:'#45494F', fo:'#E06624', fi:'#FFD154', ae:'#70747A', ab:'#363A40', af:'#E68A39', tl:'#8A2B1B', tm:'#E67829', th:'#FFEB8A' },
+  { id:'sandstone', name:'砂岩砖炉', style:'stone', temp:false, by:false, bg:'#D9C79E', hi:'#F5E8C8', sh:'#948158', out:'#3B301B', hdr:'#C2AE80', acc:'#D98738', gl:'#E6D5AF', gd:'#C2AF85', sbg:'#AB986E', sd:'#615335', sl:'#F2E5C6', txt:'#382D18', fe:'#66583B', fo:'#E36B24', fi:'#FFD85E', ae:'#A18E67', ab:'#574A2E', af:'#E38B34', tl:'#8F301B', tm:'#EB8028', th:'#FFEB8F' },
+  { id:'brick', name:'红砖炉', style:'brick', temp:true, by:false, bg:'#B5725C', hi:'#DEA38E', sh:'#6B3A2B', out:'#2B150E', hdr:'#945440', acc:'#F09A42', gl:'#C4806A', gd:'#9E5E49', sbg:'#87503E', sd:'#47241A', sl:'#E3B09D', txt:'#FDF2EC', fe:'#4D291E', fo:'#EB6621', fi:'#FFD452', ae:'#7D4837', ab:'#3D1E15', af:'#F08D35', tl:'#781D15', tm:'#EB6C23', th:'#FFE77A' },
+  { id:'obsidian', name:'黑曜石炉', style:'obsidian', temp:true, by:false, bg:'#3C334A', hi:'#64567A', sh:'#1F1929', out:'#0E0B14', hdr:'#2D2538', acc:'#A66CE0', gl:'#493E59', gd:'#30283B', sbg:'#272030', sd:'#130F1A', sl:'#6F5F87', txt:'#EDE6F7', fe:'#1B1524', fo:'#9E4CE8', fi:'#E0B3FF', ae:'#241D2E', ab:'#120E17', af:'#B86BFF', tl:'#4B216E', tm:'#9E4CE8', th:'#E8C7FF' },
+  { id:'basalt', name:'玄武岩炉', style:'basalt', temp:true, by:false, bg:'#4F5259', hi:'#787D87', sh:'#2A2C30', out:'#121317', hdr:'#3B3E45', acc:'#E67D35', gl:'#5D6069', gd:'#42454C', sbg:'#35383E', sd:'#1B1D21', sl:'#828791', txt:'#F0F2F5', fe:'#222429', fo:'#EB6421', fi:'#FFCB52', ae:'#2F3238', ab:'#17191C', af:'#F08330', tl:'#6E2216', tm:'#EB6E23', th:'#FFDF73' },
+  { id:'coke', name:'焦炉控制器', style:'brick', temp:true, by:true, ctrl:true, bg:'#8F5949', hi:'#BA8473', sh:'#522D22', out:'#21110C', hdr:'#6E3F31', acc:'#EB9B38', gl:'#9E6655', gd:'#7A493A', sbg:'#633A2E', sd:'#331B14', sl:'#C79585', txt:'#F7ECE6', fe:'#3B211A', fo:'#E66A20', fi:'#FFCC4D', ae:'#593328', ab:'#2B1610', af:'#E68D30', tl:'#5E2012', tm:'#E07022', th:'#FFE475' },
+  { id:'blast', name:'高炉控制器', style:'basalt', temp:true, by:true, ctrl:true, bg:'#5C5856', hi:'#8C8682', sh:'#302E2C', out:'#141312', hdr:'#423E3C', acc:'#FF8C2E', gl:'#6B6663', gd:'#4D4947', sbg:'#3D3A38', sd:'#1E1C1B', sl:'#948E8A', txt:'#F7F2ED', fe:'#262423', fo:'#FF5E1A', fi:'#FFE066', ae:'#363331', ab:'#1A1817', af:'#FF8E2B', tl:'#7A1C12', tm:'#FF6E1A', th:'#FFF4B8' },
+];
+let cur = THEMES[0];
+const ctx = document.getElementById('cv').getContext('2d');
+const rect = (x,y,w,h,c) => { ctx.fillStyle = c; ctx.fillRect(x,y,w,h); };
+const slot = (x,y,w,h,bg,d,l) => { rect(x,y,w,h,bg); rect(x,y,w-1,1,d); rect(x,y,1,h-1,d); rect(x+1,y+h-1,w-1,1,l); rect(x+w-1,y+1,1,h-1,l); };
+function draw() {
+  const t = cur, burn = +document.getElementById('burn').value/100, smelt = +document.getElementById('smelt').value/100, temp = +document.getElementById('temp').value/100;
+  const W=176, H=166, HH=12;
+  rect(0,0,W,H,t.bg);
+  if (t.style==='brick') { for(let py=HH+6;py<H-4;py+=12){ rect(2,py,W-4,1,t.gd); const o=((py/12)%2)*8; for(let px=10+o;px<W-6;px+=16) rect(px,py-11,1,11,t.gd);} }
+  if (t.style==='stone') { for(let py=HH+8;py<H-6;py+=14){ rect(2,py,5,1,t.gd); rect(W-7,py+7,5,1,t.gd);} }
+  if (t.style==='obsidian') { for(let py=HH+4;py<H-4;py+=10) for(let px=6;px<W-6;px+=14) if(((px*19+py*7)&3)===0) rect(px,py,3,1,t.gl); }
+  if (t.style==='basalt') { for(let px=6;px<W-6;px+=12) rect(px,HH+2,1,H-HH-5,t.gd); }
+  rect(1,1,W-2,HH-1,t.hdr); rect(1,HH,W-2,1,t.ctrl?t.acc:t.sh); rect(1,HH+1,W-2,1,t.hi);
+  rect(0,0,W-1,1,t.hi); rect(0,0,1,H-1,t.hi); rect(1,H-1,W-1,1,t.sh); rect(W-1,1,1,H-1,t.sh);
+  // Input/flame/fuel tray
+  slot(48,14,24,58,t.gd,t.sh,t.hi);
+  slot(51,16,18,18,t.sbg,t.sd,t.sl); slot(51,52,18,18,t.sbg,t.sd,t.sl);
+  const ws=[2,2,4,6,8,8,10,10,10,10,8,6,4], fr=Math.round(ws.length*burn);
+  ws.forEach((w,r)=>{ const sx=54+((12-w)>>1), rf=ws.length-1-r; rect(sx,36+r,w,1,rf<fr?t.fo:t.fe); if(rf<fr&&w>=6&&rf>=1&&rf<=6){const iw=Math.max(2,w-4); rect(54+((12-iw)>>1),36+r,iw,1,t.fi);} });
+  if (t.temp) {
+    rect(21,16,10,54,t.out); rect(22,17,8,52,t.fe);
+    const fh=Math.round(50*temp);
+    for(let i=0;i<fh;i++){ const f=i/50; rect(23,67-i,6,1,f<0.4?t.tl:(f<0.78?t.tm:t.th)); }
+  }
+  // Arrow
+  rect(80,40,16,6,t.ab); rect(81,41,15,4,t.ae);
+  for(let i=0;i<7;i++){ rect(95+i,36+i,1,14-2*i,t.ab); if(i<6) rect(95+i,37+i,1,12-2*i,t.ae); }
+  const fw=Math.round(22*smelt);
+  if(fw>0){ rect(81,41,Math.min(15,fw),4,t.af); for(let i=0;i<6;i++) if(95+i<81+fw) rect(95+i,37+i,1,12-2*i,t.af); }
+  // Output
+  rect(111,32,22,22,t.out); slot(112,33,20,20,t.sbg,t.sd,t.sl);
+  if (t.by) { slot(143,34,18,18,t.sbg,t.sd,t.sl); rect(156,36,3,1,t.acc); rect(158,36,1,3,t.acc); }
+  for(let r=0;r<3;r++) for(let c=0;c<9;c++) slot(7+c*18,83+r*18,18,18,t.sbg,t.sd,t.sl);
+  for(let c=0;c<9;c++) slot(7+c*18,141,18,18,t.sbg,t.sd,t.sl);
+  ctx.fillStyle=t.txt; ctx.font='8px monospace'; ctx.fillText(t.name,8,10); ctx.fillText('物品栏',8,80);
+}
+const wrap=document.getElementById('themes');
+THEMES.forEach((t,i)=>{ const b=document.createElement('button'); b.textContent=t.name; if(!i)b.className='active'; b.onclick=()=>{ cur=t; [...wrap.children].forEach(c=>c.className=''); b.className='active'; draw(); }; wrap.appendChild(b); });
+['burn','smelt','temp'].forEach(id=>document.getElementById(id).oninput=draw);
+draw();
+</script>
+</body>
+</html>

@@ -107,41 +107,25 @@ public final class FurnaceGuiRenderer {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, t.panelOutline());
         g.fill(x, y, x + w, y + h, t.panelBg());
 
-        // Subtle masonry / material surface grain
+        // Low-contrast material-authentic surface so slots & gauges stay crystal clear
         switch (t.style()) {
-            case MUD_BRICK, BRICK, COKE_OVEN -> {
-                for (int py = HEADER_H + 6; py < h - 4; py += 12) {
-                    g.fill(x + 2, y + py, x + w - 2, y + py + 1, t.grainDark());
-                    int offset = ((py / 12) % 2) * 8;
-                    for (int px = 10 + offset; px < w - 6; px += 16) {
-                        g.fill(x + px, y + py - 11, x + px + 1, y + py, t.grainDark());
-                    }
-                }
-            }
-            case STONE_BRICK, SANDSTONE_BRICK -> {
-                for (int py = HEADER_H + 8; py < h - 6; py += 14) {
-                    g.fill(x + 2, y + py, x + 7, y + py + 1, t.grainDark());
-                    g.fill(x + w - 7, y + py + 7, x + w - 2, y + py + 8, t.grainDark());
-                }
-            }
-            case OBSIDIAN -> {
-                for (int py = HEADER_H + 4; py < h - 4; py += 10) {
-                    for (int px = 6; px < w - 6; px += 14) {
-                        if (((px * 19 + py * 7) & 3) == 0) {
-                            g.fill(x + px, y + py, x + px + 3, y + py + 1, t.grainLight());
-                        }
-                    }
-                }
-            }
-            case BASALT, BLAST_FURNACE -> {
-                for (int px = 6; px < w - 6; px += 12) {
-                    g.fill(x + px, y + HEADER_H + 2, x + px + 1, y + h - 3, t.grainDark());
-                }
-            }
+            case MUD_BRICK, BRICK, COKE_OVEN -> drawSubtleBricks(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.grainLight(), t.grainDark(), t.panelShadow(), 16, 9);
+            case STONE_BRICK, SANDSTONE_BRICK -> drawSubtleBricks(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.grainLight(), t.grainDark(), t.panelShadow(), 20, 12);
+            case OBSIDIAN -> drawMottledMaterial(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.grainLight(), t.grainDark(), 3);
+            case BASALT -> drawMetallicSheen(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.panelHighlight(), t.grainDark());
+            case BLAST_FURNACE -> drawMetallicSheen(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.panelHighlight(), t.grainDark());
         }
 
         // Top header bar
         g.fill(x + 1, y + 1, x + w - 1, y + HEADER_H, t.headerBg());
+        if (t.style() == FurnaceTheme.Style.BLAST_FURNACE || t.style() == FurnaceTheme.Style.BASALT) {
+            drawMetallicSheen(g, x + 1, y + 1, w - 2, HEADER_H - 1, t.headerBg(), t.panelHighlight(), t.panelShadow());
+        }
         g.fill(x + 1, y + HEADER_H, x + w - 1, y + HEADER_H + 1, t.panelShadow());
         g.fill(x + 1, y + HEADER_H + 1, x + w - 1, y + HEADER_H + 2, t.panelHighlight());
 
@@ -157,6 +141,87 @@ public final class FurnaceGuiRenderer {
         g.fill(x, y, x + 1, y + h - 1, t.panelHighlight());
         g.fill(x + 1, y + h - 1, x + w, y + h, t.panelShadow());
         g.fill(x + w - 1, y + 1, x + w, y + h, t.panelShadow());
+    }
+
+    private static void drawSubtleBricks(GuiGraphics g, int x, int y, int w, int h,
+                                         int base, int light, int dark, int shadow,
+                                         int brickW, int brickH) {
+        int mortar = lerpColor(base, shadow, 0.22F);
+        int warmBrick = lerpColor(base, light, 0.26F);
+        int coolBrick = lerpColor(base, dark, 0.24F);
+        int topEdge = lerpColor(base, light, 0.34F);
+
+        for (int row = 0; row * brickH < h; row++) {
+            int by = row * brickH;
+            int bh = Math.min(brickH, h - by);
+            int offset = (row % 2) * (brickW / 2);
+            for (int bx = -offset; bx < w; bx += brickW) {
+                int drawX = Math.max(0, bx);
+                int drawW = Math.min(w, bx + brickW) - drawX;
+                if (drawW <= 0) continue;
+                int n = hash2d((bx + 32) / brickW, row) & 3;
+                int fill = n == 0 ? warmBrick : (n == 1 ? coolBrick : base);
+                g.fill(x + drawX, y + by, x + drawX + drawW, y + by + bh, fill);
+                if (bh > 1) {
+                    g.fill(x + drawX, y + by, x + drawX + drawW, y + by + 1, topEdge);
+                }
+                g.fill(x + drawX, y + by + bh - 1, x + drawX + drawW, y + by + bh, mortar);
+                if (bx >= 0) {
+                    g.fill(x + bx, y + by, x + bx + 1, y + by + bh, mortar);
+                }
+            }
+        }
+    }
+
+    private static void drawMottledMaterial(GuiGraphics g, int x, int y, int w, int h,
+                                            int base, int light, int dark, int cell) {
+        int altLight = lerpColor(base, light, 0.55F);
+        int altDark = lerpColor(base, dark, 0.50F);
+        for (int py = 0; py < h; py += cell) {
+            int rh = Math.min(cell, h - py);
+            for (int px = 0; px < w; px += cell) {
+                int rw = Math.min(cell, w - px);
+                int n = hash2d(px / cell, py / cell) & 7;
+                int color = (n == 0 || n == 1) ? altLight : ((n == 2 || n == 3) ? altDark : base);
+                if (color != base) {
+                    g.fill(x + px, y + py, x + px + rw, y + py + rh, color);
+                }
+            }
+        }
+    }
+
+    private static void drawMetallicSheen(GuiGraphics g, int x, int y, int w, int h,
+                                          int base, int highlight, int dark) {
+        int sheenSoft = lerpColor(base, highlight, 0.24F);
+        int sheenPeak = lerpColor(base, highlight, 0.38F);
+        int shade = lerpColor(base, dark, 0.18F);
+        for (int py = 0; py < h; py++) {
+            for (int px = 0; px < w; px += 4) {
+                int diag = (px + py * 2) % Math.max(24, w);
+                int color = base;
+                if (diag >= 14 && diag < 26) color = sheenPeak;
+                else if (diag >= 8 && diag < 34) color = sheenSoft;
+                else if (diag >= 44 && diag < 56) color = shade;
+                if (color != base) {
+                    g.fill(x + px, y + py, x + px + Math.min(4, w - px), y + py + 1, color);
+                }
+            }
+        }
+    }
+
+    private static int hash2d(int x, int y) {
+        int n = x * 374761393 + y * 668265263;
+        n = (n ^ (n >> 13)) * 1274126177;
+        return n ^ (n >> 16);
+    }
+
+    private static int lerpColor(int a, int b, float t) {
+        int ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
+        int br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
+        int r = Math.round(ar + (br - ar) * t);
+        int gr = Math.round(ag + (bg - ag) * t);
+        int bl = Math.round(ab + (bb - ab) * t);
+        return 0xFF000000 | (r << 16) | (gr << 8) | bl;
     }
 
     private static void drawTemperatureBar(GuiGraphics g, int x, int y, int w, int h, float ratio, FurnaceTheme t) {

@@ -1,0 +1,810 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#casing",
+    "casing": "grittycraft:block/multiblock/stainless_casing",
+    "frame": "grittycraft:block/multiblock/dark_frame",
+    "lining": "grittycraft:block/multiblock/advanced_refractory_lining",
+    "controller": "grittycraft:block/multiblock/advanced_blast_furnace_controller",
+    "hv": "grittycraft:block/multiblock/hv_power_port",
+    "electrode": "grittycraft:block/multiblock/graphite_electrode_mount",
+    "copper": "grittycraft:block/multiblock/copper_pipe",
+    "ember": "grittycraft:block/multiblock/fire_ember",
+    "input": "grittycraft:block/multiblock/item_input_hatch",
+    "output": "grittycraft:block/multiblock/item_output_hatch"
+  },
+  "elements": [
+    {
+      "name": "main_chassis",
+      "from": [
+        0.8,
+        0.2,
+        0.8
+      ],
+      "to": [
+        15.2,
+        12.6,
+        15.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#casing"
+        },
+        "up": {
+          "texture": "#casing"
+        },
+        "north": {
+          "texture": "#casing"
+        },
+        "south": {
+          "texture": "#casing"
+        },
+        "west": {
+          "texture": "#casing"
+        },
+        "east": {
+          "texture": "#casing"
+        }
+      }
+    },
+    {
+      "name": "frame_bot",
+      "from": [
+        0.4,
+        0,
+        0.4
+      ],
+      "to": [
+        15.6,
+        1.0,
+        15.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "frame_mid",
+      "from": [
+        0.4,
+        4.6,
+        0.4
+      ],
+      "to": [
+        15.6,
+        5.4,
+        15.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "frame_top",
+      "from": [
+        0.4,
+        11.8,
+        0.4
+      ],
+      "to": [
+        15.6,
+        12.8,
+        15.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "corner_nw",
+      "from": [
+        0.4,
+        0,
+        0.4
+      ],
+      "to": [
+        1.6,
+        12.8,
+        1.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "corner_ne",
+      "from": [
+        14.4,
+        0,
+        0.4
+      ],
+      "to": [
+        15.6,
+        12.8,
+        1.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "corner_sw",
+      "from": [
+        0.4,
+        0,
+        14.4
+      ],
+      "to": [
+        1.6,
+        12.8,
+        15.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "corner_se",
+      "from": [
+        14.4,
+        0,
+        14.4
+      ],
+      "to": [
+        15.6,
+        12.8,
+        15.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "slag_valve",
+      "from": [
+        6.2,
+        1.2,
+        -1.6
+      ],
+      "to": [
+        9.8,
+        2.8,
+        0.9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "spark_drop",
+      "from": [
+        7.4,
+        0.1,
+        -1.5
+      ],
+      "to": [
+        8.6,
+        1.2,
+        -0.7
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ember"
+        },
+        "up": {
+          "texture": "#ember"
+        },
+        "north": {
+          "texture": "#ember"
+        },
+        "south": {
+          "texture": "#ember"
+        },
+        "west": {
+          "texture": "#ember"
+        },
+        "east": {
+          "texture": "#ember"
+        }
+      }
+    },
+    {
+      "name": "viewport_controller",
+      "from": [
+        4.8,
+        5.8,
+        0.4
+      ],
+      "to": [
+        11.2,
+        9.2,
+        1.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#controller"
+        },
+        "up": {
+          "texture": "#controller"
+        },
+        "north": {
+          "texture": "#controller"
+        },
+        "south": {
+          "texture": "#controller"
+        },
+        "west": {
+          "texture": "#controller"
+        },
+        "east": {
+          "texture": "#controller"
+        }
+      }
+    },
+    {
+      "name": "hv_power_east",
+      "from": [
+        15.1,
+        5.6,
+        5.2
+      ],
+      "to": [
+        15.8,
+        9.6,
+        10.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#hv"
+        },
+        "up": {
+          "texture": "#hv"
+        },
+        "north": {
+          "texture": "#hv"
+        },
+        "south": {
+          "texture": "#hv"
+        },
+        "west": {
+          "texture": "#hv"
+        },
+        "east": {
+          "texture": "#hv"
+        }
+      }
+    },
+    {
+      "name": "output_hatch_low",
+      "from": [
+        15.1,
+        1.6,
+        5.8
+      ],
+      "to": [
+        15.7,
+        4.2,
+        9.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#output"
+        },
+        "up": {
+          "texture": "#output"
+        },
+        "north": {
+          "texture": "#output"
+        },
+        "south": {
+          "texture": "#output"
+        },
+        "west": {
+          "texture": "#output"
+        },
+        "east": {
+          "texture": "#output"
+        }
+      }
+    },
+    {
+      "name": "input_hatch_upper",
+      "from": [
+        4.8,
+        9.8,
+        0.4
+      ],
+      "to": [
+        11.2,
+        11.6,
+        1.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#input"
+        },
+        "up": {
+          "texture": "#input"
+        },
+        "north": {
+          "texture": "#input"
+        },
+        "south": {
+          "texture": "#input"
+        },
+        "west": {
+          "texture": "#input"
+        },
+        "east": {
+          "texture": "#input"
+        }
+      }
+    },
+    {
+      "name": "ladder_rail_l",
+      "from": [
+        15.4,
+        0.8,
+        11.4
+      ],
+      "to": [
+        15.9,
+        12.8,
+        11.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "ladder_rail_r",
+      "from": [
+        15.4,
+        0.8,
+        13.4
+      ],
+      "to": [
+        15.9,
+        12.8,
+        13.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "insulator_1",
+      "from": [
+        3.6,
+        12.8,
+        6.2
+      ],
+      "to": [
+        6.2,
+        13.9,
+        9.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#lining"
+        },
+        "up": {
+          "texture": "#lining"
+        },
+        "north": {
+          "texture": "#lining"
+        },
+        "south": {
+          "texture": "#lining"
+        },
+        "west": {
+          "texture": "#lining"
+        },
+        "east": {
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "insulator_2",
+      "from": [
+        6.7,
+        12.8,
+        6.2
+      ],
+      "to": [
+        9.3,
+        13.9,
+        9.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#lining"
+        },
+        "up": {
+          "texture": "#lining"
+        },
+        "north": {
+          "texture": "#lining"
+        },
+        "south": {
+          "texture": "#lining"
+        },
+        "west": {
+          "texture": "#lining"
+        },
+        "east": {
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "insulator_3",
+      "from": [
+        9.8,
+        12.8,
+        6.2
+      ],
+      "to": [
+        12.4,
+        13.9,
+        9.8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#lining"
+        },
+        "up": {
+          "texture": "#lining"
+        },
+        "north": {
+          "texture": "#lining"
+        },
+        "south": {
+          "texture": "#lining"
+        },
+        "west": {
+          "texture": "#lining"
+        },
+        "east": {
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "electrode_1",
+      "from": [
+        4.2,
+        13.9,
+        6.9
+      ],
+      "to": [
+        5.6,
+        16,
+        9.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        },
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "west": {
+          "texture": "#electrode"
+        },
+        "east": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "name": "electrode_2",
+      "from": [
+        7.3,
+        13.9,
+        6.9
+      ],
+      "to": [
+        8.7,
+        16,
+        9.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        },
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "west": {
+          "texture": "#electrode"
+        },
+        "east": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "name": "electrode_3",
+      "from": [
+        10.4,
+        13.9,
+        6.9
+      ],
+      "to": [
+        11.8,
+        16,
+        9.1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        },
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "west": {
+          "texture": "#electrode"
+        },
+        "east": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "name": "copper_bus_bar",
+      "from": [
+        4.5,
+        14.5,
+        5.6
+      ],
+      "to": [
+        11.5,
+        15.1,
+        6.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "copper_cooling_drop",
+      "from": [
+        11.2,
+        12.0,
+        12.4
+      ],
+      "to": [
+        12.0,
+        14.8,
+        13.2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        }
+      }
+    }
+  ]
+}
