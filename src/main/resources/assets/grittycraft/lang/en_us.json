@@ -40,6 +40,7 @@
   "message.grittycraft.grinding": "Grinding... %ss",
   "message.grittycraft.grinding_done": "Grinding finished: %s",
   "message.grittycraft.grinding_cancelled": "Grinding interrupted, flint returned",
+  "message.grittycraft.alloy_energy": "Alloy Workbench Energy: %s / %s FE",
   "block.grittycraft.sand_workbench": "Sand Workbench",
   "block.grittycraft.red_sand_workbench": "Red Sand Workbench",
   "block.grittycraft.clay_workbench": "Clay Workbench",

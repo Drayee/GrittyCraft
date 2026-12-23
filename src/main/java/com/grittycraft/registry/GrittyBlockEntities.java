@@ -2,6 +2,7 @@ package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
 import com.grittycraft.block.DirtWorkbenchBlockEntity;
+import com.grittycraft.workbench.AlloyWorkbenchBlockEntity;
 import com.grittycraft.workbench.WorkbenchCatalog;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
@@ -20,11 +21,20 @@ public final class GrittyBlockEntities {
             BLOCK_ENTITIES.register("dirt_workbench", () -> {
                 List<Block> validBlocks = new ArrayList<>();
                 validBlocks.add(GrittyBlocks.DIRT_WORKBENCH.get());
-                WorkbenchCatalog.allBlocks().forEach(holder -> validBlocks.add(holder.get()));
+                WorkbenchCatalog.allBlocks().forEach(holder -> {
+                    if (holder != WorkbenchCatalog.ALLOY_WORKBENCH) {
+                        validBlocks.add(holder.get());
+                    }
+                });
                 return BlockEntityType.Builder
                         .of(DirtWorkbenchBlockEntity::new, validBlocks.toArray(Block[]::new))
                         .build(null);
             });
+
+    public static final RegistryObject<BlockEntityType<AlloyWorkbenchBlockEntity>> ALLOY_WORKBENCH =
+            BLOCK_ENTITIES.register("alloy_workbench", () -> BlockEntityType.Builder
+                    .of(AlloyWorkbenchBlockEntity::new, WorkbenchCatalog.ALLOY_WORKBENCH.get())
+                    .build(null));
 
     private GrittyBlockEntities() {
     }

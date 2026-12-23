@@ -71,9 +71,9 @@ public final class WorkbenchCatalog {
     public static final RegistryObject<Block> LEAD_WORKBENCH = registerMetal("lead_workbench", MapColor.COLOR_BLUE);
     public static final RegistryObject<Block> NICKEL_WORKBENCH = registerMetal("nickel_workbench", MapColor.METAL);
 
-    // --- Tier 5: Alloy Multi-Function Machine Bench ---
-    public static final RegistryObject<Block> ALLOY_WORKBENCH = register(
-            "alloy_workbench", WorkbenchArchetype.ALLOY_MACHINE, MapColor.COLOR_GRAY, SoundType.NETHERITE_BLOCK, 5.0F
+    // --- Tier 5: Alloy Multi-Function Machine Bench (带 FE 电力接口与自动化接口) ---
+    public static final RegistryObject<Block> ALLOY_WORKBENCH = registerAlloy(
+            "alloy_workbench", MapColor.COLOR_GRAY, SoundType.NETHERITE_BLOCK, 5.0F
     );
 
     private WorkbenchCatalog() {
@@ -89,6 +89,22 @@ public final class WorkbenchCatalog {
 
     public static List<RegistryObject<Item>> allItems() {
         return Collections.unmodifiableList(ALL_ITEMS);
+    }
+
+    private static RegistryObject<Block> registerAlloy(String name, MapColor color, SoundType sound, float strength) {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new AlloyWorkbenchBlock(
+                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength)
+                )
+        );
+        RegistryObject<Item> item = GrittyItems.ITEMS.register(
+                name,
+                () -> new BlockItem(block.get(), new Item.Properties())
+        );
+        ALL_BLOCKS.add(block);
+        ALL_ITEMS.add(item);
+        return block;
     }
 
     private static RegistryObject<Block> registerWood(String name, MapColor color) {

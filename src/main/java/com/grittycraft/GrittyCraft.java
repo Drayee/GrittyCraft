@@ -7,7 +7,6 @@ import com.grittycraft.registry.GrittyItems;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.processing.CraftingToolCatalog;
 import com.grittycraft.processing.ProcessingCatalog;
-import com.grittycraft.registry.GrittyRecipes;
 import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolData;
 import com.grittycraft.workbench.WorkbenchCatalog;
@@ -34,8 +33,6 @@ public class GrittyCraft {
         GrittyItems.ITEMS.register(modEventBus);
         GrittyBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         GrittyMenus.MENUS.register(modEventBus);
-        GrittyRecipes.SERIALIZERS.register(modEventBus);
-        GrittyRecipes.TYPES.register(modEventBus);
         ModularToolData.DATA_COMPONENTS.register(modEventBus);
         GrittyCreativeTabs.TABS.register(modEventBus);
 
