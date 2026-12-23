@@ -9,6 +9,7 @@
       "from": [0, 0, 6],
       "to": [3, 12, 10],
       "faces": {
+        "down":  { "texture": "#wood" },
         "north": { "texture": "#wood" },
         "south": { "texture": "#wood" },
         "west":  { "texture": "#wood" },
@@ -19,6 +20,7 @@
       "from": [13, 0, 6],
       "to": [16, 12, 10],
       "faces": {
+        "down":  { "texture": "#wood" },
         "north": { "texture": "#wood" },
         "south": { "texture": "#wood" },
         "west":  { "texture": "#wood" },
