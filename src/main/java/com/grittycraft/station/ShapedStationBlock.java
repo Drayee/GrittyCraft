@@ -27,16 +27,16 @@ public class ShapedStationBlock extends HorizontalDirectionalBlock {
                 Block.box(2, 3, 2, 14, 11, 14),
                 Block.box(4, 11, 4, 12, 14, 12)
         )),
-        CHOPPING_BLOCK(Block.box(2, 0, 2, 14, 9, 14)),
+        CHOPPING_BLOCK(Block.box(1, 0, 1, 15, 5, 15)),
         MEAT_RACK(Shapes.or(
                 Block.box(1, 0, 6, 3, 15, 10),
                 Block.box(13, 0, 6, 15, 15, 10),
                 Block.box(1, 13, 7, 15, 15, 9)
         )),
-        TOOL_RACK_NORTH(Block.box(1, 5, 14, 15, 13, 16)),
-        TOOL_RACK_SOUTH(Block.box(1, 5, 0, 15, 13, 2)),
-        TOOL_RACK_WEST(Block.box(14, 5, 1, 16, 13, 15)),
-        TOOL_RACK_EAST(Block.box(0, 5, 1, 2, 13, 15)),
+        TOOL_RACK_NORTH(Block.box(0.5, 4, 13.2, 15.5, 13.2, 16)),
+        TOOL_RACK_SOUTH(Block.box(0.5, 4, 0, 15.5, 13.2, 2.8)),
+        TOOL_RACK_WEST(Block.box(13.2, 4, 0.5, 16, 13.2, 15.5)),
+        TOOL_RACK_EAST(Block.box(0, 4, 0.5, 2.8, 13.2, 15.5)),
         CONTROLLER(Block.box(0, 0, 0, 16, 16, 16));
 
         private final VoxelShape shape;
