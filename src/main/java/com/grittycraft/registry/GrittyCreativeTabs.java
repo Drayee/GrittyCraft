@@ -1,49 +1,124 @@
 package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
+import com.grittycraft.processing.CraftingToolCatalog;
+import com.grittycraft.processing.ProcessingCatalog;
+import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolItem;
 import com.grittycraft.tool.ToolPartsComponent;
+import com.grittycraft.workbench.WorkbenchCatalog;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.Set;
-
 public final class GrittyCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GrittyCraft.MODID);
 
-    public static final RegistryObject<CreativeModeTab> GRITTYCRAFT = TABS.register(
-            "grittycraft",
+    public static final RegistryObject<CreativeModeTab> WORKBENCHES = TABS.register(
+            "workbenches",
             () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.grittycraft"))
+                    .title(Component.translatable("itemGroup.grittycraft.workbenches"))
                     .icon(() -> new ItemStack(GrittyItems.DIRT_WORKBENCH.get()))
-                    .displayItems((parameters, output) -> {
-                        Set<Item> hiddenLegacy = Set.of(
-                                GrittyItems.FLINT_AXE.get(),
-                                GrittyItems.FLINT_SHOVEL.get(),
-                                GrittyItems.FLINT_SPEAR.get(),
-                                GrittyItems.FLINT_DAGGER.get()
-                        );
-                        GrittyItems.ITEMS.getEntries().forEach(holder -> {
-                            Item item = holder.get();
-                            if (hiddenLegacy.contains(item)) {
-                                return;
+                    .displayItems((params, out) -> {
+                        out.accept(GrittyItems.DIRT_WORKBENCH.get());
+                        WorkbenchCatalog.allItems().forEach(item -> out.accept(item.get()));
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> MACHINES = TABS.register(
+            "machines",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.machines"))
+                    .icon(() -> new ItemStack(StationCatalog.STONE_BRICK_FURNACE.get()))
+                    .displayItems((params, out) -> {
+                        out.accept(StationCatalog.MUD_BRICK_FURNACE.get());
+                        out.accept(StationCatalog.STONE_BRICK_FURNACE.get());
+                        out.accept(StationCatalog.SANDSTONE_BRICK_FURNACE.get());
+                        out.accept(StationCatalog.BRICK_FURNACE.get());
+                        out.accept(StationCatalog.OBSIDIAN_FURNACE.get());
+                        out.accept(StationCatalog.BASALT_FURNACE.get());
+                        out.accept(StationCatalog.COKE_OVEN_CONTROLLER.get());
+                        out.accept(StationCatalog.BLAST_FURNACE_CONTROLLER.get());
+                        out.accept(StationCatalog.CHOPPING_BLOCK.get());
+                        out.accept(StationCatalog.MEAT_RACK.get());
+                        out.accept(StationCatalog.TOOL_RACK.get());
+                        out.accept(ProcessingCatalog.MORTAR.get());
+                        out.accept(ProcessingCatalog.QUERN.get());
+                        out.accept(ProcessingCatalog.SIEVE.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> TOOLS = TABS.register(
+            "tools",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.tools"))
+                    .icon(() -> ModularToolItem.createWithParts(GrittyItems.MODULAR_AXE.get(), ToolPartsComponent.DEFAULT))
+                    .displayItems((params, out) -> {
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_AXE.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_SHOVEL.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_SPEAR.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_DAGGER.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ProcessingCatalog.HAND_SIEVE.get());
+                        CraftingToolCatalog.TOOLS.values().forEach(item -> out.accept(item.get()));
+                        out.accept(GrittyItems.AXE_BLADE.get());
+                        out.accept(GrittyItems.SHOVEL_BLADE.get());
+                        out.accept(GrittyItems.SPEAR_BLADE.get());
+                        out.accept(GrittyItems.DAGGER_BLADE.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> MATERIALS = TABS.register(
+            "materials",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.materials"))
+                    .icon(() -> new ItemStack(GrittyItems.GRASS_ROPE.get()))
+                    .displayItems((params, out) -> {
+                        out.accept(GrittyItems.GRASS_FIBER.get());
+                        out.accept(GrittyItems.GRASS_ROPE.get());
+                        out.accept(GrittyItems.VINE_ROPE.get());
+                        out.accept(GrittyItems.BRANCH.get());
+                        out.accept(GrittyItems.SOFT_BRANCH.get());
+                        out.accept(GrittyItems.TREE_RESIN.get());
+                        out.accept(GrittyItems.BLOOD_GLUE.get());
+                        out.accept(ProcessingCatalog.GRASS_MESH.get());
+                        out.accept(ProcessingCatalog.SILK_MESH.get());
+                        out.accept(ProcessingCatalog.COPPER_MESH.get());
+                        out.accept(ProcessingCatalog.IRON_MESH.get());
+                        out.accept(ProcessingCatalog.ALLOY_MESH.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> ORES = TABS.register(
+            "ores",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.ores"))
+                    .icon(() -> new ItemStack(findItem("hematite_ore")))
+                    .displayItems((params, out) -> {
+                        for (String oreId : ProcessingCatalog.ORE_VEIN_IDS) {
+                            Item oreItem = findItem(oreId + "_ore");
+                            if (oreItem != null) {
+                                out.accept(oreItem);
                             }
-                            if (item instanceof ModularToolItem) {
-                                output.accept(ModularToolItem.createWithParts(item, ToolPartsComponent.DEFAULT));
-                            } else {
-                                output.accept(item);
-                            }
-                        });
+                        }
                     })
                     .build()
     );
 
     private GrittyCreativeTabs() {
+    }
+
+    private static Item findItem(String path) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(GrittyCraft.MODID, path));
     }
 }

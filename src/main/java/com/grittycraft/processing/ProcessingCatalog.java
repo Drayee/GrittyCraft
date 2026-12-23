@@ -48,6 +48,18 @@ public final class ProcessingCatalog {
             () -> new Item(new Item.Properties().stacksTo(1).durability(96))
     );
 
+    /** 5 interchangeable sieve mesh items matching textures/block/mesh/*.png. */
+    public static final List<String> MESH_IDS = List.of("grass", "silk", "copper", "iron", "alloy");
+    public static final RegistryObject<Item> GRASS_MESH = registerMesh("grass_mesh");
+    public static final RegistryObject<Item> SILK_MESH = registerMesh("silk_mesh");
+    public static final RegistryObject<Item> COPPER_MESH = registerMesh("copper_mesh");
+    public static final RegistryObject<Item> IRON_MESH = registerMesh("iron_mesh");
+    public static final RegistryObject<Item> ALLOY_MESH = registerMesh("alloy_mesh");
+
+    private static RegistryObject<Item> registerMesh(String id) {
+        return GrittyItems.ITEMS.register(id, () -> new Item(new Item.Properties()));
+    }
+
     /** All 17 ore vein texture IDs supplied by the art agent. */
     public static final List<String> ORE_VEIN_IDS = List.of(
             "argentite",
