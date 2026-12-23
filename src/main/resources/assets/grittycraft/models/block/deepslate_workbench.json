@@ -1,8 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_smith",
   "textures": {
+    "material": "grittycraft:block/deepslate_workbench_material",
+    "frame": "grittycraft:block/deepslate_workbench_frame",
     "top": "grittycraft:block/deepslate_workbench_top",
-    "front": "grittycraft:block/deepslate_workbench_front",
-    "side": "grittycraft:block/deepslate_workbench_side"
+    "accent": "grittycraft:block/workbench_accent_iron"
   }
 }

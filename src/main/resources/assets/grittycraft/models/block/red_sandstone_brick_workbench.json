@@ -1,8 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_smith",
   "textures": {
+    "material": "grittycraft:block/red_sandstone_brick_workbench_material",
+    "frame": "grittycraft:block/red_sandstone_brick_workbench_frame",
     "top": "grittycraft:block/red_sandstone_brick_workbench_top",
-    "front": "grittycraft:block/red_sandstone_brick_workbench_front",
-    "side": "grittycraft:block/red_sandstone_brick_workbench_side"
+    "accent": "grittycraft:block/workbench_accent_iron"
   }
 }

@@ -1,9 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_mound",
   "textures": {
+    "material": "grittycraft:block/dirt_workbench_material",
+    "frame": "grittycraft:block/dirt_workbench_frame",
     "top": "grittycraft:block/dirt_workbench_top",
-    "front": "grittycraft:block/dirt_workbench_front",
-    "side": "grittycraft:block/dirt_workbench_side",
-    "bottom": "grittycraft:block/dirt_workbench_bottom"
+    "accent": "grittycraft:block/workbench_accent_stone"
   }
 }

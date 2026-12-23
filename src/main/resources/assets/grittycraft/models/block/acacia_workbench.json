@@ -1,7 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_table",
   "textures": {
+    "material": "grittycraft:block/acacia_workbench_material",
+    "frame": "grittycraft:block/acacia_workbench_frame",
     "top": "grittycraft:block/acacia_workbench_top",
-    "side": "grittycraft:block/acacia_workbench_side"
+    "accent": "grittycraft:block/workbench_accent_wood"
   }
 }

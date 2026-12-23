@@ -1,9 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_machine",
   "textures": {
+    "material": "grittycraft:block/bronze_workbench_material",
+    "frame": "grittycraft:block/bronze_workbench_frame",
     "top": "grittycraft:block/bronze_workbench_top",
-    "front": "grittycraft:block/bronze_workbench_front",
-    "side": "grittycraft:block/bronze_workbench_side",
-    "port": "grittycraft:block/bronze_workbench_port"
+    "accent": "grittycraft:block/workbench_power_port_t4"
   }
 }

@@ -7,45 +7,47 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Reusable non-full geometry archetypes for GrittyCraft workbenches.
+ * Silhouettes match the Vanilla+ parent JSON templates.
  */
 public enum WorkbenchArchetype {
-    /** Tier 1: Packed mound pile (dirt, sand, red sand, clay). */
+    /** Tier 1: Irregular stepped mound pile (dirt, sand, red sand, clay). */
     MOUND(Shapes.or(
-            Block.box(0, 0, 0, 16, 4, 16),
-            Block.box(1, 4, 1, 15, 9, 15),
-            Block.box(2, 9, 2, 14, 12, 14)
+            Block.box(0, 0, 0, 16, 3, 16),
+            Block.box(0.5, 3, 0.5, 15.5, 6, 15),
+            Block.box(1.5, 6, 1.5, 14.5, 9, 14.5)
     )),
 
-    /** Tier 2: Wooden table with 4 legs and tabletop. */
+    /** Tier 2: Wooden table with 4 legs, lower shelf, apron, and thick tabletop. */
     TABLE(Shapes.or(
-            Block.box(0, 12, 0, 16, 16, 16),
-            Block.box(1, 0, 1, 4, 12, 4),
-            Block.box(12, 0, 1, 15, 12, 4),
-            Block.box(1, 0, 12, 4, 12, 15),
-            Block.box(12, 0, 12, 15, 12, 15),
-            Block.box(2, 4, 2, 14, 6, 14)
+            Block.box(1, 0, 1, 3, 12, 3),
+            Block.box(13, 0, 1, 15, 12, 3),
+            Block.box(1, 0, 13, 3, 12, 15),
+            Block.box(13, 0, 13, 15, 12, 15),
+            Block.box(2.5, 4.5, 2.5, 13.5, 5.5, 13.5),
+            Block.box(1.5, 9.5, 1.5, 14.5, 12, 14.5),
+            Block.box(0, 12, 0, 16, 15, 16)
     )),
 
     /** Tier 3: Rugged stone/brick smithing station. */
     SMITH_STATION(Shapes.or(
-            Block.box(0, 0, 0, 16, 4, 16),
-            Block.box(2, 4, 2, 14, 10, 14),
-            Block.box(0, 10, 1, 16, 14, 15)
+            Block.box(0.5, 0, 0.5, 15.5, 3, 15.5),
+            Block.box(2, 3, 2.5, 14, 10, 13.5),
+            Block.box(0, 10, 0.5, 16, 14, 15.5)
     )),
 
-    /** Tier 4: Basic metal machine bench with side power port silhouette. */
+    /** Tier 4: Basic metal machine bench with standard 6x6 power ports. */
     BASIC_MACHINE(Shapes.or(
-            Block.box(0, 0, 0, 16, 3, 16),
-            Block.box(1, 3, 1, 15, 12, 15),
-            Block.box(0, 12, 0, 16, 14, 16),
-            Block.box(11, 14, 11, 15, 16, 15)
+            Block.box(0.5, 0, 0.5, 15.5, 2, 15.5),
+            Block.box(1, 2, 1, 15, 10, 15),
+            Block.box(0, 10, 0, 16, 13, 16)
     )),
 
-    /** Tier 5: Multi-function alloy machine bench with dual power ports. */
+    /** Tier 5: Alloy multi-function machine bench with gantry bridge. */
     ALLOY_MACHINE(Shapes.or(
-            Block.box(0, 0, 0, 16, 3, 16),
-            Block.box(1, 3, 1, 15, 13, 15),
-            Block.box(0, 13, 0, 16, 16, 16)
+            Block.box(0, 0, 0, 16, 2.5, 16),
+            Block.box(1.5, 2.5, 1.5, 14.5, 9, 14.5),
+            Block.box(0, 9, 0, 16, 11.5, 16),
+            Block.box(1, 11.5, 11, 15, 16, 14)
     ));
 
     private final VoxelShape shape;

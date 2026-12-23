@@ -1,7 +1,9 @@
 {
   "parent": "grittycraft:block/template_workbench_table",
   "textures": {
+    "material": "grittycraft:block/mangrove_workbench_material",
+    "frame": "grittycraft:block/mangrove_workbench_frame",
     "top": "grittycraft:block/mangrove_workbench_top",
-    "side": "grittycraft:block/mangrove_workbench_side"
+    "accent": "grittycraft:block/workbench_accent_wood"
   }
 }
