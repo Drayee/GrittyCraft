@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "grittycraft:block/meat_rack_wood",
+    "wood": "grittycraft:block/meat_rack_wood"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 6],
+      "to": [3, 12, 10],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [13, 0, 6],
+      "to": [16, 12, 10],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [0, 12, 6],
+      "to": [16, 15, 10],
+      "faces": {
+        "down":  { "texture": "#wood" },
+        "up":    { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [3, 9, 7],
+      "to": [5, 12, 9],
+      "faces": {
+        "down":  { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [7, 9, 7],
+      "to": [9, 12, 9],
+      "faces": {
+        "down":  { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [11, 9, 7],
+      "to": [13, 12, 9],
+      "faces": {
+        "down":  { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west":  { "texture": "#wood" },
+        "east":  { "texture": "#wood" }
+      }
+    }
+  ]
+}

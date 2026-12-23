@@ -1,8 +1,12 @@
 {
   "variants": {
-    "facing=north": { "model": "grittycraft:block/meat_rack" },
-    "facing=east":  { "model": "grittycraft:block/meat_rack", "y": 90 },
-    "facing=south": { "model": "grittycraft:block/meat_rack", "y": 180 },
-    "facing=west":  { "model": "grittycraft:block/meat_rack", "y": 270 }
+    "facing=north,half=lower": { "model": "grittycraft:block/meat_rack_lower" },
+    "facing=east,half=lower":  { "model": "grittycraft:block/meat_rack_lower", "y": 90 },
+    "facing=south,half=lower": { "model": "grittycraft:block/meat_rack_lower", "y": 180 },
+    "facing=west,half=lower":  { "model": "grittycraft:block/meat_rack_lower", "y": 270 },
+    "facing=north,half=upper": { "model": "grittycraft:block/meat_rack_upper" },
+    "facing=east,half=upper":  { "model": "grittycraft:block/meat_rack_upper", "y": 90 },
+    "facing=south,half=upper": { "model": "grittycraft:block/meat_rack_upper", "y": 180 },
+    "facing=west,half=upper":  { "model": "grittycraft:block/meat_rack_upper", "y": 270 }
   }
 }

@@ -28,7 +28,7 @@ public final class StationCatalog {
 
     // --- Utility non-full stations ---
     public static final RegistryObject<Block> CHOPPING_BLOCK = register("chopping_block", ShapedStationBlock.StationShape.CHOPPING_BLOCK, MapColor.WOOD, SoundType.WOOD, 2.0F);
-    public static final RegistryObject<Block> MEAT_RACK = register("meat_rack", ShapedStationBlock.StationShape.MEAT_RACK, MapColor.WOOD, SoundType.WOOD, 1.5F);
+    public static final RegistryObject<Block> MEAT_RACK = registerMeatRack();
     public static final RegistryObject<Block> TOOL_RACK = register("tool_rack", ShapedStationBlock.StationShape.TOOL_RACK_NORTH, MapColor.WOOD, SoundType.WOOD, 1.5F);
 
     private StationCatalog() {
@@ -36,6 +36,17 @@ public final class StationCatalog {
 
     public static void init() {
         // Trigger static initialization.
+    }
+
+    private static RegistryObject<Block> registerMeatRack() {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                "meat_rack",
+                () -> new MeatRackBlock(
+                        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(1.5F)
+                )
+        );
+        GrittyItems.ITEMS.register("meat_rack", () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
     }
 
     private static RegistryObject<Block> register(String name, ShapedStationBlock.StationShape shape, MapColor color, SoundType sound, float strength) {
