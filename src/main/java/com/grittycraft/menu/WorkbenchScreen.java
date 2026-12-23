@@ -9,7 +9,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
-    private static final int ARROW_Y = 37;
     private static final int HEADER_H = 12;
 
     private final WorkbenchTheme theme;
@@ -28,7 +27,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         this.titleLabelX = 8;
         this.titleLabelY = 3;
         this.inventoryLabelX = 8;
-        this.inventoryLabelY = 73;
+        this.inventoryLabelY = 103;
     }
 
     public WorkbenchTheme theme() {
@@ -46,7 +45,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         int w = this.imageWidth;
         int h = this.imageHeight;
         WorkbenchConfig config = this.menu.getConfig();
-        int toolStart = WorkbenchMenu.GRID_SIZE;
+        int auxStart = this.menu.getAuxMenuStart();
+        int auxEnd = auxStart + config.materialSlots();
+        int toolStart = this.menu.getToolMenuStart();
         int toolEnd = toolStart + config.toolSlots();
         int outIndex = this.menu.getOutputMenuSlotIndex();
 
@@ -57,16 +58,22 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             drawStyledPanel(g, x, y, w, h, this.theme);
         }
 
-        // Subtle recessed frame around the 3x3 material grid
-        drawInsetTray(g, x + WorkbenchMenu.GRID_X - 3, y + WorkbenchMenu.GRID_Y - 3, 60, 60, this.theme);
-
-        // Subtle inset tray around the tool column(s)
-        if (config.toolSlots() > 0) {
-            int toolCols = config.toolSlots() <= 3 ? 1 : 2;
-            int toolTrayW = toolCols * 18 + 4;
-            int toolTrayH = Math.min(3, config.toolSlots()) * 18 + 4;
-            drawInsetTray(g, x + this.menu.getToolX() - 3, y + WorkbenchMenu.GRID_Y - 3, toolTrayW, toolTrayH, this.theme);
+        // Top row inset trays: aux materials (top-left) and tools (top-right)
+        if (config.materialSlots() > 0) {
+            drawInsetTray(g, x + WorkbenchMenu.AUX_START_X - 3, y + WorkbenchMenu.TOP_ROW_Y - 3,
+                    config.materialSlots() * 18 + 4, 22, this.theme);
         }
+        if (config.toolSlots() > 0) {
+            drawInsetTray(g, x + this.menu.getToolStartX() - 3, y + WorkbenchMenu.TOP_ROW_Y - 3,
+                    config.toolSlots() * 18 + 4, 22, this.theme);
+        }
+
+        // Subtle horizontal divider between top prep row and main 3x3 crafting area
+        g.fill(x + 6, y + 40, x + w - 6, y + 41, this.theme.panelShadow());
+        g.fill(x + 6, y + 41, x + w - 6, y + 42, this.theme.panelHighlight());
+
+        // Full 3x3 crafting grid recessed tray
+        drawInsetTray(g, x + WorkbenchMenu.GRID_X - 3, y + WorkbenchMenu.GRID_Y - 3, 60, 60, this.theme);
 
         // Render all slots
         for (int i = 0; i < this.menu.slots.size(); i++) {
@@ -77,11 +84,13 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             int sx = x + slot.x - 1;
             int sy = y + slot.y - 1;
 
-            if (i < WorkbenchMenu.GRID_SIZE && !config.isMaterialSlotEnabled(i)) {
-                drawLockedSlot(g, sx, sy, this.theme.panelBg(), this.theme.panelShadow(), this.theme.panelHighlight());
-            } else if (i >= toolStart && i < toolEnd) {
+            if (i >= auxStart && i < auxEnd) {
+                // Aux material slot (rope/glue) with subtle soft bottom-left dot
                 drawRecessedSlot(g, sx, sy, 18, 18, this.theme.slotExtraBg(), this.theme.slotDark(), this.theme.slotLight());
-                // Tiny top-right accent bracket marking tool slot
+                g.fill(sx + 2, sy + 14, sx + 4, sy + 16, this.theme.slotLight());
+            } else if (i >= toolStart && i < toolEnd) {
+                // Tool slot with tiny top-right accent bracket
+                drawRecessedSlot(g, sx, sy, 18, 18, this.theme.slotExtraBg(), this.theme.slotDark(), this.theme.slotLight());
                 g.fill(sx + 13, sy + 2, sx + 16, sy + 3, this.theme.accentColor());
                 g.fill(sx + 15, sy + 2, sx + 16, sy + 5, this.theme.accentColor());
             } else {
@@ -101,7 +110,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             int total = Math.max(1, this.menu.getTotalTime());
             ratio = Math.min(1.0F, Math.max(0.0F, this.menu.getProgress() / (float) total));
         }
-        drawProgressArrow(g, x + this.menu.getArrowX(), y + ARROW_Y, ratio,
+        drawProgressArrow(g, x + WorkbenchMenu.ARROW_X, y + WorkbenchMenu.ARROW_Y, ratio,
                 this.theme.arrowEmpty(), this.theme.arrowBorder(), this.theme.arrowFill());
 
         // Side-docked industrial FE power port gauge for T4 metal & T5 alloy workbenches
@@ -160,8 +169,10 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                         mouseX,
                         mouseY
                 );
+                return;
             }
         }
+        this.renderTooltip(g, mouseX, mouseY);
     }
 
     @Override
