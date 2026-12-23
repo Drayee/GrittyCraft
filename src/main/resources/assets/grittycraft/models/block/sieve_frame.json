@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/template_sieve",
+  "textures": {
+    "wood": "minecraft:block/oak_planks"
+  }
+}

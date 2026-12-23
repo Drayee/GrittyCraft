@@ -1,0 +1,17 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#mesh"
+  },
+  "elements": [
+    {
+      "name": "sieve_mesh_plane",
+      "from": [2, 11, 2],
+      "to": [14, 11, 14],
+      "faces": {
+        "up":   { "uv": [2, 2, 14, 14], "texture": "#mesh" },
+        "down": { "uv": [2, 2, 14, 14], "texture": "#mesh" }
+      }
+    }
+  ]
+}

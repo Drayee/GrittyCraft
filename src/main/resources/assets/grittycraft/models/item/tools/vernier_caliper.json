@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_vernier_caliper",
+    "layer1": "grittycraft:item/tools/head_vernier_caliper"
+  }
+}

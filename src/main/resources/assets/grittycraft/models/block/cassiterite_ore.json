@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_ore_vein",
+  "textures": {
+    "stone": "minecraft:block/stone",
+    "ore_vein": "grittycraft:block/ore_vein/cassiterite"
+  }
+}

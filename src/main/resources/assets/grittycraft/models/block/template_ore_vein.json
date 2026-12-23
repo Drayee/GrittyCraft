@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#stone"
+  },
+  "elements": [
+    {
+      "name": "host_stone",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down":  { "texture": "#stone", "cullface": "down" },
+        "up":    { "texture": "#stone", "cullface": "up" },
+        "north": { "texture": "#stone", "cullface": "north" },
+        "south": { "texture": "#stone", "cullface": "south" },
+        "west":  { "texture": "#stone", "cullface": "west" },
+        "east":  { "texture": "#stone", "cullface": "east" }
+      }
+    },
+    {
+      "name": "ore_vein_overlay",
+      "from": [-0.005, -0.005, -0.005],
+      "to": [16.005, 16.005, 16.005],
+      "faces": {
+        "down":  { "texture": "#ore_vein", "cullface": "down" },
+        "up":    { "texture": "#ore_vein", "cullface": "up" },
+        "north": { "texture": "#ore_vein", "cullface": "north" },
+        "south": { "texture": "#ore_vein", "cullface": "south" },
+        "west":  { "texture": "#ore_vein", "cullface": "west" },
+        "east":  { "texture": "#ore_vein", "cullface": "east" }
+      }
+    }
+  ]
+}

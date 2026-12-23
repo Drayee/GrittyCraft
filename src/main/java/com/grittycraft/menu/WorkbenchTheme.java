@@ -1,6 +1,8 @@
 package com.grittycraft.menu;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Reusable visual theme for workbench-style GUIs.
@@ -104,4 +106,28 @@ public record WorkbenchTheme(
             0xFF947A58, 0xFF6E8A48,
             null
     );
+
+    public static WorkbenchTheme forBlock(Block block) {
+        ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
+        if (key == null) {
+            return DIRT;
+        }
+        String path = key.getPath();
+        if (path.contains("sand")) {
+            return SAND;
+        }
+        if (path.contains("clay")) {
+            return CLAY;
+        }
+        if (path.contains("mud_brick") || path.equals("brick_workbench") || path.contains("nether_brick")) {
+            return TERRACOTTA;
+        }
+        if (path.contains("oak") || path.contains("spruce") || path.contains("birch")
+                || path.contains("jungle") || path.contains("acacia") || path.contains("mangrove")
+                || path.contains("cherry") || path.contains("bamboo") || path.contains("crimson")
+                || path.contains("warped")) {
+            return WOOD;
+        }
+        return DIRT;
+    }
 }

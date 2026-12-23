@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_forged_tongs",
+    "layer1": "grittycraft:item/tools/head_forged_tongs"
+  }
+}

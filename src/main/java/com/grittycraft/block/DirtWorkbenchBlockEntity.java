@@ -417,7 +417,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("container.grittycraft.dirt_workbench");
+        return this.getBlockState().getBlock().getName();
     }
 
     @Override

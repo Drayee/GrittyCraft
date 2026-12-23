@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_wooden_mallet",
+    "layer1": "grittycraft:item/tools/head_wooden_mallet"
+  }
+}

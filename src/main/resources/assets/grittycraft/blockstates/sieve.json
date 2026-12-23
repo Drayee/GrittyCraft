@@ -1,0 +1,49 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "grittycraft:block/sieve_frame"
+      }
+    },
+    {
+      "when": {
+        "mesh": "grass"
+      },
+      "apply": {
+        "model": "grittycraft:block/sieve_mesh_grass"
+      }
+    },
+    {
+      "when": {
+        "mesh": "silk"
+      },
+      "apply": {
+        "model": "grittycraft:block/sieve_mesh_silk"
+      }
+    },
+    {
+      "when": {
+        "mesh": "copper"
+      },
+      "apply": {
+        "model": "grittycraft:block/sieve_mesh_copper"
+      }
+    },
+    {
+      "when": {
+        "mesh": "iron"
+      },
+      "apply": {
+        "model": "grittycraft:block/sieve_mesh_iron"
+      }
+    },
+    {
+      "when": {
+        "mesh": "alloy"
+      },
+      "apply": {
+        "model": "grittycraft:block/sieve_mesh_alloy"
+      }
+    }
+  ]
+}

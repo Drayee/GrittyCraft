@@ -57,7 +57,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
 
     public WorkbenchScreen(WorkbenchMenu menu, Inventory inventory, Component title, WorkbenchTheme theme) {
         super(menu, inventory, title);
-        this.theme = theme;
+        this.theme = menu.getWorkbench().getBlockState() != null
+                ? WorkbenchTheme.forBlock(menu.getWorkbench().getBlockState().getBlock())
+                : theme;
         this.imageWidth = MAIN_X + MAIN_W;
         this.imageHeight = MAIN_H;
         this.titleLabelX = MAIN_X + 10;

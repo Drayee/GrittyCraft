@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#stone"
+  },
+  "elements": [
+    {
+      "name": "mortar_base",
+      "from": [4, 0, 4],
+      "to": [12, 2, 12],
+      "faces": {
+        "down":  { "uv": [4, 4, 12, 12], "texture": "#stone", "cullface": "down" },
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#stone" },
+        "north": { "uv": [4, 14, 12, 16], "texture": "#stone" },
+        "south": { "uv": [4, 14, 12, 16], "texture": "#stone" },
+        "west":  { "uv": [4, 14, 12, 16], "texture": "#stone" },
+        "east":  { "uv": [4, 14, 12, 16], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "mortar_bottom_inner",
+      "from": [3, 2, 3],
+      "to": [13, 3, 13],
+      "faces": {
+        "down":  { "uv": [3, 3, 13, 13], "texture": "#stone" },
+        "up":    { "uv": [3, 3, 13, 13], "texture": "#stone" },
+        "north": { "uv": [3, 13, 13, 14], "texture": "#stone" },
+        "south": { "uv": [3, 13, 13, 14], "texture": "#stone" },
+        "west":  { "uv": [3, 13, 13, 14], "texture": "#stone" },
+        "east":  { "uv": [3, 13, 13, 14], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "mortar_wall_north",
+      "from": [3, 3, 3],
+      "to": [13, 7, 5],
+      "faces": {
+        "up":    { "uv": [3, 3, 13, 5], "texture": "#stone" },
+        "north": { "uv": [3, 9, 13, 13], "texture": "#stone" },
+        "south": { "uv": [3, 9, 13, 13], "texture": "#stone" },
+        "west":  { "uv": [3, 9, 5, 13], "texture": "#stone" },
+        "east":  { "uv": [11, 9, 13, 13], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "mortar_wall_south",
+      "from": [3, 3, 11],
+      "to": [13, 7, 13],
+      "faces": {
+        "up":    { "uv": [3, 11, 13, 13], "texture": "#stone" },
+        "north": { "uv": [3, 9, 13, 13], "texture": "#stone" },
+        "south": { "uv": [3, 9, 13, 13], "texture": "#stone" },
+        "west":  { "uv": [11, 9, 13, 13], "texture": "#stone" },
+        "east":  { "uv": [3, 9, 5, 13], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "mortar_wall_west",
+      "from": [3, 3, 5],
+      "to": [5, 7, 11],
+      "faces": {
+        "up":    { "uv": [3, 5, 5, 11], "texture": "#stone" },
+        "west":  { "uv": [5, 9, 11, 13], "texture": "#stone" },
+        "east":  { "uv": [5, 9, 11, 13], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "mortar_wall_east",
+      "from": [11, 3, 5],
+      "to": [13, 7, 11],
+      "faces": {
+        "up":    { "uv": [11, 5, 13, 11], "texture": "#stone" },
+        "west":  { "uv": [5, 9, 11, 13], "texture": "#stone" },
+        "east":  { "uv": [5, 9, 11, 13], "texture": "#stone" }
+      }
+    },
+    {
+      "name": "pestle",
+      "from": [7.5, 2.5, 7],
+      "to": [9.5, 11.5, 9],
+      "rotation": { "origin": [8, 3, 8], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "down":  { "uv": [0, 0, 2, 2], "texture": "#pestle" },
+        "up":    { "uv": [0, 0, 2, 2], "texture": "#pestle" },
+        "north": { "uv": [0, 0, 2, 9], "texture": "#pestle" },
+        "south": { "uv": [0, 0, 2, 9], "texture": "#pestle" },
+        "west":  { "uv": [0, 0, 2, 9], "texture": "#pestle" },
+        "east":  { "uv": [0, 0, 2, 9], "texture": "#pestle" }
+      }
+    }
+  ]
+}
