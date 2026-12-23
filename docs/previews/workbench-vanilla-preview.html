@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GrittyCraft 泥土工作台 · 原版风格预览</title>
+<style>
+  :root {
+    --bg: #1e1f22;
+    --card: #282a2f;
+    --border: #3a3d45;
+    --text: #e8e6e3;
+    --muted: #9fa3ad;
+    --accent: #d9a441;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 20px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  header {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  section {
+    width: 100%;
+    max-width: 1120px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  section h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #3d4834;
+    color: #b7e48b;
+    font-weight: normal;
+  }
+  .badge.old { background: #4a3531; color: #f0a89a; }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .panel {
+    background: #1f2126;
+    border: 1px solid #353840;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel-title {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* 3D Isometric Cube */
+  .scene {
+    width: 180px;
+    height: 170px;
+    perspective: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+  }
+  .scene:active { cursor: grabbing; }
+  .cube {
+    width: 96px;
+    height: 96px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.08s linear;
+  }
+  .face {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+    background-size: 100% 100%;
+    border: 0;
+  }
+  .face.front  { transform: translateZ(48px); filter: brightness(0.92); }
+  .face.back   { transform: rotateY(180deg) translateZ(48px); filter: brightness(0.76); }
+  .face.right  { transform: rotateY(90deg) translateZ(48px); filter: brightness(0.84); }
+  .face.left   { transform: rotateY(-90deg) translateZ(48px); filter: brightness(0.80); }
+  .face.top    { transform: rotateX(90deg) translateZ(48px); filter: brightness(1.06); }
+  .face.bottom { transform: rotateX(-90deg) translateZ(48px); filter: brightness(0.55); }
+
+  .tex-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tex-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tex-item canvas {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    border: 1px solid #444;
+    background: #141518;
+  }
+
+  .view-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .view-controls button, .mode-tabs button {
+    background: #2f333b;
+    color: var(--text);
+    border: 1px solid #464b57;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .view-controls button:hover, .mode-tabs button:hover { background: #3b404a; }
+  .mode-tabs button.active {
+    background: #4e6338;
+    border-color: #8ab65c;
+    color: #f3ffe8;
+  }
+
+  /* ==================== Minecraft Vanilla GUI ==================== */
+  .gui-stage {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    padding: 18px 8px;
+    background: radial-gradient(circle at center, #3b3e42 0%, #242629 100%);
+    border-radius: 8px;
+    border: 1px solid #353840;
+  }
+  .mc-gui-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: "Courier New", "Microsoft YaHei", monospace;
+    image-rendering: pixelated;
+  }
+  .mc-panel {
+    position: relative;
+    background: #c6c6c6;
+    border-top: 4px solid #ffffff;
+    border-left: 4px solid #ffffff;
+    border-right: 4px solid #555555;
+    border-bottom: 4px solid #555555;
+    outline: 2px solid #000000;
+    padding: 12px 14px 14px;
+    color: #404040;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .mc-panel.old-style {
+    background: #4b3e34;
+    border: 2px solid #3b3029;
+    outline: none;
+    color: #f2e6d8;
+    border-radius: 0;
+  }
+  .mc-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.5px;
+  }
+  .mc-slot {
+    width: 36px;
+    height: 36px;
+    background: #8b8b8b;
+    border-top: 2px solid #373737;
+    border-left: 2px solid #373737;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    font-size: 20px;
+    user-select: none;
+  }
+  .mc-slot:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.28);
+    pointer-events: none;
+  }
+  .mc-slot.output {
+    width: 48px;
+    height: 48px;
+  }
+  .mc-slot.old-slot {
+    border: 2px solid #373737;
+    background: #8b8b8b;
+  }
+  .mc-slot.extra-slot {
+    background: #85887f;
+  }
+  .slot-badge {
+    position: absolute;
+    right: 2px;
+    bottom: 1px;
+    font-size: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #3f3f3f;
+    font-weight: bold;
+  }
+  .slot-hint {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  .craft-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(3, 36px);
+    gap: 0;
+  }
+  .extra-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+  .col-label {
+    font-size: 10px;
+    color: #555;
+    margin-bottom: 2px;
+    font-weight: bold;
+  }
+  .old-style .col-label { color: #b9a995; }
+
+  .plus-sign {
+    font-size: 20px;
+    font-weight: bold;
+    color: #5c5c5c;
+    margin: 0 -2px;
+    user-select: none;
+  }
+  .arrow-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 56px;
+  }
+  .mc-arrow {
+    position: relative;
+    width: 48px;
+    height: 30px;
+  }
+  .mc-arrow svg { width: 48px; height: 30px; display: block; }
+  .arrow-time {
+    font-size: 11px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .action-row {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mc-btn {
+    height: 28px;
+    min-width: 72px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: inherit;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #383838;
+    background: #8f8f8f;
+    border-top: 2px solid #dcdcdc;
+    border-left: 2px solid #dcdcdc;
+    border-right: 2px solid #4a4a4a;
+    border-bottom: 2px solid #4a4a4a;
+    outline: 2px solid #000000;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mc-btn:hover:not(:disabled) {
+    background: #7d8ec2;
+    border-top-color: #c7d4ff;
+    border-left-color: #c7d4ff;
+    border-right-color: #3f4b78;
+    border-bottom-color: #3f4b78;
+  }
+  .mc-btn:disabled {
+    background: #6c6c6c;
+    color: #a0a0a0;
+    cursor: not-allowed;
+  }
+  .mc-btn.cancel:hover:not(:disabled) {
+    background: #b05c54;
+    border-top-color: #e69d95;
+    border-left-color: #e69d95;
+    border-right-color: #6b2f2a;
+    border-bottom-color: #6b2f2a;
+  }
+  .mc-btn.old-btn {
+    outline: none;
+    border: 2px solid #373737;
+    background: #8a6a45;
+    text-shadow: none;
+    font-size: 12px;
+    height: 26px;
+  }
+  .mc-btn.old-btn.cancel-old { background: #7a4a3a; }
+  .mc-btn.old-btn:disabled { background: #5a5148; color: #b9a995; }
+
+  .inv-label {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 0 4px;
+  }
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 36px);
+    gap: 0;
+  }
+  .hotbar { margin-top: 8px; }
+
+  /* Vanilla Recipe Book Sidebar */
+  .mc-recipe-book {
+    width: 244px;
+    background: #3d3d3d;
+    border-top: 4px solid #5a5a5a;
+    border-left: 4px solid #5a5a5a;
+    border-right: 4px solid #1e1e1e;
+    border-bottom: 4px solid #1e1e1e;
+    outline: 2px solid #000000;
+    padding: 10px;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .mc-recipe-book.old-book {
+    width: 210px;
+    background: #4b3e34;
+    border: 2px solid #3b3029;
+    outline: none;
+  }
+  .rb-search {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 12px;
+    background: #1d1d1d;
+    border: 2px solid #7f7f7f;
+    color: #fff;
+    font-family: inherit;
+    margin-bottom: 8px;
+  }
+  .rb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .rb-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 7px;
+    background: #8b8b8b;
+    border-top: 2px solid #c6c6c6;
+    border-left: 2px solid #c6c6c6;
+    border-right: 2px solid #373737;
+    border-bottom: 2px solid #373737;
+    cursor: pointer;
+    color: #fff;
+    text-shadow: 1px 1px 0 #3f3f3f;
+  }
+  .rb-item:hover, .rb-item.selected {
+    background: #6c804e;
+    border-top-color: #a6c478;
+    border-left-color: #a6c478;
+    border-right-color: #374525;
+    border-bottom-color: #374525;
+  }
+  .old-book .rb-item {
+    background: transparent;
+    border: 1px solid transparent;
+    text-shadow: none;
+  }
+  .old-book .rb-item:hover, .old-book .rb-item.selected {
+    background: #6b563f;
+  }
+  .rb-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .rb-meta { display: flex; flex-direction: column; line-height: 1.25; }
+  .rb-name { font-size: 12px; font-weight: bold; }
+  .rb-sub { font-size: 10px; color: #e2e2e2; }
+
+  .book-toggle {
+    width: 34px;
+    height: 28px;
+    background: #8f8f8f;
+    border-top: 2px solid #dcdcdc;
+    border-left: 2px solid #dcdcdc;
+    border-right: 2px solid #4a4a4a;
+    border-bottom: 2px solid #4a4a4a;
+    outline: 2px solid #000;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-left: auto;
+  }
+  .book-toggle:hover { background: #7da35b; }
+
+  .status-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .old-progress {
+    width: 170px;
+    height: 14px;
+    background: #2a211c;
+    border: 1px solid #373737;
+    position: relative;
+  }
+  .old-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #d9a441;
+  }
+  .notes {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    padding-left: 18px;
+  }
+  .notes strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GrittyCraft · 泥土工作台 原版风格预览</h1>
+  <p>可拖动旋转方块对比外观，点击切换 UI 样式并实际模拟配方填入与 5 秒定时合成</p>
+</header>
+
+<!-- 1. Block Appearance Comparison -->
+<section>
+  <h2>1. 方块外观对比 <span class="badge">拖动下方方块可 360° 旋转</span></h2>
+  <div class="view-controls">
+    <button onclick="setView(-28, 38)">默认等距视角</button>
+    <button onclick="setView(-90, 0)">看顶面</button>
+    <button onclick="setView(0, 0)">看正面</button>
+    <button onclick="setView(0, -90)">看侧面</button>
+  </div>
+  <div class="row">
+    <!-- Old Block -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>当前版本（偏模糊/四面相同）</span>
+        <span class="badge old">现状</span>
+      </div>
+      <div class="scene" id="sceneOld">
+        <div class="cube" id="cubeOld">
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face left"></div>
+          <div class="face right"></div>
+        </div>
+      </div>
+      <div class="tex-strip">
+        <div class="tex-item"><canvas id="oldTop" width="16" height="16"></canvas><span>顶面</span></div>
+        <div class="tex-item"><canvas id="oldSide" width="16" height="16"></canvas><span>四侧面共用</span></div>
+      </div>
+    </div>
+
+    <!-- New Vanilla-Style Block -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>原版工作台风格重设计（夯土框架 + 3×3 刻槽 + 侧面工具/草绳）</span>
+        <span class="badge">推荐</span>
+      </div>
+      <div class="scene" id="sceneNew">
+        <div class="cube" id="cubeNew">
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face left"></div>
+          <div class="face right"></div>
+        </div>
+      </div>
+      <div class="tex-strip">
+        <div class="tex-item"><canvas id="newTop" width="16" height="16"></canvas><span>顶面</span></div>
+        <div class="tex-item"><canvas id="newFront" width="16" height="16"></canvas><span>正面（工具）</span></div>
+        <div class="tex-item"><canvas id="newSide" width="16" height="16"></canvas><span>侧面（草绳）</span></div>
+        <div class="tex-item"><canvas id="newBottom" width="16" height="16"></canvas><span>底面（泥土）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. GUI Preview -->
+<section>
+  <h2>2. 界面 GUI 交互对比
+    <span class="mode-tabs" style="margin-left:auto; display:flex; gap:8px;">
+      <button id="btnNewGui" class="active" onclick="setGuiMode('vanilla')">原版风格 UI（新）</button>
+      <button id="btnOldGui" onclick="setGuiMode('old')">当前棕底 UI（旧）</button>
+    </span>
+  </h2>
+
+  <div class="gui-stage" id="guiStage">
+    <!-- Rendered dynamically -->
+  </div>
+  <div class="status-line" id="guiStatus">点击配方书里的条目自动填入材料，再点「开始」可体验进度箭头填充动画</div>
+</section>
+
+<!-- 3. Design Summary -->
+<section>
+  <h2>3. 本次视觉改动要点</h2>
+  <ul class="notes">
+    <li><strong>方块贴图（16×16 清晰像素风）</strong>：参考原版 <code>crafting_table</code> 的结构层次，拆分 <code>top</code>（深色夯土边框 + 清晰 3×3 刻槽 + 边角小石屑）、<code>front</code>（前侧挂燧石斧与小匕首/木棍轮廓）、<code>side</code>（两侧草绳捆扎与木片纹）、<code>bottom</code>（普通泥土底面）。</li>
+    <li><strong>UI 面板</strong>：从棕色平铺矩形改为原版经典灰白斜角立体面板（<code>#C6C6C6</code> 主底、<code>#FFFFFF</code> 左上高光、<code>#555555</code> 右下阴影、<code>#000000</code> 外描边）+ 经典凹槽（<code>#8B8B8B</code> + <code>#373737/#FFFFFF</code>）。</li>
+    <li><strong>布局与反馈</strong>：将横条进度改为原版样式<strong>粗箭头进度填充</strong>（同时显示剩余秒数），标题栏右侧保留<strong>配方书开关按钮</strong>（默认可展开/收起，风格对齐原版配方书），3 个附加材料格用微弱标签提示（绳/胶/工具）不显拥挤。</li>
+  </ul>
+</section>
+
+<script>
+// ===================== 16x16 Pixel Texture Generator =====================
+function makeRng(seed) {
+  let s = seed;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+function px(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 1, 1);
+}
+
+// Old textures (approximated from current blurry dirt_workbench PNGs)
+function drawOldTop(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(11);
+  const dark = '#453121', mid = '#6e4f35', line = '#96704e';
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      const border = x === 0 || y === 0 || x === 15 || y === 15;
+      const grid = x === 5 || x === 10 || y === 5 || y === 10;
+      let c = mid;
+      if (border) c = dark;
+      else if (grid) c = line;
+      else c = rng() > 0.5 ? '#5a3f2a' : (rng() > 0.5 ? '#7a583b' : '#4a3322');
+      px(ctx, x, y, c);
+    }
+  }
+}
+function drawOldSide(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(22);
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      if (x === 0 || x === 15 || y === 0 || y === 15) {
+        px(ctx, x, y, '#473222');
+      } else if (y === 8 || y === 9) {
+        px(ctx, x, y, x % 3 === 0 ? '#9c864e' : '#c0ad69');
+      } else if (y === 2) {
+        px(ctx, x, y, '#8a6848');
+      } else {
+        px(ctx, x, y, rng() > 0.5 ? '#664930' : '#7b593c');
+      }
+    }
+  }
+}
+
+// New Vanilla-Style Crisp Pixel Art Textures
+function drawNewTop(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(101);
+  const frameDark = '#4a3525', frameMid = '#6b4d35', frameHi = '#846044';
+  const cellDark = '#70533c', cellMid = '#87654a', cellHi = '#9c7758';
+  const groove = '#3b291c';
+
+  // Background soil table surface
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      const r = rng();
+      if (x === 0 || y === 0 || x === 15 || y === 15) {
+        px(ctx, x, y, (x + y < 15) ? frameHi : frameDark);
+        if (x === 15 || y === 15) px(ctx, x, y, frameDark);
+      } else if (x === 1 || y === 1 || x === 14 || y === 14) {
+        px(ctx, x, y, r > 0.4 ? frameMid : frameDark);
+      } else {
+        px(ctx, x, y, r > 0.65 ? cellHi : (r > 0.25 ? cellMid : cellDark));
+      }
+    }
+  }
+  // Crisp 3x3 crafting grid lines (like vanilla crafting_table_top)
+  [5, 10].forEach(pos => {
+    for (let i = 2; i <= 13; i++) {
+      px(ctx, pos, i, groove);
+      px(ctx, i, pos, groove);
+    }
+  });
+  // Corner stone studs / binding knots
+  [[1,1],[14,1],[1,14],[14,14]].forEach(([x,y]) => px(ctx, x, y, '#8f9660'));
+  [[0,0],[15,0],[0,15],[15,15]].forEach(([x,y]) => px(ctx, x, y, '#382619'));
+  // Subtle highlight on inner top-left edges of cells
+  [2, 6, 11].forEach(gy => [2, 6, 11].forEach(gx => {
+    px(ctx, gx, gy, '#ab8464');
+    px(ctx, gx + 1, gy, '#a67f60');
+  }));
+}
+
+function drawNewBottom(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(303);
+  const dirt = ['#5d4029', '#6e4e34', '#7f5b3d', '#4f3522', '#8c694b'];
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      const i = Math.floor(rng() * dirt.length);
+      px(ctx, x, y, dirt[i]);
+    }
+  }
+  // tiny pebbles
+  px(ctx, 4, 6, '#7a7a75');
+  px(ctx, 11, 12, '#6f6f6a');
+  px(ctx, 9, 3, '#83837d');
+}
+
+function drawNewSide(canvas) {
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(404);
+  const dirt = ['#5e422b', '#6f4e34', '#7e5a3d', '#503724'];
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      px(ctx, x, y, dirt[Math.floor(rng() * dirt.length)]);
+    }
+  }
+  // Wooden/packed rim top band (like vanilla crafting table lip)
+  for (let x = 0; x < 16; x++) {
+    px(ctx, x, 0, '#856144');
+    px(ctx, x, 1, '#6e4e35');
+    px(ctx, x, 2, '#4a3525');
+    px(ctx, x, 3, '#3b291c');
+  }
+  // Vertical corner posts
+  for (let y = 0; y < 16; y++) {
+    px(ctx, 0, y, '#4a3525');
+    px(ctx, 1, y, '#63452e');
+    px(ctx, 14, y, '#63452e');
+    px(ctx, 15, y, '#3f2c1e');
+  }
+  // Grass rope band wrapped around the sides
+  for (let x = 0; x < 16; x++) {
+    const shade = (x % 2 === 0) ? '#9aa956' : '#7b8a42';
+    const under = '#545f2c';
+    px(ctx, x, 8, shade);
+    px(ctx, x, 9, (x % 2 === 0) ? '#7b8a42' : '#9aa956');
+    px(ctx, x, 10, under);
+  }
+  // Tiny pebbles along base
+  px(ctx, 5, 14, '#7d7e79');
+  px(ctx, 10, 13, '#72736d');
+}
+
+function drawNewFront(canvas) {
+  drawNewSide(canvas);
+  const ctx = canvas.getContext('2d');
+  // Flint axe silhouette hanging on the left (crisp vanilla crafting table homage)
+  const wood = '#8f653b', woodDark = '#614326', flint = '#5d636b', flintHi = '#848b94';
+  // handle
+  for (let y = 6; y <= 13; y++) px(ctx, 5, y, y % 2 === 0 ? wood : woodDark);
+  // flint head
+  [[3,6],[4,6],[5,6],[6,6],[3,7],[4,7],[5,7]].forEach(([x,y]) => px(ctx, x, y, flint));
+  px(ctx, 3, 6, flintHi); px(ctx, 4, 6, flintHi);
+  // binding knot
+  px(ctx, 5, 7, '#a8b863');
+
+  // Flint dagger / spear silhouette on the right
+  for (let y = 9; y <= 13; y++) px(ctx, 11, y, woodDark);
+  px(ctx, 11, 8, '#a8b863');
+  px(ctx, 10, 8, '#7b8a42'); px(ctx, 12, 8, '#7b8a42');
+  px(ctx, 11, 6, flintHi);
+  px(ctx, 11, 7, flint);
+}
+
+// Render textures
+const cOldTop = document.getElementById('oldTop');
+const cOldSide = document.getElementById('oldSide');
+const cNewTop = document.getElementById('newTop');
+const cNewFront = document.getElementById('newFront');
+const cNewSide = document.getElementById('newSide');
+const cNewBottom = document.getElementById('newBottom');
+
+drawOldTop(cOldTop);
+drawOldSide(cOldSide);
+drawNewTop(cNewTop);
+drawNewFront(cNewFront);
+drawNewSide(cNewSide);
+drawNewBottom(cNewBottom);
+
+function applyCubeTextures(cubeId, urls) {
+  const cube = document.getElementById(cubeId);
+  ['top','bottom','front','back','left','right'].forEach(f => {
+    cube.querySelector('.' + f).style.backgroundImage = `url(${urls[f]})`;
+  });
+}
+
+applyCubeTextures('cubeOld', {
+  top: cOldTop.toDataURL(),
+  bottom: cOldSide.toDataURL(),
+  front: cOldSide.toDataURL(),
+  back: cOldSide.toDataURL(),
+  left: cOldSide.toDataURL(),
+  right: cOldSide.toDataURL(),
+});
+applyCubeTextures('cubeNew', {
+  top: cNewTop.toDataURL(),
+  bottom: cNewBottom.toDataURL(),
+  front: cNewFront.toDataURL(),
+  back: cNewSide.toDataURL(),
+  left: cNewSide.toDataURL(),
+  right: cNewSide.toDataURL(),
+});
+
+// Interactive 3D rotation
+let rx = -28, ry = 38;
+function updateRotation() {
+  document.getElementById('cubeOld').style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  document.getElementById('cubeNew').style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+function setView(x, y) { rx = x; ry = y; updateRotation(); }
+updateRotation();
+
+let dragging = false, lastX = 0, lastY = 0;
+['sceneOld','sceneNew'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    ry += (e.clientX - lastX) * 0.7;
+    rx -= (e.clientY - lastY) * 0.7;
+    rx = Math.max(-90, Math.min(90, rx));
+    lastX = e.clientX; lastY = e.clientY;
+    updateRotation();
+  });
+  el.addEventListener('pointerup', () => dragging = false);
+  el.addEventListener('pointercancel', () => dragging = false);
+});
+
+// ===================== Interactive GUI Preview =====================
+const RECIPES = [
+  {
+    id: 'axe', name: '燧石斧', time: 5.0, icon: '🪓',
+    grid: { 1: '🪨', 4: '🪵' },
+    extras: ['🪢'],
+    extraText: '草绳 ×1',
+    desc: '耐久 180 · 挖掘速度 4.5'
+  },
+  {
+    id: 'shovel', name: '燧石铲', time: 5.0, icon: '🪏',
+    grid: { 1: '▲', 4: '🪵' },
+    extras: ['🪢'],
+    extraText: '草绳 ×1',
+    desc: '耐久 180 · 挖掘速度 4.5'
+  },
+  {
+    id: 'spear', name: '燧石矛', time: 5.0, icon: '🗡️',
+    grid: { 1: '◆', 4: '🪵' },
+    extras: ['🪢'],
+    extraText: '草绳 ×1',
+    desc: '耐久 180 · 攻击 5.5'
+  },
+  {
+    id: 'dagger', name: '燧石匕首', time: 5.0, icon: '🔪',
+    grid: { 1: '▸', 4: '🪵' },
+    extras: ['🪢'],
+    extraText: '草绳 ×1',
+    desc: '耐久 180 · 攻速快'
+  },
+  {
+    id: 'rope', name: '草绳', time: 2.5, icon: '🪢',
+    grid: { 0: '🌿', 1: '🌿', 2: '🌿' },
+    extras: [],
+    extraText: '无附加材料',
+    desc: '用于绑扎工具'
+  }
+];
+
+let guiMode = 'vanilla';
+let bookOpen = true;
+let selectedId = 'axe';
+let crafting = false;
+let progress = 0; // 0..100
+let outputReady = false;
+let timerId = null;
+
+function setGuiMode(mode) {
+  guiMode = mode;
+  document.getElementById('btnNewGui').classList.toggle('active', mode === 'vanilla');
+  document.getElementById('btnOldGui').classList.toggle('active', mode === 'old');
+  renderGui();
+}
+
+function selectRecipe(id) {
+  if (crafting) return;
+  selectedId = id;
+  outputReady = false;
+  progress = 0;
+  renderGui();
+  const r = RECIPES.find(x => x.id === id);
+  document.getElementById('guiStatus').textContent = `已填入「${r.name}」配方（${r.extraText}，耗时 ${r.time.toFixed(1)} 秒）`;
+}
+
+function toggleBook() {
+  bookOpen = !bookOpen;
+  renderGui();
+}
+
+function startCraft() {
+  if (crafting) return;
+  const r = RECIPES.find(x => x.id === selectedId);
+  if (!r) return;
+  crafting = true;
+  outputReady = false;
+  progress = 0;
+  const stepMs = 50;
+  const totalSteps = Math.round((r.time * 1000) / stepMs);
+  let step = 0;
+  renderGui();
+  timerId = setInterval(() => {
+    step++;
+    progress = Math.min(100, (step / totalSteps) * 100);
+    if (step >= totalSteps) {
+      clearInterval(timerId);
+      crafting = false;
+      outputReady = true;
+      progress = 0;
+      document.getElementById('guiStatus').textContent = `合成完成！已产出「${r.name}」（可点击输出格演示取走）`;
+    }
+    renderGui();
+  }, stepMs);
+}
+
+function cancelCraft() {
+  if (!crafting) return;
+  clearInterval(timerId);
+  crafting = false;
+  progress = 0;
+  document.getElementById('guiStatus').textContent = '已取消合成，材料已按快照退回。';
+  renderGui();
+}
+
+function takeOutput() {
+  if (!outputReady) return;
+  outputReady = false;
+  document.getElementById('guiStatus').textContent = '已取走成品，可以继续合成。';
+  renderGui();
+}
+
+function renderGui() {
+  const stage = document.getElementById('guiStage');
+  const r = RECIPES.find(x => x.id === selectedId);
+  const isVanilla = guiMode === 'vanilla';
+
+  const recipeListHtml = RECIPES.map(rec => `
+    <div class="rb-item ${rec.id === selectedId ? 'selected' : ''}" onclick="selectRecipe('${rec.id}')">
+      <div class="rb-icon">${rec.icon}</div>
+      <div class="rb-meta">
+        <span class="rb-name">${rec.name}</span>
+        <span class="rb-sub">${rec.time.toFixed(1)}s · ${rec.extraText}</span>
+      </div>
+    </div>
+  `).join('');
+
+  const bookHtml = bookOpen ? `
+    <div class="mc-recipe-book ${isVanilla ? '' : 'old-book'}">
+      <div style="font-size:12px; font-weight:bold; margin-bottom:6px; color:${isVanilla ? '#f0f0f0' : '#f2e6d8'}">
+        ${isVanilla ? '配方书（可折叠）' : '配方'}
+      </div>
+      ${isVanilla ? `<input class="rb-search" placeholder="搜索配方..." readonly value="">` : ''}
+      <div class="rb-list">${recipeListHtml}</div>
+    </div>
+  ` : '';
+
+  const gridSlotsHtml = Array.from({length: 9}, (_, i) => {
+    const val = (crafting || outputReady) ? '' : (r.grid[i] || '');
+    return `<div class="mc-slot ${isVanilla ? '' : 'old-slot'}" title="合成格 ${i + 1}">${val}</div>`;
+  }).join('');
+
+  const extraHints = ['绳', '胶', '具'];
+  const extraSlotsHtml = Array.from({length: 3}, (_, i) => {
+    const val = (crafting || outputReady) ? '' : (r.extras[i] || '');
+    const hint = val ? val : (isVanilla ? `<span class="slot-hint">${extraHints[i]}</span>` : '');
+    return `<div class="mc-slot ${isVanilla ? 'extra-slot' : 'old-slot'}" title="附加材料格 ${i + 1}">${hint}</div>`;
+  }).join('');
+
+  const arrowFillW = Math.round((progress / 100) * 46);
+  const arrowHtml = isVanilla ? `
+    <div class="arrow-box">
+      <div class="mc-arrow">
+        <svg viewBox="0 0 48 30">
+          <defs>
+            <clipPath id="progClip">
+              <rect x="0" y="0" width="${arrowFillW}" height="30" />
+            </clipPath>
+          </defs>
+          <!-- Arrow background (recessed like vanilla crafting table) -->
+          <path d="M2,10 L28,10 L28,3 L46,15 L28,27 L28,20 L2,20 Z"
+                fill="#8b8b8b" stroke="#373737" stroke-width="2" />
+          <!-- Progress fill -->
+          <path d="M2,10 L28,10 L28,3 L46,15 L28,27 L28,20 L2,20 Z"
+                fill="#63a83b" clip-path="url(#progClip)" />
+        </svg>
+      </div>
+      <div class="arrow-time">${crafting ? Math.round(progress) + '%' : r.time.toFixed(1) + 's'}</div>
+    </div>
+  ` : `
+    <div style="font-size:18px; color:#b9a995; padding:0 4px;">➜</div>
+  `;
+
+  const oldProgressHtml = !isVanilla ? `
+    <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+      <div class="old-progress"><div class="old-progress-fill" style="width:${progress}%"></div></div>
+      <span style="font-size:11px; color:#b9a995;">${crafting ? Math.round(progress) + '%' : ''}</span>
+    </div>
+  ` : '';
+
+  const invSlotsHtml = Array.from({length: 27}, () => `<div class="mc-slot ${isVanilla ? '' : 'old-slot'}"></div>`).join('');
+  const hotbarSlotsHtml = Array.from({length: 9}, (_, i) => {
+    const items = ['🪓','🪵','🪢','🪨','','','','',''];
+    const counts = ['','8','4','6','','','','',''];
+    return `<div class="mc-slot ${isVanilla ? '' : 'old-slot'}">${items[i]}${counts[i] ? `<span class="slot-badge">${counts[i]}</span>` : ''}</div>`;
+  }).join('');
+
+  const mainPanelHtml = `
+    <div class="mc-panel ${isVanilla ? '' : 'old-style'}">
+      <div class="mc-title">
+        <span>泥土工作台</span>
+        ${isVanilla ? `<button class="book-toggle" title="展开/收起配方书" onclick="toggleBook()">📖</button>` : ''}
+      </div>
+
+      <div class="craft-row">
+        <div>
+          <div class="grid-3x3">${gridSlotsHtml}</div>
+        </div>
+        <div class="plus-sign">+</div>
+        <div class="extra-col">
+          ${extraSlotsHtml}
+        </div>
+        ${arrowHtml}
+        <div class="mc-slot output ${isVanilla ? '' : 'old-slot'}" onclick="takeOutput()" title="输出格">
+          ${outputReady ? r.icon : ''}
+        </div>
+      </div>
+
+      ${oldProgressHtml}
+
+      <div class="action-row">
+        <button class="mc-btn ${isVanilla ? '' : 'old-btn'}" ${crafting ? 'disabled' : ''} onclick="startCraft()">开始</button>
+        <button class="mc-btn cancel ${isVanilla ? '' : 'old-btn cancel-old'}" ${crafting ? '' : 'disabled'} onclick="cancelCraft()">取消</button>
+        <span style="font-size:11px; color:${isVanilla ? '#555' : '#b9a995'}; margin-left:4px;">${r.desc}</span>
+      </div>
+
+      <div class="inv-label">物品栏</div>
+      <div class="inv-grid">${invSlotsHtml}</div>
+      <div class="inv-grid hotbar">${hotbarSlotsHtml}</div>
+    </div>
+  `;
+
+  stage.innerHTML = `<div class="mc-gui-wrap">${isVanilla ? bookHtml + mainPanelHtml : mainPanelHtml + bookHtml}</div>`;
+}
+
+renderGui();
+</script>
+</body>
+</html>

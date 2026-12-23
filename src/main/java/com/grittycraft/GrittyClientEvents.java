@@ -2,6 +2,7 @@ package com.grittycraft;
 
 import com.grittycraft.menu.GrindScreen;
 import com.grittycraft.menu.WorkbenchScreen;
+import com.grittycraft.menu.WorkbenchTheme;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.tool.ToolClientColors;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -19,7 +20,7 @@ public final class GrittyClientEvents {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            MenuScreens.register(GrittyMenus.WORKBENCH.get(), WorkbenchScreen::new);
+            MenuScreens.register(GrittyMenus.WORKBENCH.get(), WorkbenchScreen.constructor(WorkbenchTheme.DIRT));
             MenuScreens.register(GrittyMenus.GRIND.get(), GrindScreen::new);
         });
     }

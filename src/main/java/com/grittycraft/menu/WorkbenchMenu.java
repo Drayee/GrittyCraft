@@ -37,10 +37,10 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int BUTTON_CANCEL = 1;
     public static final int BUTTON_SELECT_RECIPE = 100;
 
-    private static final int SLOT_X_GRID = 25;
+    private static final int SLOT_X_GRID = 152;
     private static final int SLOT_Y_GRID = 24;
-    private static final int SLOT_X_EXTRA = 101;
-    private static final int SLOT_X_OUTPUT = 139;
+    private static final int SLOT_X_EXTRA = 216;
+    private static final int SLOT_X_OUTPUT = 278;
     private static final int SLOT_Y_OUTPUT = 42;
 
     private final DirtWorkbenchBlockEntity workbench;
@@ -62,11 +62,11 @@ public class WorkbenchMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 18 + col * 18, 120 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 152 + col * 18, 120 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 18 + col * 18, 178));
+            this.addSlot(new Slot(inventory, col, 152 + col * 18, 178));
         }
 
         this.addDataSlots(workbench.getData());
