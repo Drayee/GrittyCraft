@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/template_workbench_machine",
+  "textures": {
+    "top": "grittycraft:block/lead_workbench_top",
+    "front": "grittycraft:block/lead_workbench_front",
+    "side": "grittycraft:block/lead_workbench_side",
+    "port": "grittycraft:block/lead_workbench_port"
+  }
+}

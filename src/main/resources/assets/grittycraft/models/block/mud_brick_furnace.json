@@ -1,0 +1,8 @@
+{
+  "parent": "grittycraft:block/template_furnace",
+  "textures": {
+    "top": "grittycraft:block/mud_brick_furnace_top",
+    "front": "grittycraft:block/mud_brick_furnace_front",
+    "side": "grittycraft:block/mud_brick_furnace_side"
+  }
+}

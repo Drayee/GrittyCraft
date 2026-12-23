@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grittycraft:axe_blade",
+    "grittycraft:shovel_blade",
+    "grittycraft:spear_blade",
+    "grittycraft:dagger_blade"
+  ]
+}

@@ -6,7 +6,9 @@ import com.grittycraft.registry.GrittyCreativeTabs;
 import com.grittycraft.registry.GrittyItems;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.registry.GrittyRecipes;
+import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolData;
+import com.grittycraft.workbench.WorkbenchCatalog;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -20,6 +22,9 @@ public class GrittyCraft {
 
     public GrittyCraft(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+
+        WorkbenchCatalog.init();
+        StationCatalog.init();
 
         GrittyBlocks.BLOCKS.register(modEventBus);
         GrittyItems.ITEMS.register(modEventBus);

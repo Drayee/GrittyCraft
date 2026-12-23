@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/template_workbench_machine",
+  "textures": {
+    "top": "grittycraft:block/nickel_workbench_top",
+    "front": "grittycraft:block/nickel_workbench_front",
+    "side": "grittycraft:block/nickel_workbench_side",
+    "port": "grittycraft:block/nickel_workbench_port"
+  }
+}

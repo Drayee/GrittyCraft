@@ -1,0 +1,8 @@
+{
+  "parent": "grittycraft:block/template_workbench_smith",
+  "textures": {
+    "top": "grittycraft:block/blackstone_workbench_top",
+    "front": "grittycraft:block/blackstone_workbench_front",
+    "side": "grittycraft:block/blackstone_workbench_side"
+  }
+}

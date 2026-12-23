@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_tool_rack",
+  "textures": {
+    "wood": "grittycraft:block/tool_rack_wood",
+    "front": "grittycraft:block/tool_rack_front"
+  }
+}

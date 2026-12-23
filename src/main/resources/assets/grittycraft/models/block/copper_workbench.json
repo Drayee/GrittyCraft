@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/template_workbench_machine",
+  "textures": {
+    "top": "grittycraft:block/copper_workbench_top",
+    "front": "grittycraft:block/copper_workbench_front",
+    "side": "grittycraft:block/copper_workbench_side",
+    "port": "grittycraft:block/copper_workbench_port"
+  }
+}

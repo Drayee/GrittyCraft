@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_workbench_table",
+  "textures": {
+    "top": "grittycraft:block/dark_oak_workbench_top",
+    "side": "grittycraft:block/dark_oak_workbench_side"
+  }
+}

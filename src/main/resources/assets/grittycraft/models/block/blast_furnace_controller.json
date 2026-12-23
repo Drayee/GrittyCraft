@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "grittycraft:block/blast_furnace_controller_side",
+    "front": "grittycraft:block/blast_furnace_controller_front",
+    "side": "grittycraft:block/blast_furnace_controller_side"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/template_workbench_mound",
+  "textures": {
+    "top": "grittycraft:block/sand_workbench_top",
+    "front": "grittycraft:block/sand_workbench_front",
+    "side": "grittycraft:block/sand_workbench_side",
+    "bottom": "grittycraft:block/sand_workbench_bottom"
+  }
+}

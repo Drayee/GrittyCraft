@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grittycraft:tree_resin",
+    "grittycraft:blood_glue",
+    "minecraft:slime_ball",
+    "minecraft:string"
+  ]
+}

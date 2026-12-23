@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_chopping_block",
+  "textures": {
+    "top": "grittycraft:block/chopping_block_top",
+    "side": "grittycraft:block/chopping_block_side"
+  }
+}

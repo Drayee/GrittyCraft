@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/template_meat_rack",
+  "textures": {
+    "wood": "grittycraft:block/meat_rack_wood"
+  }
+}

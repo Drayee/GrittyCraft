@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "grittycraft:block/nickel_workbench" },
+    "facing=east":  { "model": "grittycraft:block/nickel_workbench", "y": 90 },
+    "facing=south": { "model": "grittycraft:block/nickel_workbench", "y": 180 },
+    "facing=west":  { "model": "grittycraft:block/nickel_workbench", "y": 270 }
+  }
+}

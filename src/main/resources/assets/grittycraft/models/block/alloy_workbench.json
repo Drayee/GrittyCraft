@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/template_workbench_alloy",
+  "textures": {
+    "top": "grittycraft:block/alloy_workbench_top",
+    "front": "grittycraft:block/alloy_workbench_front",
+    "side": "grittycraft:block/alloy_workbench_side",
+    "port": "grittycraft:block/alloy_workbench_port"
+  }
+}
