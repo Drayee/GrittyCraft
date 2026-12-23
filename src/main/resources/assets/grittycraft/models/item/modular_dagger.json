@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/modular/dagger_handle",
+    "layer1": "grittycraft:item/modular/dagger_head",
+    "layer2": "grittycraft:item/modular/dagger_binding"
+  }
+}

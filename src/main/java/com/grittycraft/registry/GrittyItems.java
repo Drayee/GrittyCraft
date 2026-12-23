@@ -2,6 +2,12 @@ package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
 import com.grittycraft.item.GrittyTiers;
+import com.grittycraft.tool.ModularAxeItem;
+import com.grittycraft.tool.ModularShovelItem;
+import com.grittycraft.tool.ModularSwordItem;
+import com.grittycraft.tool.ModularToolStats;
+import com.grittycraft.tool.ToolPartsComponent;
+import com.grittycraft.tool.ToolType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
@@ -49,6 +55,47 @@ public final class GrittyItems {
             "flint_dagger",
             () -> new SwordItem(GrittyTiers.FLINT, new Item.Properties()
                     .attributes(SwordItem.createAttributes(GrittyTiers.FLINT, 2, -1.8F)))
+    );
+
+    public static final RegistryObject<Item> MODULAR_AXE = ITEMS.register(
+            "modular_axe",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.AXE, ToolPartsComponent.DEFAULT);
+                return new ModularAxeItem(ToolType.AXE, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
+    public static final RegistryObject<Item> MODULAR_SHOVEL = ITEMS.register(
+            "modular_shovel",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.SHOVEL, ToolPartsComponent.DEFAULT);
+                return new ModularShovelItem(ToolType.SHOVEL, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
+    public static final RegistryObject<Item> MODULAR_SPEAR = ITEMS.register(
+            "modular_spear",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.SPEAR, ToolPartsComponent.DEFAULT);
+                return new ModularSwordItem(ToolType.SPEAR, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
+    public static final RegistryObject<Item> MODULAR_DAGGER = ITEMS.register(
+            "modular_dagger",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.DAGGER, ToolPartsComponent.DEFAULT);
+                return new ModularSwordItem(ToolType.DAGGER, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
     );
 
     private GrittyItems() {

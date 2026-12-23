@@ -4,6 +4,7 @@ import com.grittycraft.menu.WorkbenchMenu;
 import com.grittycraft.recipe.WorkbenchRecipe;
 import com.grittycraft.registry.GrittyBlockEntities;
 import com.grittycraft.registry.GrittyRecipes;
+import com.grittycraft.tool.ToolPartItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -236,6 +237,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         }
 
         this.result = recipe.assemble(this.gridInput(), this.level.registryAccess()).copy();
+        ToolPartItems.applyPartsFromInputs(this.result, this.activeInputs);
         this.totalTime = Math.max(1, recipe.time());
         this.progress = 0;
         this.active = true;

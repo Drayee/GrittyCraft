@@ -1,0 +1,27 @@
+package com.grittycraft.tool;
+
+import com.grittycraft.registry.GrittyItems;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+
+public final class ToolClientColors {
+    private ToolClientColors() {
+    }
+
+    public static void register(RegisterColorHandlersEvent.Item event) {
+        event.register(
+                (stack, tintIndex) -> {
+                    ToolPartsComponent parts = ModularToolItem.getParts(stack);
+                    return switch (tintIndex) {
+                        case 0 -> parts.handleMaterial().color();
+                        case 1 -> parts.headMaterial().color();
+                        case 2 -> parts.bindingMaterial().color();
+                        default -> 0xFFFFFFFF;
+                    };
+                },
+                GrittyItems.MODULAR_AXE.get(),
+                GrittyItems.MODULAR_SHOVEL.get(),
+                GrittyItems.MODULAR_SPEAR.get(),
+                GrittyItems.MODULAR_DAGGER.get()
+        );
+    }
+}

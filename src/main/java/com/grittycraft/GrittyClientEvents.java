@@ -3,8 +3,10 @@ package com.grittycraft;
 import com.grittycraft.menu.GrindScreen;
 import com.grittycraft.menu.WorkbenchScreen;
 import com.grittycraft.registry.GrittyMenus;
+import com.grittycraft.tool.ToolClientColors;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -20,5 +22,10 @@ public final class GrittyClientEvents {
             MenuScreens.register(GrittyMenus.WORKBENCH.get(), WorkbenchScreen::new);
             MenuScreens.register(GrittyMenus.GRIND.get(), GrindScreen::new);
         });
+    }
+
+    @SubscribeEvent
+    public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        ToolClientColors.register(event);
     }
 }

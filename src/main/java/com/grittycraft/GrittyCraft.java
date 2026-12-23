@@ -6,6 +6,7 @@ import com.grittycraft.registry.GrittyCreativeTabs;
 import com.grittycraft.registry.GrittyItems;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.registry.GrittyRecipes;
+import com.grittycraft.tool.ModularToolData;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -26,6 +27,7 @@ public class GrittyCraft {
         GrittyMenus.MENUS.register(modEventBus);
         GrittyRecipes.SERIALIZERS.register(modEventBus);
         GrittyRecipes.TYPES.register(modEventBus);
+        ModularToolData.DATA_COMPONENTS.register(modEventBus);
         GrittyCreativeTabs.TABS.register(modEventBus);
 
         GrittyEvents.register(modEventBus);
