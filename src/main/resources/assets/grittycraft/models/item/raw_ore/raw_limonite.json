@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "grittycraft:item/raw_ore/raw_limonite"
+  }
+}

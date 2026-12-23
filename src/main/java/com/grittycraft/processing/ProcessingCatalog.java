@@ -91,6 +91,8 @@ public final class ProcessingCatalog {
                             .strength(3.0F, 3.0F)
                             .requiresCorrectToolForDrops())
             );
+            GrittyItems.ITEMS.register("raw_" + oreId, () -> new Item(new Item.Properties()));
+            GrittyItems.ITEMS.register(oreId + "_shard", () -> new Item(new Item.Properties()));
         }
     }
 

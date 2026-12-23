@@ -111,6 +111,18 @@ public final class GrittyCreativeTabs {
                                 out.accept(oreItem);
                             }
                         }
+                        for (String oreId : ProcessingCatalog.ORE_VEIN_IDS) {
+                            Item rawItem = findItem("raw_" + oreId);
+                            if (rawItem != null) {
+                                out.accept(rawItem);
+                            }
+                        }
+                        for (String oreId : ProcessingCatalog.ORE_VEIN_IDS) {
+                            Item shardItem = findItem(oreId + "_shard");
+                            if (shardItem != null) {
+                                out.accept(shardItem);
+                            }
+                        }
                     })
                     .build()
     );
