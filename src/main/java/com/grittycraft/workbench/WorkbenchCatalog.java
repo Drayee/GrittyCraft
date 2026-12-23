@@ -116,7 +116,20 @@ public final class WorkbenchCatalog {
     }
 
     private static RegistryObject<Block> registerMetal(String name, MapColor color) {
-        return register(name, WorkbenchArchetype.BASIC_MACHINE, color, SoundType.METAL, 3.8F);
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new AlloyWorkbenchBlock(
+                        WorkbenchArchetype.BASIC_MACHINE,
+                        BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.METAL).strength(3.8F)
+                )
+        );
+        RegistryObject<Item> item = GrittyItems.ITEMS.register(
+                name,
+                () -> new BlockItem(block.get(), new Item.Properties())
+        );
+        ALL_BLOCKS.add(block);
+        ALL_ITEMS.add(item);
+        return block;
     }
 
     private static RegistryObject<Block> register(String name, WorkbenchArchetype archetype, MapColor color, SoundType sound, float strength) {

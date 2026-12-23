@@ -15,12 +15,17 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Alloy Workbench block exposing standard FE energy ports (left/right/back)
- * and item handler automation. Shift + right-click displays stored FE.
+ * Powered workbench block shared by T4 metal machines (BASIC_MACHINE) and T5 alloy bench (ALLOY_MACHINE).
+ * Exposes standard Forge Energy (FE) on the physical power-port faces and ITEM_HANDLER for automation.
+ * Shift + right-click displays stored FE.
  */
 public class AlloyWorkbenchBlock extends WorkbenchStationBlock {
     public AlloyWorkbenchBlock(Properties properties) {
-        super(WorkbenchArchetype.ALLOY_MACHINE, properties);
+        this(WorkbenchArchetype.ALLOY_MACHINE, properties);
+    }
+
+    public AlloyWorkbenchBlock(WorkbenchArchetype archetype, Properties properties) {
+        super(archetype, properties);
     }
 
     @Nullable
@@ -36,8 +41,8 @@ public class AlloyWorkbenchBlock extends WorkbenchStationBlock {
             return null;
         }
         return (lvl, pos, st, be) -> {
-            if (be instanceof AlloyWorkbenchBlockEntity alloy) {
-                AlloyWorkbenchBlockEntity.serverTick(lvl, pos, st, alloy);
+            if (be instanceof AlloyWorkbenchBlockEntity powered) {
+                AlloyWorkbenchBlockEntity.serverTick(lvl, pos, st, powered);
             }
         };
     }
@@ -46,12 +51,13 @@ public class AlloyWorkbenchBlock extends WorkbenchStationBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
-                    && level.getBlockEntity(pos) instanceof AlloyWorkbenchBlockEntity alloy) {
+                    && level.getBlockEntity(pos) instanceof AlloyWorkbenchBlockEntity powered) {
                 serverPlayer.displayClientMessage(
                         Component.translatable(
-                                "message.grittycraft.alloy_energy",
-                                alloy.energyStorage().getEnergyStored(),
-                                alloy.energyStorage().getMaxEnergyStored()
+                                "message.grittycraft.machine_energy",
+                                state.getBlock().getName(),
+                                powered.energyStorage().getEnergyStored(),
+                                powered.energyStorage().getMaxEnergyStored()
                         ),
                         true
                 );

@@ -41,6 +41,7 @@
   "message.grittycraft.grinding_done": "打磨完成：%s",
   "message.grittycraft.grinding_cancelled": "打磨中断，燧石已退回",
   "message.grittycraft.alloy_energy": "合金工作台能量：%s / %s FE",
+  "message.grittycraft.machine_energy": "%s 能量：%s / %s FE",
   "block.grittycraft.sand_workbench": "沙子工作台",
   "block.grittycraft.red_sand_workbench": "红沙工作台",
   "block.grittycraft.clay_workbench": "粘土工作台",

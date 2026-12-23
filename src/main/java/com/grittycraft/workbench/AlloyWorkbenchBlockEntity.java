@@ -56,7 +56,11 @@ public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
         Direction facing = this.getBlockState().hasProperty(WorkbenchStationBlock.FACING)
                 ? this.getBlockState().getValue(WorkbenchStationBlock.FACING)
                 : Direction.NORTH;
-        // Front (console panel) does not accept cables; left, right, and back match the 3D 6x6 power ports.
+        // T5 Alloy bench has 3 ports (left, right, back); T4 Metal benches have 2 ports (left, back) matching 3D models.
+        if (this.getBlockState().getBlock() instanceof WorkbenchStationBlock station
+                && station.archetype() == WorkbenchArchetype.BASIC_MACHINE) {
+            return side == facing.getCounterClockWise() || side == facing.getOpposite();
+        }
         return side != facing;
     }
 
