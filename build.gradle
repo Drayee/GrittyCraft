@@ -24,6 +24,8 @@ minecraft {
     runs {
         configureEach {
             workingDir = layout.projectDirectory.dir('run')
+            // Keep the Minecraft client assets inside the workspace instead of %APPDATA%\.minecraft
+            environment 'APPDATA', layout.projectDirectory.dir('.mcdata').asFile.absolutePath
 
             systemProperty 'forge.enabledGameTestNamespaces', 'grittycraft'
         }
