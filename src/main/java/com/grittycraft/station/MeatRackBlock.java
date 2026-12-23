@@ -31,30 +31,34 @@ public class MeatRackBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
     private static final VoxelShape LOWER_NS = Shapes.or(
-            Block.box(0, 0, 5, 3, 16, 11),
-            Block.box(13, 0, 5, 16, 16, 11),
+            Block.box(1, 0, 4, 3, 2, 12),
+            Block.box(13, 0, 4, 15, 2, 12),
+            Block.box(1, 2, 6, 3, 16, 10),
+            Block.box(13, 2, 6, 15, 16, 10),
             Block.box(3, 2, 7, 13, 4, 9)
     );
     private static final VoxelShape LOWER_EW = Shapes.or(
-            Block.box(5, 0, 0, 11, 16, 3),
-            Block.box(5, 0, 13, 11, 16, 16),
+            Block.box(4, 0, 1, 12, 2, 3),
+            Block.box(4, 0, 13, 12, 2, 15),
+            Block.box(6, 2, 1, 10, 16, 3),
+            Block.box(6, 2, 13, 10, 16, 15),
             Block.box(7, 2, 3, 9, 4, 13)
     );
     private static final VoxelShape UPPER_NS = Shapes.or(
-            Block.box(0, 0, 6, 3, 15, 10),
-            Block.box(13, 0, 6, 16, 15, 10),
-            Block.box(0, 12, 6, 16, 15, 10),
-            Block.box(3, 9, 7, 5, 12, 9),
-            Block.box(7, 9, 7, 9, 12, 9),
-            Block.box(11, 9, 7, 13, 12, 9)
+            Block.box(1, 0, 6, 3, 14, 10),
+            Block.box(13, 0, 6, 15, 14, 10),
+            Block.box(0, 11, 7, 16, 13, 9),
+            Block.box(4.5, 7.5, 6.5, 5.5, 11, 8.5),
+            Block.box(7.5, 7.5, 6.5, 8.5, 11, 8.5),
+            Block.box(10.5, 7.5, 6.5, 11.5, 11, 8.5)
     );
     private static final VoxelShape UPPER_EW = Shapes.or(
-            Block.box(6, 0, 0, 10, 15, 3),
-            Block.box(6, 0, 13, 10, 15, 16),
-            Block.box(6, 12, 0, 10, 15, 16),
-            Block.box(7, 9, 3, 9, 12, 5),
-            Block.box(7, 9, 7, 9, 12, 9),
-            Block.box(7, 9, 11, 9, 12, 13)
+            Block.box(6, 0, 1, 10, 14, 3),
+            Block.box(6, 0, 13, 10, 14, 15),
+            Block.box(7, 11, 0, 9, 13, 16),
+            Block.box(6.5, 7.5, 4.5, 8.5, 11, 5.5),
+            Block.box(6.5, 7.5, 7.5, 8.5, 11, 8.5),
+            Block.box(6.5, 7.5, 10.5, 8.5, 11, 11.5)
     );
 
     public MeatRackBlock(Properties properties) {

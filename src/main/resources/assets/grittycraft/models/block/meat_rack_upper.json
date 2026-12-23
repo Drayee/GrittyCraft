@@ -2,34 +2,15 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "grittycraft:block/meat_rack_wood",
-    "wood": "grittycraft:block/meat_rack_wood"
+    "wood": "grittycraft:block/meat_rack_wood",
+    "rope": "grittycraft:block/meat_rack_rope",
+    "hook": "grittycraft:block/meat_rack_hook"
   },
   "elements": [
     {
-      "from": [0, 0, 6],
-      "to": [3, 12, 10],
-      "faces": {
-        "down":  { "texture": "#wood" },
-        "north": { "texture": "#wood" },
-        "south": { "texture": "#wood" },
-        "west":  { "texture": "#wood" },
-        "east":  { "texture": "#wood" }
-      }
-    },
-    {
-      "from": [13, 0, 6],
-      "to": [16, 12, 10],
-      "faces": {
-        "down":  { "texture": "#wood" },
-        "north": { "texture": "#wood" },
-        "south": { "texture": "#wood" },
-        "west":  { "texture": "#wood" },
-        "east":  { "texture": "#wood" }
-      }
-    },
-    {
-      "from": [0, 12, 6],
-      "to": [16, 15, 10],
+      "name": "left_post_upper",
+      "from": [1, 0, 6],
+      "to": [3, 14, 10],
       "faces": {
         "down":  { "texture": "#wood" },
         "up":    { "texture": "#wood" },
@@ -40,10 +21,12 @@
       }
     },
     {
-      "from": [3, 9, 7],
-      "to": [5, 12, 9],
+      "name": "right_post_upper",
+      "from": [13, 0, 6],
+      "to": [15, 14, 10],
       "faces": {
         "down":  { "texture": "#wood" },
+        "up":    { "texture": "#wood" },
         "north": { "texture": "#wood" },
         "south": { "texture": "#wood" },
         "west":  { "texture": "#wood" },
@@ -51,10 +34,12 @@
       }
     },
     {
-      "from": [7, 9, 7],
-      "to": [9, 12, 9],
+      "name": "top_crossbar",
+      "from": [0, 11, 7],
+      "to": [16, 13, 9],
       "faces": {
         "down":  { "texture": "#wood" },
+        "up":    { "texture": "#wood" },
         "north": { "texture": "#wood" },
         "south": { "texture": "#wood" },
         "west":  { "texture": "#wood" },
@@ -62,14 +47,101 @@
       }
     },
     {
-      "from": [11, 9, 7],
-      "to": [13, 12, 9],
+      "name": "left_lash",
+      "from": [0.7, 10.7, 5.7],
+      "to": [3.3, 13.3, 10.3],
       "faces": {
-        "down":  { "texture": "#wood" },
-        "north": { "texture": "#wood" },
-        "south": { "texture": "#wood" },
-        "west":  { "texture": "#wood" },
-        "east":  { "texture": "#wood" }
+        "down":  { "texture": "#rope" },
+        "up":    { "texture": "#rope" },
+        "north": { "texture": "#rope" },
+        "south": { "texture": "#rope" },
+        "west":  { "texture": "#rope" },
+        "east":  { "texture": "#rope" }
+      }
+    },
+    {
+      "name": "right_lash",
+      "from": [12.7, 10.7, 5.7],
+      "to": [15.3, 13.3, 10.3],
+      "faces": {
+        "down":  { "texture": "#rope" },
+        "up":    { "texture": "#rope" },
+        "north": { "texture": "#rope" },
+        "south": { "texture": "#rope" },
+        "west":  { "texture": "#rope" },
+        "east":  { "texture": "#rope" }
+      }
+    },
+    {
+      "name": "hook_left_stem",
+      "from": [4.5, 7.5, 7.5],
+      "to": [5.5, 11, 8.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "south": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
+      }
+    },
+    {
+      "name": "hook_left_tip",
+      "from": [4.5, 7.5, 6.5],
+      "to": [5.5, 8.5, 7.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "up":    { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
+      }
+    },
+    {
+      "name": "hook_mid_stem",
+      "from": [7.5, 7.5, 7.5],
+      "to": [8.5, 11, 8.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "south": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
+      }
+    },
+    {
+      "name": "hook_mid_tip",
+      "from": [7.5, 7.5, 6.5],
+      "to": [8.5, 8.5, 7.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "up":    { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
+      }
+    },
+    {
+      "name": "hook_right_stem",
+      "from": [10.5, 7.5, 7.5],
+      "to": [11.5, 11, 8.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "south": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
+      }
+    },
+    {
+      "name": "hook_right_tip",
+      "from": [10.5, 7.5, 6.5],
+      "to": [11.5, 8.5, 7.5],
+      "faces": {
+        "down":  { "texture": "#hook" },
+        "up":    { "texture": "#hook" },
+        "north": { "texture": "#hook" },
+        "west":  { "texture": "#hook" },
+        "east":  { "texture": "#hook" }
       }
     }
   ]
