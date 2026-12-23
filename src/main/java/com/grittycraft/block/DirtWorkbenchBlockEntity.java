@@ -33,6 +33,8 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
     private boolean active;
     private int progress;
     private int totalTime;
+    private int syncedEnergy;
+    private int syncedMaxEnergy;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -41,6 +43,8 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
                 case 0 -> DirtWorkbenchBlockEntity.this.active ? 1 : 0;
                 case 1 -> DirtWorkbenchBlockEntity.this.progress;
                 case 2 -> DirtWorkbenchBlockEntity.this.totalTime;
+                case 3 -> DirtWorkbenchBlockEntity.this.getEnergyStoredForSync();
+                case 4 -> DirtWorkbenchBlockEntity.this.getMaxEnergyForSync();
                 default -> 0;
             };
         }
@@ -51,6 +55,8 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
                 case 0 -> DirtWorkbenchBlockEntity.this.active = value != 0;
                 case 1 -> DirtWorkbenchBlockEntity.this.progress = value;
                 case 2 -> DirtWorkbenchBlockEntity.this.totalTime = value;
+                case 3 -> DirtWorkbenchBlockEntity.this.syncedEnergy = value;
+                case 4 -> DirtWorkbenchBlockEntity.this.syncedMaxEnergy = value;
                 default -> {
                 }
             }
@@ -58,9 +64,17 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
 
         @Override
         public int getCount() {
-            return 3;
+            return 5;
         }
     };
+
+    public int getEnergyStoredForSync() {
+        return this.syncedEnergy;
+    }
+
+    public int getMaxEnergyForSync() {
+        return this.syncedMaxEnergy;
+    }
 
     public DirtWorkbenchBlockEntity(BlockPos pos, BlockState state) {
         this(GrittyBlockEntities.DIRT_WORKBENCH.get(), pos, state);

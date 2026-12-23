@@ -46,6 +46,20 @@ public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
         return this.energyStorage;
     }
 
+    @Override
+    public int getEnergyStoredForSync() {
+        return this.level != null && !this.level.isClientSide
+                ? this.energyStorage.getEnergyStored()
+                : super.getEnergyStoredForSync();
+    }
+
+    @Override
+    public int getMaxEnergyForSync() {
+        return this.level != null && !this.level.isClientSide
+                ? this.energyStorage.getMaxEnergyStored()
+                : super.getMaxEnergyForSync();
+    }
+
     public boolean isPowerPortSide(@Nullable Direction side) {
         if (side == null) {
             return true;

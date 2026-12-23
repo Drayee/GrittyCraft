@@ -103,6 +103,65 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
         drawProgressArrow(g, x + this.menu.getArrowX(), y + ARROW_Y, ratio,
                 this.theme.arrowEmpty(), this.theme.arrowBorder(), this.theme.arrowFill());
+
+        // Side-docked industrial FE power port gauge for T4 metal & T5 alloy workbenches
+        if (this.menu.isPoweredMachine()) {
+            this.drawPowerPortTab(g, x + w + 2, y + 12, this.theme);
+        }
+    }
+
+    private void drawPowerPortTab(GuiGraphics g, int px, int py, WorkbenchTheme t) {
+        int tw = 22;
+        int th = 66;
+        g.fill(px - 1, py - 1, px + tw + 1, py + th + 1, t.panelOutline());
+        g.fill(px, py, px + tw, py + th, t.panelBg());
+        g.fill(px, py, px + tw - 1, py + 1, t.panelHighlight());
+        g.fill(px, py, px + 1, py + th - 1, t.panelHighlight());
+        g.fill(px + 1, py + th - 1, px + tw, py + th, t.panelShadow());
+        g.fill(px + tw - 1, py + 1, px + tw, py + th, t.panelShadow());
+
+        // Recessed vertical FE gauge well
+        int bx = px + 6;
+        int by = py + 13;
+        int bw = 10;
+        int bh = 46;
+        g.fill(bx - 1, by - 1, bx + bw + 1, by + bh + 1, t.slotDark());
+        g.fill(bx, by, bx + bw, by + bh, 0xFF14171A);
+        g.fill(bx, by + bh, bx + bw + 1, by + bh + 1, t.slotLight());
+        g.fill(bx + bw, by, bx + bw + 1, by + bh + 1, t.slotLight());
+
+        int max = Math.max(1, this.menu.getMaxEnergyStored());
+        int stored = Math.max(0, Math.min(max, this.menu.getEnergyStored()));
+        int fillH = Math.round((bh - 2) * (stored / (float) max));
+        int fillColor = t.style() == WorkbenchTheme.Style.ALLOY ? 0xFF38E0B0 : 0xFFE89C4F;
+        if (fillH > 0) {
+            g.fill(bx + 1, by + bh - 1 - fillH, bx + bw - 1, by + bh - 1, fillColor);
+        }
+        // Subtle segment ticks
+        for (int ty = by + 11; ty < by + bh - 4; ty += 11) {
+            g.fill(bx + 1, ty, bx + bw - 1, ty + 1, 0x55000000);
+        }
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.render(g, mouseX, mouseY, partialTick);
+        if (this.menu.isPoweredMachine()) {
+            int px = this.leftPos + this.imageWidth + 2;
+            int py = this.topPos + 12;
+            if (mouseX >= px && mouseX < px + 22 && mouseY >= py && mouseY < py + 66) {
+                g.renderTooltip(
+                        this.font,
+                        Component.translatable(
+                                "tooltip.grittycraft.energy",
+                                this.menu.getEnergyStored(),
+                                Math.max(this.menu.getMaxEnergyStored(), com.grittycraft.workbench.AlloyWorkbenchBlockEntity.DEFAULT_CAPACITY)
+                        ),
+                        mouseX,
+                        mouseY
+                );
+            }
+        }
     }
 
     @Override
@@ -111,6 +170,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 || this.theme.style() == WorkbenchTheme.Style.ALLOY;
         g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, this.theme.titleColor(), darkHeader);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, this.theme.titleColor(), false);
+        if (this.menu.isPoweredMachine()) {
+            g.drawString(this.font, "FE", this.imageWidth + 7, 15, this.theme.titleColor(), darkHeader);
+        }
     }
 
     private static void drawStyledPanel(GuiGraphics g, int x, int y, int w, int h, WorkbenchTheme t) {
@@ -118,86 +180,159 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, t.panelOutline());
         g.fill(x, y, x + w, y + h, t.panelBg());
 
-        // Subtle deterministic material grain / pattern (low-contrast so slots stay clean)
+        // Material-authentic procedural background (kept calm under slots via inset trays)
         switch (t.style()) {
-            case EARTH -> {
-                for (int py = HEADER_H + 2; py < h - 3; py += 6) {
-                    for (int px = 4; px < w - 4; px += 8) {
-                        int hash = (px * 31 + py * 17) & 7;
-                        if (hash == 0) {
-                            g.fill(x + px, y + py, x + px + 2, y + py + 1, t.grainDark());
-                        } else if (hash == 3) {
-                            g.fill(x + px + 1, y + py + 2, x + px + 2, y + py + 3, t.grainLight());
-                        }
+            case EARTH, SAND, CLAY -> drawMottledMaterial(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.grainLight(), t.grainDark(), t.style() == WorkbenchTheme.Style.SAND ? 2 : 3);
+            case WOOD -> {
+                for (int py = HEADER_H + 1; py < h - 1; py++) {
+                    int plank = (py - HEADER_H) / 14;
+                    int shade = (plank % 2 == 0) ? t.grainLight() : t.grainDark();
+                    if ((py - HEADER_H) % 14 == 0) {
+                        g.fill(x + 1, y + py, x + w - 1, y + py + 1, lerpColor(t.panelBg(), t.panelShadow(), 0.28F));
+                    } else if ((py - HEADER_H) % 7 == 3) {
+                        g.fill(x + 1, y + py, x + w - 1, y + py + 1, lerpColor(t.panelBg(), shade, 0.25F));
                     }
                 }
             }
-            case SAND -> {
-                // Soft horizontal sedimentary sandstone bands
-                for (int py = HEADER_H + 4; py < h - 4; py += 9) {
-                    g.fill(x + 2, y + py, x + w - 2, y + py + 1, t.grainLight());
-                    g.fill(x + 2, y + py + 4, x + w - 2, y + py + 5, t.grainDark());
-                }
-            }
-            case WOOD -> {
-                // Clean horizontal oak plank seams
-                for (int py = HEADER_H + 6; py < h - 4; py += 16) {
-                    g.fill(x + 2, y + py, x + w - 2, y + py + 1, t.grainDark());
-                    g.fill(x + 2, y + py + 1, x + w - 2, y + py + 2, t.grainLight());
-                }
-            }
-            case STONE, BRICK -> {
-                // Subtle masonry border blocks along left/right edges
-                for (int py = HEADER_H + 8; py < h - 6; py += 12) {
-                    g.fill(x + 2, y + py, x + 6, y + py + 1, t.grainDark());
-                    g.fill(x + w - 6, y + py + 6, x + w - 2, y + py + 7, t.grainDark());
-                }
-            }
-            case CLAY -> {
-                // Smooth pottery sheen band near bottom
-                g.fill(x + 2, y + 71, x + w - 2, y + 72, t.grainDark());
-                g.fill(x + 2, y + 72, x + w - 2, y + 73, t.grainLight());
-            }
-            case METAL, ALLOY -> {
-                // Brushed horizontal micro-sheen
-                for (int py = HEADER_H + 2; py < h - 3; py += 8) {
-                    g.fill(x + 2, y + py, x + w - 2, y + py + 1, t.grainLight());
-                }
-            }
+            case STONE, BRICK -> drawSubtleBricks(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.grainLight(), t.grainDark(), t.panelShadow(),
+                    t.style() == WorkbenchTheme.Style.STONE ? 20 : 16,
+                    t.style() == WorkbenchTheme.Style.STONE ? 12 : 9);
+            case METAL, ALLOY -> drawMetallicSheen(g, x + 1, y + HEADER_H + 1, w - 2, h - HEADER_H - 2,
+                    t.panelBg(), t.panelHighlight(), t.grainDark(), t.style() == WorkbenchTheme.Style.ALLOY);
         }
 
-        // Top header bar (distinct material cap: mossy grass on dirt, riveted strip on metal/alloy)
+        // Top header bar (matches material style)
         g.fill(x + 1, y + 1, x + w - 1, y + HEADER_H, t.headerBg());
-        g.fill(x + 1, y + HEADER_H, x + w - 1, y + HEADER_H + 1, t.panelShadow());
-        g.fill(x + 1, y + HEADER_H + 1, x + w - 1, y + HEADER_H + 2, t.panelHighlight());
-
-        if (t.style() == WorkbenchTheme.Style.EARTH) {
-            // Subtle grassy overhang tufts along the bottom of the header bar
+        if (t.style() == WorkbenchTheme.Style.METAL || t.style() == WorkbenchTheme.Style.ALLOY) {
+            drawMetallicSheen(g, x + 1, y + 1, w - 2, HEADER_H - 1,
+                    t.headerBg(), t.panelHighlight(), t.panelShadow(), t.style() == WorkbenchTheme.Style.ALLOY);
+        } else if (t.style() == WorkbenchTheme.Style.EARTH) {
+            drawMottledMaterial(g, x + 1, y + 1, w - 2, HEADER_H - 1,
+                    t.headerBg(), t.accentColor(), lerpColor(t.headerBg(), t.panelOutline(), 0.25F), 2);
             for (int tx = 3; tx < w - 5; tx += 7) {
                 int len = ((tx * 13) & 3) == 0 ? 3 : 2;
                 g.fill(x + tx, y + HEADER_H - 1, x + tx + 3, y + HEADER_H + len - 1, t.accentColor());
             }
         }
+        g.fill(x + 1, y + HEADER_H, x + w - 1, y + HEADER_H + 1, t.panelShadow());
+        g.fill(x + 1, y + HEADER_H + 1, x + w - 1, y + HEADER_H + 2, t.panelHighlight());
 
         if (t.style() == WorkbenchTheme.Style.METAL
                 || t.style() == WorkbenchTheme.Style.ALLOY
                 || t.style() == WorkbenchTheme.Style.WOOD) {
-            // 4 crisp corner rivets / pins
             drawRivet(g, x + 3, y + h - 5, t.panelShadow(), t.panelHighlight());
             drawRivet(g, x + w - 5, y + h - 5, t.panelShadow(), t.panelHighlight());
             drawRivet(g, x + w - 6, y + 5, t.panelShadow(), t.accentColor());
         }
 
-        // Subtle cyan/brass accent line for alloy & brass/copper tiers
         if (t.style() == WorkbenchTheme.Style.ALLOY) {
             g.fill(x + 2, y + HEADER_H, x + w - 2, y + HEADER_H + 1, t.accentColor());
         }
 
-        // Classic crisp bevel edges
+        // Crisp bevel border
         g.fill(x, y, x + w - 1, y + 1, t.panelHighlight());
         g.fill(x, y, x + 1, y + h - 1, t.panelHighlight());
         g.fill(x + 1, y + h - 1, x + w, y + h, t.panelShadow());
         g.fill(x + w - 1, y + 1, x + w, y + h, t.panelShadow());
+    }
+
+    /** Organic mottled raw-material noise (dirt/sand/red_sand/clay) using 2x2 pixel clusters. */
+    private static void drawMottledMaterial(GuiGraphics g, int x, int y, int w, int h,
+                                            int base, int light, int dark, int cell) {
+        int altLight = lerpColor(base, light, 0.55F);
+        int altDark = lerpColor(base, dark, 0.50F);
+        int speckleDark = lerpColor(base, dark, 0.78F);
+        for (int py = 0; py < h; py += cell) {
+            int rh = Math.min(cell, h - py);
+            for (int px = 0; px < w; px += cell) {
+                int rw = Math.min(cell, w - px);
+                int n = hash2d(px / cell, py / cell);
+                int color = switch (n & 7) {
+                    case 0, 1 -> altLight;
+                    case 2, 3 -> altDark;
+                    case 4 -> speckleDark;
+                    default -> base;
+                };
+                if (color != base) {
+                    g.fill(x + px, y + py, x + px + rw, y + py + rh, color);
+                }
+            }
+        }
+    }
+
+    /** Low-contrast running-bond brick wall so slots and 3x3 grid stay effortless to read. */
+    private static void drawSubtleBricks(GuiGraphics g, int x, int y, int w, int h,
+                                         int base, int light, int dark, int shadow,
+                                         int brickW, int brickH) {
+        int mortar = lerpColor(base, shadow, 0.22F);
+        int warmBrick = lerpColor(base, light, 0.26F);
+        int coolBrick = lerpColor(base, dark, 0.24F);
+        int topEdge = lerpColor(base, light, 0.35F);
+
+        for (int row = 0; row * brickH < h; row++) {
+            int by = row * brickH;
+            int bh = Math.min(brickH, h - by);
+            int offset = (row % 2) * (brickW / 2);
+            for (int bx = -offset; bx < w; bx += brickW) {
+                int drawX = Math.max(0, bx);
+                int drawW = Math.min(w, bx + brickW) - drawX;
+                if (drawW <= 0) continue;
+                int n = hash2d((bx + 32) / brickW, row) & 3;
+                int fill = n == 0 ? warmBrick : (n == 1 ? coolBrick : base);
+                g.fill(x + drawX, y + by, x + drawX + drawW, y + by + bh, fill);
+                if (bh > 1) {
+                    g.fill(x + drawX, y + by, x + drawX + drawW, y + by + 1, topEdge);
+                }
+                g.fill(x + drawX, y + by + bh - 1, x + drawX + drawW, y + by + bh, mortar);
+                if (bx >= 0) {
+                    g.fill(x + bx, y + by, x + bx + 1, y + by + bh, mortar);
+                }
+            }
+        }
+    }
+
+    /** Brushed diagonal metallic sheen with soft specular highlight bands. */
+    private static void drawMetallicSheen(GuiGraphics g, int x, int y, int w, int h,
+                                          int base, int highlight, int dark, boolean coolAccent) {
+        int sheenSoft = lerpColor(base, highlight, 0.28F);
+        int sheenPeak = lerpColor(base, highlight, coolAccent ? 0.42F : 0.50F);
+        int shade = lerpColor(base, dark, 0.20F);
+        for (int py = 0; py < h; py++) {
+            int rowBrush = (py % 4 == 0) ? 1 : 0;
+            for (int px = 0; px < w; px += 4) {
+                int diag = (px + py * 2) % Math.max(24, w);
+                int color = base;
+                if (diag >= 14 && diag < 26) {
+                    color = sheenPeak;
+                } else if (diag >= 8 && diag < 34) {
+                    color = sheenSoft;
+                } else if (diag >= 44 && diag < 56) {
+                    color = shade;
+                } else if (rowBrush == 1) {
+                    color = lerpColor(base, highlight, 0.12F);
+                }
+                if (color != base) {
+                    g.fill(x + px, y + py, x + px + Math.min(4, w - px), y + py + 1, color);
+                }
+            }
+        }
+    }
+
+    private static int hash2d(int x, int y) {
+        int n = x * 374761393 + y * 668265263;
+        n = (n ^ (n >> 13)) * 1274126177;
+        return n ^ (n >> 16);
+    }
+
+    private static int lerpColor(int a, int b, float t) {
+        int ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
+        int br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
+        int r = Math.round(ar + (br - ar) * t);
+        int gr = Math.round(ag + (bg - ag) * t);
+        int bl = Math.round(ab + (bb - ab) * t);
+        return 0xFF000000 | (r << 16) | (gr << 8) | bl;
     }
 
     private static void drawRivet(GuiGraphics g, int x, int y, int dark, int light) {

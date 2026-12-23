@@ -144,6 +144,18 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         return this.workbench.getTotalTime();
     }
 
+    public boolean isPoweredMachine() {
+        return this.workbench instanceof com.grittycraft.workbench.AlloyWorkbenchBlockEntity;
+    }
+
+    public int getEnergyStored() {
+        return this.workbench.getEnergyStoredForSync();
+    }
+
+    public int getMaxEnergyStored() {
+        return this.workbench.getMaxEnergyForSync();
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = this.slots.get(index);

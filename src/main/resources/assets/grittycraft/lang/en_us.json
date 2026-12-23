@@ -25,6 +25,7 @@
   "tooltip.grittycraft.part.handle": "Handle: %s",
   "tooltip.grittycraft.part.binding": "Binding: %s",
   "tooltip.grittycraft.tool_speed": "Mining Speed: %s",
+  "tooltip.grittycraft.energy": "%s / %s FE",
   "gui.grittycraft.start": "Start",
   "gui.grittycraft.cancel": "Cancel",
   "gui.grittycraft.recipes": "Recipes",
