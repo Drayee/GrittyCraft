@@ -2,21 +2,17 @@ package com.grittycraft.multiblock;
 
 import com.grittycraft.registry.GrittyBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Capability proxy hatch for real multiblocks.
- * Forwards ITEM_HANDLER (input/output hatches) and ENERGY (HV power port)
- * directly to the linked {@link MultiblockControllerBlockEntity}.
+ * Capabilities (registered in {@link com.grittycraft.registry.GrittyCapabilities}) forward
+ * ITEM_HANDLER (input/output hatches) and ENERGY (HV power port) directly to the linked
+ * {@link MultiblockControllerBlockEntity}.
  */
 public class HatchBlockEntity extends BlockEntity {
     @Nullable
@@ -46,22 +42,6 @@ public class HatchBlockEntity extends BlockEntity {
             return controller;
         }
         return null;
-    }
-
-    @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        MultiblockControllerBlockEntity controller = this.getController();
-        if (controller != null) {
-            if (cap == ForgeCapabilities.ENERGY && this.getBlockState().is(MultiblockCatalog.HV_POWER_PORT.get())) {
-                return controller.getCapability(cap, side);
-            }
-            if (cap == ForgeCapabilities.ITEM_HANDLER && (
-                    this.getBlockState().is(MultiblockCatalog.ITEM_INPUT_HATCH.get())
-                            || this.getBlockState().is(MultiblockCatalog.ITEM_OUTPUT_HATCH.get()))) {
-                return controller.getCapability(cap, side);
-            }
-        }
-        return super.getCapability(cap, side);
     }
 
     @Override

@@ -10,10 +10,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -50,6 +46,14 @@ public class MultiblockShellBlockEntity extends BlockEntity {
         return this.originalState;
     }
 
+    public boolean isItemHatch() {
+        return this.itemHatch;
+    }
+
+    public boolean isEnergyPort() {
+        return this.energyPort;
+    }
+
     @Nullable
     public MultiblockControllerBlockEntity getController() {
         if (this.level == null || this.controllerPos == null) {
@@ -60,20 +64,6 @@ public class MultiblockShellBlockEntity extends BlockEntity {
             return controller;
         }
         return null;
-    }
-
-    @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        MultiblockControllerBlockEntity controller = this.getController();
-        if (controller != null) {
-            if (cap == ForgeCapabilities.ENERGY && this.energyPort) {
-                return controller.getCapability(cap, side);
-            }
-            if (cap == ForgeCapabilities.ITEM_HANDLER && this.itemHatch) {
-                return controller.getCapability(cap, side);
-            }
-        }
-        return super.getCapability(cap, side);
     }
 
     @Override

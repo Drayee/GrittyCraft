@@ -23,14 +23,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class GrittyCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, GrittyCraft.MODID);
 
-    public static final RegistryObject<CreativeModeTab> WORKBENCHES = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WORKBENCHES = TABS.register(
             "workbenches",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.workbenches"))
@@ -42,7 +42,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> MACHINES = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MACHINES = TABS.register(
             "machines",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.machines"))
@@ -66,7 +66,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> TOOLS = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register(
             "tools",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.tools"))
@@ -98,7 +98,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> MATERIALS = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS = TABS.register(
             "materials",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.materials"))
@@ -120,7 +120,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> MULTIBLOCKS = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MULTIBLOCKS = TABS.register(
             "multiblocks",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.multiblocks"))
@@ -133,7 +133,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> ORES = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ORES = TABS.register(
             "ores",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.ores"))
@@ -161,7 +161,7 @@ public final class GrittyCreativeTabs {
                     .build()
     );
 
-    public static final RegistryObject<CreativeModeTab> ALLOYS = TABS.register(
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALLOYS = TABS.register(
             "alloys",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.grittycraft.alloys"))

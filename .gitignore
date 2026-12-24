@@ -28,3 +28,6 @@ run-data
 # Files from Forge MDK
 forge_README.txt
 forge*changelog.txt
+
+# Third-party runtime jars for dev runs (JEI, MezzConfig, JEI API)
+libs/

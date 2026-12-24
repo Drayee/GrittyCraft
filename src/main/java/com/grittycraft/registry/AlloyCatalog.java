@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -23,11 +23,11 @@ import java.util.Map;
 public final class AlloyCatalog {
     public record Entries(
             AlloyMaterial material,
-            RegistryObject<Item> ingot,
-            RegistryObject<Item> plate,
-            RegistryObject<Item> powder,
-            RegistryObject<Block> block,
-            RegistryObject<Item> blockItem
+            DeferredHolder<Item, Item> ingot,
+            DeferredHolder<Item, Item> plate,
+            DeferredHolder<Item, Item> powder,
+            DeferredHolder<Block, Block> block,
+            DeferredHolder<Item, Item> blockItem
     ) {
     }
 
@@ -39,19 +39,19 @@ public final class AlloyCatalog {
     public static void init() {
         for (AlloyMaterial material : AlloyMaterials.all()) {
             String path = material.path();
-            RegistryObject<Item> ingot = GrittyItems.ITEMS.register(
+            DeferredHolder<Item, Item> ingot = GrittyItems.ITEMS.register(
                     path + "_ingot", () -> new AlloyItem(material, AlloyForm.INGOT, new Item.Properties()));
-            RegistryObject<Item> plate = GrittyItems.ITEMS.register(
+            DeferredHolder<Item, Item> plate = GrittyItems.ITEMS.register(
                     path + "_plate", () -> new AlloyItem(material, AlloyForm.PLATE, new Item.Properties()));
-            RegistryObject<Item> powder = GrittyItems.ITEMS.register(
+            DeferredHolder<Item, Item> powder = GrittyItems.ITEMS.register(
                     path + "_powder", () -> new AlloyItem(material, AlloyForm.POWDER, new Item.Properties()));
-            RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+            DeferredHolder<Block, Block> block = GrittyBlocks.BLOCKS.register(
                     path + "_block", () -> new Block(BlockBehaviour.Properties.of()
                             .mapColor(MapColor.METAL)
                             .sound(SoundType.METAL)
                             .strength(5.0F, 6.0F)
                             .requiresCorrectToolForDrops()));
-            RegistryObject<Item> blockItem = GrittyItems.ITEMS.register(
+            DeferredHolder<Item, Item> blockItem = GrittyItems.ITEMS.register(
                     path + "_block", () -> new AlloyBlockItem(block.get(), material, new Item.Properties()));
             BY_ID.put(path, new Entries(material, ingot, plate, powder, block, blockItem));
         }
@@ -61,7 +61,7 @@ public final class AlloyCatalog {
         return BY_ID.get(path);
     }
 
-    public static RegistryObject<Item> ingot(String path) {
+    public static DeferredHolder<Item, Item> ingot(String path) {
         return BY_ID.get(path).ingot();
     }
 

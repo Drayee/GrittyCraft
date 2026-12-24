@@ -12,8 +12,8 @@ import com.grittycraft.workbench.WorkbenchCatalog;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +23,7 @@ public final class GrittyBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GrittyCraft.MODID);
 
-    private static Set<RegistryObject<Block>> poweredWorkbenches() {
+    private static Set<DeferredHolder<Block, Block>> poweredWorkbenches() {
         return Set.of(
                 WorkbenchCatalog.COPPER_WORKBENCH,
                 WorkbenchCatalog.TIN_WORKBENCH,
@@ -39,9 +39,9 @@ public final class GrittyBlockEntities {
         );
     }
 
-    public static final RegistryObject<BlockEntityType<DirtWorkbenchBlockEntity>> DIRT_WORKBENCH =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DirtWorkbenchBlockEntity>> DIRT_WORKBENCH =
             BLOCK_ENTITIES.register("dirt_workbench", () -> {
-                Set<RegistryObject<Block>> powered = poweredWorkbenches();
+                Set<DeferredHolder<Block, Block>> powered = poweredWorkbenches();
                 List<Block> validBlocks = new ArrayList<>();
                 validBlocks.add(GrittyBlocks.DIRT_WORKBENCH.get());
                 WorkbenchCatalog.allBlocks().forEach(holder -> {
@@ -54,7 +54,7 @@ public final class GrittyBlockEntities {
                         .build(null);
             });
 
-    public static final RegistryObject<BlockEntityType<AlloyWorkbenchBlockEntity>> ALLOY_WORKBENCH =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlloyWorkbenchBlockEntity>> ALLOY_WORKBENCH =
             BLOCK_ENTITIES.register("alloy_workbench", () -> {
                 List<Block> powered = new ArrayList<>();
                 poweredWorkbenches().forEach(holder -> powered.add(holder.get()));
@@ -63,7 +63,7 @@ public final class GrittyBlockEntities {
                         .build(null);
             });
 
-    public static final RegistryObject<BlockEntityType<MultiblockControllerBlockEntity>> MULTIBLOCK_CONTROLLER =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockControllerBlockEntity>> MULTIBLOCK_CONTROLLER =
             BLOCK_ENTITIES.register("multiblock_controller", () -> BlockEntityType.Builder
                     .of(
                             MultiblockControllerBlockEntity::new,
@@ -73,7 +73,7 @@ public final class GrittyBlockEntities {
                     )
                     .build(null));
 
-    public static final RegistryObject<BlockEntityType<HatchBlockEntity>> MULTIBLOCK_HATCH =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HatchBlockEntity>> MULTIBLOCK_HATCH =
             BLOCK_ENTITIES.register("multiblock_hatch", () -> BlockEntityType.Builder
                     .of(
                             HatchBlockEntity::new,
@@ -83,7 +83,7 @@ public final class GrittyBlockEntities {
                     )
                     .build(null));
 
-    public static final RegistryObject<BlockEntityType<MultiblockShellBlockEntity>> MULTIBLOCK_SHELL =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockShellBlockEntity>> MULTIBLOCK_SHELL =
             BLOCK_ENTITIES.register("multiblock_shell", () -> BlockEntityType.Builder
                     .of(
                             MultiblockShellBlockEntity::new,

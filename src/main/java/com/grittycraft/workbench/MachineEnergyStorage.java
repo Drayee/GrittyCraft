@@ -1,7 +1,7 @@
 package com.grittycraft.workbench;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.energy.EnergyStorage;
+import net.neoforged.neoforge.energy.EnergyStorage;
 
 /**
  * NBT-persistent Forge Energy (FE) storage for GrittyCraft industrial machines.

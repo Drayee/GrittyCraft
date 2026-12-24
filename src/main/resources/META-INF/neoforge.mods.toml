@@ -1,0 +1,28 @@
+# NeoForge mod metadata for GrittyCraft.
+
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+#issueTrackerURL="https://github.com/MyOrganization/MyMod/" #optional
+#clientSideOnly=true #optional, default=false
+
+[[mods]]
+modId="grittycraft"
+version="0.1.0-SNAPSHOT"
+displayName="GrittyCraft"
+authors="GrittyCraft Contributors"
+description='''GrittyCraft mod.'''
+
+[[dependencies.grittycraft]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.grittycraft]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"

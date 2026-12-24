@@ -8,25 +8,22 @@ import com.grittycraft.multiblock.MultiblockRenderer;
 import com.grittycraft.registry.GrittyBlockEntities;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.tool.ToolClientColors;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@Mod.EventBusSubscriber(modid = GrittyCraft.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = GrittyCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class GrittyClientEvents {
     private GrittyClientEvents() {
     }
 
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            MenuScreens.register(GrittyMenus.WORKBENCH.get(), WorkbenchScreen.constructor(WorkbenchTheme.DIRT));
-            MenuScreens.register(GrittyMenus.GRIND.get(), GrindScreen::new);
-        });
+    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(GrittyMenus.WORKBENCH.get(), WorkbenchScreen.constructor(WorkbenchTheme.DIRT));
+        event.register(GrittyMenus.GRIND.get(), GrindScreen::new);
     }
 
     @SubscribeEvent

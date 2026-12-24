@@ -1,69 +1,99 @@
-// This is a minimal setup of a Forge mod workspace.
-// For complex examples (including AccessTransformers, Jar-in-Jar, and Mixin), see our examples repository.
-// https://github.com/MinecraftForge/MDKExamples
-
 plugins {
     id 'java'
     id 'idea'
-    id 'eclipse'
-    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 version = '0.1.0-SNAPSHOT'
 group = 'com.grittycraft'
 
-// Mojang ships Java 21 to end users in 1.20.5+, so your mod should target Java 21.
+// Mojang ships Java 21 to end users in 1.21.1, so mods target Java 21.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // Include generated resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-minecraft {
-    mappings channel: 'official', version: '1.21.1'
-
-    runs {
-        configureEach {
-            workingDir = layout.projectDirectory.dir('run')
-            // Keep the Minecraft client assets inside the workspace instead of %APPDATA%\.minecraft
-            environment 'APPDATA', layout.projectDirectory.dir('.mcdata').asFile.absolutePath
-
-            systemProperty 'forge.enabledGameTestNamespaces', 'grittycraft'
-        }
-
-        register('client')
-
-        register('server') {
-            args '--nogui'
-        }
-
-        register('gameTestServer')
-
-        register('data') {
-            workingDir = layout.projectDirectory.dir('run-data')
-
-            args '--mod', 'grittycraft', '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
-        }
-    }
-}
-
 repositories {
-    minecraft.mavenizer(it) // In Kotlin, it = this
-    maven fg.forgeMaven
-    maven fg.minecraftLibsMaven
+    // Locally built artifacts (DevLaunch: tiny launcher library, compiled from source)
+    maven {
+        name = 'Local Artifacts'
+        url = uri('local-maven')
+    }
     mavenCentral()
     maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
+    // Fast Chinese mirror for net.neoforged artifacts missing from Maven Central
+    maven {
+        name = 'BMCLAPI NeoForge'
+        url = 'https://bmclapi2.bangbang93.com/maven'
+        content { includeGroupByRegex 'net\\.neoforged.*' }
+    }
+}
+
+// Move the official NeoForged repository (added by ModDevGradle) to the end so the local repo,
+// Maven Central and the BMCLAPI mirror are tried first (maven.neoforged.net is unreachable here).
+def neoRepos = repositories.findAll {
+    it instanceof MavenArtifactRepository && it.url.toString().contains('maven.neoforged.net')
+}
+repositories.removeAll(neoRepos)
+neoRepos.each { repositories.add(it) }
+
+neoForge {
+    version = '21.1.268'
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+        }
+
+        data {
+            data()
+            gameDirectory = file('run-data')
+            programArguments.addAll '--mod', 'grittycraft', '--all', '--output',
+                    file('src/generated/resources').getAbsolutePath(),
+                    '--existing', file('src/main/resources').getAbsolutePath()
+        }
+
+        configureEach {
+            gameDirectory = file('run')
+            // Keep Minecraft assets inside the workspace instead of %APPDATA%\.minecraft
+            environment 'APPDATA', file('.mcdata').getAbsolutePath()
+        }
+    }
+
+    mods {
+        grittycraft {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    implementation minecraft.dependency('net.minecraftforge:forge:1.21.1-52.1.22')
-    compileOnly 'mezz.jei:jei-1.21.1-forge:19.76.1.484'
+    // JEI API for compilation (common + neoforge api jars), full mod jar for development runtime
+    compileOnly files('libs/jei-1.21.1-common-api-19.76.1.484.jar', 'libs/jei-1.21.1-neoforge-api-19.76.1.484.jar')
+    localRuntime files('libs/jei-1.21.1-neoforge-19.76.1.484.jar',
+            'libs/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar')
 }
 
 tasks.withType(JavaCompile).configureEach {
     // Use the UTF-8 charset for Java compilation
-    // This is done by default in Java 18+, but this ensures it no matter the Java or Gradle version
     options.encoding = 'UTF-8'
 }

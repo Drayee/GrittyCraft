@@ -20,14 +20,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.LootTableLoadEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -38,16 +38,16 @@ public final class GrittyEvents {
 
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(GrittyEvents::onBuildCreativeTabs);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onBlockBreak);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onEntityPlace);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onLootTableLoad);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerTick);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedOut);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onDatapackSync);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedIn);
-        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerRespawn);
-        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onBlockBreak);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onEntityPlace);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onLootTableLoad);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedOut);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onDatapackSync);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedIn);
+        NeoForge.EVENT_BUS.addListener(GrittyEvents::onPlayerRespawn);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) ->
                 com.grittycraft.multiblock.MultiblockCommands.register(e.getDispatcher()));
     }
 
@@ -61,7 +61,7 @@ public final class GrittyEvents {
      * Removes every vanilla ({@code minecraft:}) recipe before the recipe list is synced to
      * clients. Only recipes added by mods remain craftable.
      */
-    public static void onDatapackSync(net.minecraftforge.event.OnDatapackSyncEvent event) {
+    public static void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
         net.minecraft.world.item.crafting.RecipeManager manager =
                 event.getPlayerList().getServer().getRecipeManager();
         int total = manager.getRecipes().size();
@@ -85,13 +85,14 @@ public final class GrittyEvents {
     }
 
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        Iterator<Map.Entry<ItemStack, net.minecraft.world.item.CreativeModeTab.TabVisibility>> iterator =
-                event.getEntries().iterator();
-        while (iterator.hasNext()) {
-            Map.Entry<ItemStack, net.minecraft.world.item.CreativeModeTab.TabVisibility> entry = iterator.next();
-            if (RemovedWorkstations.isDisabledItem(entry.getKey().getItem())) {
-                iterator.remove();
+        java.util.List<ItemStack> toRemove = new java.util.ArrayList<>();
+        for (ItemStack stack : event.getSearchEntries()) {
+            if (RemovedWorkstations.isDisabledItem(stack.getItem())) {
+                toRemove.add(stack);
             }
+        }
+        for (ItemStack stack : toRemove) {
+            event.remove(stack, net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
     }
 
@@ -190,11 +191,8 @@ public final class GrittyEvents {
         }
     }
 
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
-        if (event.player instanceof ServerPlayer serverPlayer) {
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             GrindManager.tick(serverPlayer);
         }
     }

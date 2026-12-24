@@ -22,56 +22,56 @@ import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class GrittyItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(Registries.ITEM, GrittyCraft.MODID);
 
-    public static final RegistryObject<Item> DIRT_WORKBENCH = ITEMS.register(
+    public static final DeferredHolder<Item, Item> DIRT_WORKBENCH = ITEMS.register(
             "dirt_workbench",
             () -> new BlockItem(GrittyBlocks.DIRT_WORKBENCH.get(), new Item.Properties())
     );
 
-    public static final RegistryObject<Item> GRASS_FIBER = ITEMS.register("grass_fiber", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> GRASS_ROPE = ITEMS.register("grass_rope", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> VINE_ROPE = ITEMS.register("vine_rope", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> BRANCH = ITEMS.register("branch", () -> new HandleItem(HandleType.BRANCH, new Item.Properties()));
-    public static final RegistryObject<Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new HandleItem(HandleType.SOFT, new Item.Properties()));
-    public static final RegistryObject<Item> TREE_RESIN = ITEMS.register("tree_resin", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> GRASS_FIBER = ITEMS.register("grass_fiber", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> GRASS_ROPE = ITEMS.register("grass_rope", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> VINE_ROPE = ITEMS.register("vine_rope", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> BRANCH = ITEMS.register("branch", () -> new HandleItem(HandleType.BRANCH, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new HandleItem(HandleType.SOFT, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TREE_RESIN = ITEMS.register("tree_resin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
 
-    public static final RegistryObject<Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new BladeItem(ToolType.AXE, new Item.Properties()));
-    public static final RegistryObject<Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new BladeItem(ToolType.SHOVEL, new Item.Properties()));
-    public static final RegistryObject<Item> PICKAXE_BLADE = ITEMS.register("pickaxe_blade", () -> new BladeItem(ToolType.PICKAXE, new Item.Properties()));
-    public static final RegistryObject<Item> HOE_BLADE = ITEMS.register("hoe_blade", () -> new BladeItem(ToolType.HOE, new Item.Properties()));
-    public static final RegistryObject<Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new BladeItem(ToolType.SPEAR, new Item.Properties()));
-    public static final RegistryObject<Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new BladeItem(ToolType.DAGGER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new BladeItem(ToolType.AXE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new BladeItem(ToolType.SHOVEL, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PICKAXE_BLADE = ITEMS.register("pickaxe_blade", () -> new BladeItem(ToolType.PICKAXE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> HOE_BLADE = ITEMS.register("hoe_blade", () -> new BladeItem(ToolType.HOE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new BladeItem(ToolType.SPEAR, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new BladeItem(ToolType.DAGGER, new Item.Properties()));
 
-    public static final RegistryObject<Item> FLINT_AXE = ITEMS.register(
+    public static final DeferredHolder<Item, Item> FLINT_AXE = ITEMS.register(
             "flint_axe",
             () -> new AxeItem(GrittyTiers.FLINT, new Item.Properties()
                     .attributes(DiggerItem.createAttributes(GrittyTiers.FLINT, 6.0F, -3.2F)))
     );
-    public static final RegistryObject<Item> FLINT_SHOVEL = ITEMS.register(
+    public static final DeferredHolder<Item, Item> FLINT_SHOVEL = ITEMS.register(
             "flint_shovel",
             () -> new ShovelItem(GrittyTiers.FLINT, new Item.Properties()
                     .attributes(DiggerItem.createAttributes(GrittyTiers.FLINT, 2.5F, -3.0F)))
     );
-    public static final RegistryObject<Item> FLINT_SPEAR = ITEMS.register(
+    public static final DeferredHolder<Item, Item> FLINT_SPEAR = ITEMS.register(
             "flint_spear",
             () -> new SwordItem(GrittyTiers.FLINT, new Item.Properties()
                     .attributes(SwordItem.createAttributes(GrittyTiers.FLINT, 4, -2.6F)))
     );
-    public static final RegistryObject<Item> FLINT_DAGGER = ITEMS.register(
+    public static final DeferredHolder<Item, Item> FLINT_DAGGER = ITEMS.register(
             "flint_dagger",
             () -> new SwordItem(GrittyTiers.FLINT, new Item.Properties()
                     .attributes(SwordItem.createAttributes(GrittyTiers.FLINT, 2, -1.8F)))
     );
 
-    public static final RegistryObject<Item> MODULAR_AXE = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_AXE = ITEMS.register(
             "modular_axe",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.AXE, ToolPartsComponent.DEFAULT);
@@ -81,7 +81,7 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-    public static final RegistryObject<Item> MODULAR_SHOVEL = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_SHOVEL = ITEMS.register(
             "modular_shovel",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.SHOVEL, ToolPartsComponent.DEFAULT);
@@ -91,7 +91,7 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-    public static final RegistryObject<Item> MODULAR_PICKAXE = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_PICKAXE = ITEMS.register(
             "modular_pickaxe",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.PICKAXE, ToolPartsComponent.DEFAULT);
@@ -101,7 +101,7 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-    public static final RegistryObject<Item> MODULAR_HOE = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_HOE = ITEMS.register(
             "modular_hoe",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.HOE, ToolPartsComponent.DEFAULT);
@@ -111,7 +111,7 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-    public static final RegistryObject<Item> MODULAR_SPEAR = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_SPEAR = ITEMS.register(
             "modular_spear",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.SPEAR, ToolPartsComponent.DEFAULT);
@@ -121,7 +121,7 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-    public static final RegistryObject<Item> MODULAR_DAGGER = ITEMS.register(
+    public static final DeferredHolder<Item, Item> MODULAR_DAGGER = ITEMS.register(
             "modular_dagger",
             () -> {
                 ModularToolStats stats = ModularToolStats.compute(ToolType.DAGGER, ToolPartsComponent.DEFAULT);

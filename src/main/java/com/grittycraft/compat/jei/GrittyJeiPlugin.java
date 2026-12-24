@@ -15,7 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
@@ -54,7 +54,7 @@ public class GrittyJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(GrittyItems.DIRT_WORKBENCH.get()),
                 WorkbenchRecipeCategory.RECIPE_TYPE);
-        for (RegistryObject<Item> item : WorkbenchCatalog.allItems()) {
+        for (DeferredHolder<Item, Item> item : WorkbenchCatalog.allItems()) {
             registration.addRecipeCatalyst(new ItemStack(item.get()), WorkbenchRecipeCategory.RECIPE_TYPE);
         }
     }

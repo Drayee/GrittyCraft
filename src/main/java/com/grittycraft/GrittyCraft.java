@@ -15,9 +15,8 @@ import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolData;
 import com.grittycraft.workbench.WorkbenchCatalog;
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
 @Mod(GrittyCraft.MODID)
@@ -25,9 +24,7 @@ public class GrittyCraft {
     public static final String MODID = "grittycraft";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public GrittyCraft(FMLJavaModLoadingContext context) {
-        IEventBus modEventBus = context.getModEventBus();
-
+    public GrittyCraft(IEventBus modEventBus) {
         WorkbenchCatalog.init();
         StationCatalog.init();
         ProcessingCatalog.init();
@@ -46,6 +43,7 @@ public class GrittyCraft {
         GrittyCreativeTabs.TABS.register(modEventBus);
 
         GrittyEvents.register(modEventBus);
+        modEventBus.addListener(com.grittycraft.registry.GrittyCapabilities::register);
 
         LOGGER.info("GrittyCraft initialized");
     }

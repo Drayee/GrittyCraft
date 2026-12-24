@@ -14,7 +14,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
@@ -32,31 +32,31 @@ public final class ProcessingCatalog {
             Block.box(11.5, 10, 3, 13, 15.5, 4.5)
     );
 
-    public static final RegistryObject<Block> MORTAR = registerShaped(
+    public static final DeferredHolder<Block, Block> MORTAR = registerShaped(
             "mortar", MORTAR_SHAPE, MapColor.STONE, SoundType.STONE, 2.0F
     );
-    public static final RegistryObject<Block> QUERN = registerShaped(
+    public static final DeferredHolder<Block, Block> QUERN = registerShaped(
             "quern", QUERN_SHAPE, MapColor.STONE, SoundType.STONE, 3.0F
     );
-    public static final RegistryObject<Block> SIEVE = registerBlock(
+    public static final DeferredHolder<Block, Block> SIEVE = registerBlock(
             "sieve",
             () -> new SieveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(1.8F))
     );
 
-    public static final RegistryObject<Item> HAND_SIEVE = GrittyItems.ITEMS.register(
+    public static final DeferredHolder<Item, Item> HAND_SIEVE = GrittyItems.ITEMS.register(
             "hand_sieve",
             () -> new Item(new Item.Properties().stacksTo(1).durability(96))
     );
 
     /** 5 interchangeable sieve mesh items matching textures/block/mesh/*.png. */
     public static final List<String> MESH_IDS = List.of("grass", "silk", "copper", "iron", "alloy");
-    public static final RegistryObject<Item> GRASS_MESH = registerMesh("grass_mesh");
-    public static final RegistryObject<Item> SILK_MESH = registerMesh("silk_mesh");
-    public static final RegistryObject<Item> COPPER_MESH = registerMesh("copper_mesh");
-    public static final RegistryObject<Item> IRON_MESH = registerMesh("iron_mesh");
-    public static final RegistryObject<Item> ALLOY_MESH = registerMesh("alloy_mesh");
+    public static final DeferredHolder<Item, Item> GRASS_MESH = registerMesh("grass_mesh");
+    public static final DeferredHolder<Item, Item> SILK_MESH = registerMesh("silk_mesh");
+    public static final DeferredHolder<Item, Item> COPPER_MESH = registerMesh("copper_mesh");
+    public static final DeferredHolder<Item, Item> IRON_MESH = registerMesh("iron_mesh");
+    public static final DeferredHolder<Item, Item> ALLOY_MESH = registerMesh("alloy_mesh");
 
-    private static RegistryObject<Item> registerMesh(String id) {
+    private static DeferredHolder<Item, Item> registerMesh(String id) {
         return GrittyItems.ITEMS.register(id, () -> new Item(new Item.Properties()));
     }
 
@@ -106,7 +106,7 @@ public final class ProcessingCatalog {
         // Trigger static initialization.
     }
 
-    private static RegistryObject<Block> registerShaped(String name, VoxelShape shape, MapColor color, SoundType sound, float strength) {
+    private static DeferredHolder<Block, Block> registerShaped(String name, VoxelShape shape, MapColor color, SoundType sound, float strength) {
         return registerBlock(name, () -> new Block(BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength).noOcclusion()) {
             @Override
             public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -115,8 +115,8 @@ public final class ProcessingCatalog {
         });
     }
 
-    private static RegistryObject<Block> registerBlock(String name, java.util.function.Supplier<Block> factory) {
-        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(name, factory);
+    private static DeferredHolder<Block, Block> registerBlock(String name, java.util.function.Supplier<Block> factory) {
+        DeferredHolder<Block, Block> block = GrittyBlocks.BLOCKS.register(name, factory);
         GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }

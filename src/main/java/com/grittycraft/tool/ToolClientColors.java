@@ -1,7 +1,7 @@
 package com.grittycraft.tool;
 
 import com.grittycraft.registry.GrittyItems;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 public final class ToolClientColors {
     private ToolClientColors() {

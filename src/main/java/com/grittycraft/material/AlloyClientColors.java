@@ -2,8 +2,8 @@ package com.grittycraft.material;
 
 import com.grittycraft.registry.AlloyCatalog;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Map;
 
@@ -25,7 +25,7 @@ public final class AlloyClientColors {
                     entries.blockItem().get()
             );
         }
-        for (Map.Entry<String, RegistryObject<Item>> entry : ByproductCatalog.entries()) {
+        for (Map.Entry<String, DeferredHolder<Item, Item>> entry : ByproductCatalog.entries()) {
             int color = ByproductCatalog.color(entry.getKey());
             event.register((stack, tintIndex) -> color, entry.getValue().get());
         }

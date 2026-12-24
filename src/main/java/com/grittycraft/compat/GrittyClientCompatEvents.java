@@ -4,16 +4,16 @@ import com.grittycraft.GrittyCraft;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
  * Client-side hook that turns the player's inventory crafting area into a 1x1 grid (both the
  * menu slots and the rendered background).
  */
-@Mod.EventBusSubscriber(modid = GrittyCraft.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@EventBusSubscriber(modid = GrittyCraft.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class GrittyClientCompatEvents {
     private GrittyClientCompatEvents() {
     }

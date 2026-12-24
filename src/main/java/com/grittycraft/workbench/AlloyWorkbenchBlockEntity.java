@@ -6,23 +6,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.InvWrapper;
-import org.jetbrains.annotations.NotNull;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Industrial Alloy Workbench BlockEntity.
- * Exposes:
- * - {@link ForgeCapabilities#ENERGY} (FE) on the 3 physical power-port faces (left, right, back)
- * - {@link ForgeCapabilities#ITEM_HANDLER} for hopper/pipe/conveyor automation
- * Fluid / heat / rotational stress capabilities can plug into {@link #getCapability} directly.
+ * Exposes (registered in {@link com.grittycraft.registry.GrittyCapabilities}):
+ * - {@link net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage#BLOCK} (FE) on the
+ *   physical power-port faces (left, right, back for T5; left, back for T4)
+ * - {@link net.neoforged.neoforge.capabilities.Capabilities.ItemHandler#BLOCK} for hopper/pipe/
+ *   conveyor automation
  */
 public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
     public static final int DEFAULT_CAPACITY = 100_000;
@@ -34,9 +29,7 @@ public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
             0,
             this::setChanged
     );
-
-    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.empty();
-    private LazyOptional<IItemHandler> itemCap = LazyOptional.empty();
+    private final IItemHandler itemHandler = new InvWrapper(this);
 
     public AlloyWorkbenchBlockEntity(BlockPos pos, BlockState state) {
         super(GrittyBlockEntities.ALLOY_WORKBENCH.get(), pos, state);
@@ -44,6 +37,10 @@ public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
 
     public MachineEnergyStorage energyStorage() {
         return this.energyStorage;
+    }
+
+    public IItemHandler itemHandler() {
+        return this.itemHandler;
     }
 
     @Override
@@ -76,31 +73,6 @@ public class AlloyWorkbenchBlockEntity extends DirtWorkbenchBlockEntity {
             return side == facing.getCounterClockWise() || side == facing.getOpposite();
         }
         return side != facing;
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        this.energyCap = LazyOptional.of(() -> this.energyStorage);
-        this.itemCap = LazyOptional.of(() -> new InvWrapper(this));
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        this.energyCap.invalidate();
-        this.itemCap.invalidate();
-    }
-
-    @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.ENERGY && this.isPowerPortSide(side)) {
-            return this.energyCap.cast();
-        }
-        if (cap == ForgeCapabilities.ITEM_HANDLER) {
-            return this.itemCap.cast();
-        }
-        return super.getCapability(cap, side);
     }
 
     @Override

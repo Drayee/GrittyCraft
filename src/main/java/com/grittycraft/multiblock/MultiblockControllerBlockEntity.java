@@ -18,12 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,8 +46,6 @@ public class MultiblockControllerBlockEntity extends BlockEntity {
         }
     };
 
-    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.empty();
-    private LazyOptional<IItemHandler> itemCap = LazyOptional.empty();
     private final List<BlockPos> shellPositions = new ArrayList<>();
     private boolean formed;
 
@@ -70,39 +63,6 @@ public class MultiblockControllerBlockEntity extends BlockEntity {
 
     public ItemStackHandler itemStorage() {
         return this.itemStorage;
-    }
-
-    @Override
-    public AABB getRenderBoundingBox() {
-        // Generous bounding box so the giant 3x3xH A2 model is never frustum-culled.
-        return new AABB(this.worldPosition).inflate(4.5, 5.0, 4.5);
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        this.energyCap = LazyOptional.of(() -> this.energyStorage);
-        this.itemCap = LazyOptional.of(() -> this.itemStorage);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        this.energyCap.invalidate();
-        this.itemCap.invalidate();
-    }
-
-    @Override
-    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (this.formed) {
-            if (cap == ForgeCapabilities.ENERGY) {
-                return this.energyCap.cast();
-            }
-            if (cap == ForgeCapabilities.ITEM_HANDLER) {
-                return this.itemCap.cast();
-            }
-        }
-        return super.getCapability(cap, side);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MultiblockControllerBlockEntity be) {
