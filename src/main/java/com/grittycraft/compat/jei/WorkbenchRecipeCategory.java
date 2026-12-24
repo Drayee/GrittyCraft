@@ -30,16 +30,17 @@ import java.util.Locale;
 
 /**
  * JEI category for the GrittyCraft workbench recipes.
- * Layout: auxiliary materials on the left of the 3x3 grid, the animated progress arrow in the
+ * Layout: auxiliary materials on the left of the 2x2/3x3 grid, the animated progress arrow in the
  * middle (crafting time below it), the result centered on the middle grid row with the required
- * tool slot to its right, and the hunger cost (food icon + count) in the top-right corner.
+ * tool slot to its right, and the hunger cost (drumstick icons) in the top-right corner.
+ * Grid size follows the recipe tier: tier 1/2 workbenches use 2x2, tier 3+ use 3x3.
  */
 public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftingRecipe> {
     public static final RecipeType<WorkbenchCraftingRecipe> RECIPE_TYPE =
             RecipeType.create(GrittyCraft.MODID, "workbench", WorkbenchCraftingRecipe.class);
 
-    private static final ResourceLocation FOOD_ICON =
-            ResourceLocation.withDefaultNamespace("hud/food_full");
+    private static final ResourceLocation FOOD_FULL_ICON = ResourceLocation.withDefaultNamespace("hud/food_full");
+    private static final ResourceLocation FOOD_HALF_ICON = ResourceLocation.withDefaultNamespace("hud/food_half");
 
     private static final int WIDTH = 176;
     private static final int HEIGHT = 78;
@@ -59,15 +60,18 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     private static final int TOOL_Y = 36;
 
     private static final int HUNGER_Y = 4;
+    private static final int HUNGER_STEP = 8;
 
     private final IDrawable background;
     private final IDrawable icon;
-    private final IDrawable foodIcon;
+    private final IDrawable foodFullIcon;
+    private final IDrawable foodHalfIcon;
 
     public WorkbenchRecipeCategory(IGuiHelper guiHelper) {
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
         this.icon = guiHelper.createDrawableItemLike(GrittyItems.DIRT_WORKBENCH.get());
-        this.foodIcon = guiHelper.createDrawableSprite(FOOD_ICON, 9, 9);
+        this.foodFullIcon = guiHelper.createDrawableSprite(FOOD_FULL_ICON, 9, 9);
+        this.foodHalfIcon = guiHelper.createDrawableSprite(FOOD_HALF_ICON, 9, 9);
     }
 
     @Override
@@ -92,11 +96,12 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WorkbenchCraftingRecipe recipe, IFocusGroup focuses) {
-        // Always draw a full 3x3 grid (empty cells still show their slot background)
-        IRecipeSlotBuilder[] grid = new IRecipeSlotBuilder[9];
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                grid[row * 3 + col] = builder.addSlot(RecipeIngredientRole.INPUT,
+        int gridSize = recipe.tier() <= 2 ? 2 : 3;
+        // Always draw the full grid (empty cells still show their slot background)
+        IRecipeSlotBuilder[] grid = new IRecipeSlotBuilder[gridSize * gridSize];
+        for (int row = 0; row < gridSize; row++) {
+            for (int col = 0; col < gridSize; col++) {
+                grid[row * gridSize + col] = builder.addSlot(RecipeIngredientRole.INPUT,
                         GRID_X + col * SLOT, GRID_Y + row * SLOT).setStandardSlotBackground();
             }
         }
@@ -104,17 +109,17 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
             int width = shaped.getWidth();
             int height = shaped.getHeight();
             NonNullList<Ingredient> ingredients = shaped.getIngredients();
-            for (int row = 0; row < height; row++) {
-                for (int col = 0; col < width; col++) {
+            for (int row = 0; row < height && row < gridSize; row++) {
+                for (int col = 0; col < width && col < gridSize; col++) {
                     Ingredient ingredient = ingredients.get(col + row * width);
                     if (!ingredient.isEmpty()) {
-                        grid[row * 3 + col].addIngredients(ingredient);
+                        grid[row * gridSize + col].addIngredients(ingredient);
                     }
                 }
             }
         } else if (recipe instanceof WorkbenchShapelessRecipe shapeless) {
             NonNullList<Ingredient> ingredients = shapeless.ingredientsList();
-            for (int i = 0; i < ingredients.size() && i < 9; i++) {
+            for (int i = 0; i < ingredients.size() && i < grid.length; i++) {
                 if (!ingredients.get(i).isEmpty()) {
                     grid[i].addIngredients(ingredients.get(i));
                 }
@@ -131,7 +136,7 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
                     .addRichTooltipCallback((slotView, tooltip) -> tooltip.add(Component.literal("#" + tagId)));
         }
 
-        // Auxiliary materials: left column beside the 3x3 grid
+        // Auxiliary materials: left column beside the grid
         List<WorkbenchExtra> extras = recipe.extras();
         for (int i = 0; i < extras.size(); i++) {
             WorkbenchExtra extra = extras.get(i);
@@ -159,13 +164,22 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
         builder.addText(Component.translatable("jei.grittycraft.workbench.time",
                 String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), ARROW_X, timeY, 40, 9);
 
-        if (recipe.hunger() > 0) {
-            // Vanilla HUD-style row of drumsticks in the top-right corner (8px step, right-aligned)
-            int count = Math.min(recipe.hunger(), 10);
-            int rowWidth = (count - 1) * 8 + 9;
+        double hunger = recipe.hunger();
+        if (hunger > 0.0) {
+            // Vanilla HUD scale: one drumstick icon = 2 hunger points (half icon = 1 point)
+            int full = (int) Math.floor(hunger / 2.0);
+            double remainder = hunger - full * 2.0;
+            boolean extraFull = remainder >= 1.5;
+            boolean half = !extraFull && remainder >= 0.5;
+            int fullCount = Math.min(10, full + (extraFull ? 1 : 0));
+            int iconCount = Math.min(10, fullCount + (half ? 1 : 0));
+            int rowWidth = (iconCount - 1) * HUNGER_STEP + 9;
             int startX = WIDTH - 4 - rowWidth;
-            for (int i = 0; i < count; i++) {
-                builder.addDrawable(this.foodIcon).setPosition(startX + i * 8, HUNGER_Y);
+            for (int i = 0; i < fullCount; i++) {
+                builder.addDrawable(this.foodFullIcon).setPosition(startX + i * HUNGER_STEP, HUNGER_Y);
+            }
+            if (half && iconCount > fullCount) {
+                builder.addDrawable(this.foodHalfIcon).setPosition(startX + fullCount * HUNGER_STEP, HUNGER_Y);
             }
         }
     }

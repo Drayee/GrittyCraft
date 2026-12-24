@@ -1,0 +1,13 @@
+{
+    "ingredients":  [
+                        {
+                            "item":  "minecraft:vine"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "grittycraft:vine_rope",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shapeless"
+}

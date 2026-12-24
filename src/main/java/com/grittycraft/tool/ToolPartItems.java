@@ -31,7 +31,8 @@ public final class ToolPartItems {
         if (partType == ToolPartType.HEAD && Blades.isBlade(stack)) {
             return Blades.getMaterialId(stack);
         }
-        if (partType == ToolPartType.HANDLE && Handles.isHandle(stack)) {
+        if (partType == ToolPartType.HANDLE && (Handles.isHandle(stack)
+                || stack.is(net.minecraft.world.item.Items.STICK))) {
             return Handles.getMaterialId(stack);
         }
         Item item = stack.getItem();

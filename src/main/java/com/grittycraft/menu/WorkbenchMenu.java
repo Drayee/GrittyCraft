@@ -55,16 +55,17 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         int toolCount = this.config.toolSlots();
         this.toolStartX = TOOL_RIGHT_EDGE_X - toolCount * 18;
 
-        // 1. Full 3x3 crafting grid (always all 9 slots enabled)
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                int index = col + row * 3;
+        // 1. Crafting grid sized by workbench tier (2x2 for tier 1/2, 3x3 for tier 3+)
+        int gridSize = this.config.gridSize();
+        for (int row = 0; row < gridSize; row++) {
+            for (int col = 0; col < gridSize; col++) {
+                int index = col + row * gridSize;
                 this.addSlot(new ActiveSlot(workbench, index, GRID_X + col * 18, GRID_Y + row * 18));
             }
         }
 
         // 2. Top-left horizontal auxiliary material slots (rope, glue, etc.)
-        this.auxMenuStart = GRID_SIZE;
+        this.auxMenuStart = gridSize * gridSize;
         for (int i = 0; i < auxCount; i++) {
             this.addSlot(new ActiveSlot(workbench, DirtWorkbenchBlockEntity.AUX_START + i,
                     AUX_START_X + i * 18, TOP_ROW_Y));
@@ -118,6 +119,10 @@ public class WorkbenchMenu extends AbstractContainerMenu {
 
     public WorkbenchConfig getConfig() {
         return this.config;
+    }
+
+    public int getGridSize() {
+        return this.config.gridSize();
     }
 
     public int getAuxMenuStart() {

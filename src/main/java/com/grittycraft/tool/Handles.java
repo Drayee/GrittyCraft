@@ -49,8 +49,14 @@ public final class Handles {
         return Optional.empty();
     }
 
-    /** Material id of the handle; falls back to branch for handles without a valid component. */
+    /**
+     * Material id of the handle; a vanilla stick counts as an oak wooden handle,
+     * handles without a valid component fall back to branch material.
+     */
     public static ResourceLocation getMaterialId(ItemStack stack) {
+        if (!stack.isEmpty() && stack.is(net.minecraft.world.item.Items.STICK)) {
+            return ToolMaterials.OAK_ID;
+        }
         if (isHandle(stack)) {
             ResourceLocation id = stack.get(ModularToolData.HANDLE_MATERIAL.get());
             if (id != null && ToolMaterials.get(id) != null) {

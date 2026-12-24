@@ -44,6 +44,9 @@ public final class GrittyEvents {
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onLootTableLoad);
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onDatapackSync);
+        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedIn);
+        MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerRespawn);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
                 com.grittycraft.multiblock.MultiblockCommands.register(e.getDispatcher()));
     }
@@ -51,6 +54,33 @@ public final class GrittyEvents {
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             GrindManager.clear(serverPlayer);
+        }
+    }
+
+    /**
+     * Removes every vanilla ({@code minecraft:}) recipe before the recipe list is synced to
+     * clients. Only recipes added by mods remain craftable.
+     */
+    public static void onDatapackSync(net.minecraftforge.event.OnDatapackSyncEvent event) {
+        net.minecraft.world.item.crafting.RecipeManager manager =
+                event.getPlayerList().getServer().getRecipeManager();
+        int total = manager.getRecipes().size();
+        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> kept = manager.getRecipes().stream()
+                .filter(holder -> !"minecraft".equals(holder.id().getNamespace()))
+                .toList();
+        manager.replaceRecipes(kept);
+        GrittyCraft.LOGGER.info("Removed {} vanilla recipes, {} recipes remain", total - kept.size(), kept.size());
+    }
+
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            com.grittycraft.compat.GrittyInventoryPatcher.patch(serverPlayer.inventoryMenu);
+        }
+    }
+
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            com.grittycraft.compat.GrittyInventoryPatcher.patch(serverPlayer.inventoryMenu);
         }
     }
 

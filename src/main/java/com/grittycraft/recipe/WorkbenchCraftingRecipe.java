@@ -21,7 +21,7 @@ public interface WorkbenchCraftingRecipe extends CraftingRecipe {
     int time();
 
     /** Hunger points (food level) deducted from the crafter when the craft finishes. */
-    int hunger();
+    double hunger();
 
     /** Required workbench tier (1 = mound, 2 = table, 3 = smith station, 4 = basic machine, 5 = alloy machine). */
     int tier();

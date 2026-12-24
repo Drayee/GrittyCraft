@@ -4,7 +4,14 @@ import com.grittycraft.menu.WorkbenchMenu;
 import com.grittycraft.recipe.WorkbenchCraftingRecipe;
 import com.grittycraft.recipe.WorkbenchExtra;
 import com.grittycraft.registry.GrittyBlockEntities;
+import com.grittycraft.registry.GrittyItems;
 import com.grittycraft.registry.GrittyRecipes;
+import com.grittycraft.tool.Blades;
+import com.grittycraft.tool.Handles;
+import com.grittycraft.tool.ModularToolItem;
+import com.grittycraft.tool.ToolMaterial;
+import com.grittycraft.tool.ToolMaterials;
+import com.grittycraft.tool.ToolPartsComponent;
 import com.grittycraft.workbench.WorkbenchArchetype;
 import com.grittycraft.workbench.WorkbenchConfig;
 import com.grittycraft.workbench.WorkbenchStationBlock;
@@ -25,6 +32,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -132,7 +140,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
             workbench.stopCrafting();
             return;
         }
-        if (!workbench.hasExtras(recipe, config) || !workbench.canStoreResult(recipe, level)) {
+        if (!workbench.hasExtras(recipe, config) || !workbench.canStoreResult(recipe, level, config)) {
             workbench.stopCrafting();
             return;
         }
@@ -176,11 +184,13 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
     }
 
     private CraftingInput craftingInput() {
-        NonNullList<ItemStack> grid = NonNullList.withSize(GRID_SIZE, ItemStack.EMPTY);
-        for (int i = 0; i < GRID_SIZE; i++) {
+        WorkbenchConfig config = this.getConfig();
+        int size = config.gridSize();
+        NonNullList<ItemStack> grid = NonNullList.withSize(size * size, ItemStack.EMPTY);
+        for (int i = 0; i < size * size; i++) {
             grid.set(i, this.items.get(i));
         }
-        return CraftingInput.of(3, 3, grid);
+        return CraftingInput.of(size, size, grid);
     }
 
     private int findToolSlot(WorkbenchCraftingRecipe recipe, WorkbenchConfig config) {
@@ -216,8 +226,8 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         return true;
     }
 
-    private boolean canStoreResult(WorkbenchCraftingRecipe recipe, Level level) {
-        ItemStack result = recipe.getResultItem(level.registryAccess());
+    private boolean canStoreResult(WorkbenchCraftingRecipe recipe, Level level, WorkbenchConfig config) {
+        ItemStack result = buildResult(recipe, level, config);
         ItemStack out = this.items.get(OUTPUT_SLOT);
         if (out.isEmpty()) {
             return true;
@@ -228,7 +238,8 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
 
     private void finishCraft(WorkbenchCraftingRecipe recipe, Level level, Player player, WorkbenchConfig config, int toolSlot) {
         // 1. consume one item from each non-empty grid slot
-        for (int i = 0; i < GRID_SIZE; i++) {
+        int gridSlots = config.gridSlots();
+        for (int i = 0; i < gridSlots; i++) {
             ItemStack stack = this.items.get(i);
             if (!stack.isEmpty()) {
                 stack.shrink(1);
@@ -262,19 +273,66 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
                 }
             }
         }
-        // 4. deduct hunger from the crafter
+        // 4. deduct hunger from the crafter (whole points from foodLevel, fractional part via exhaustion)
         if (recipe.hunger() > 0 && !player.isCreative()) {
             FoodData food = player.getFoodData();
-            food.setFoodLevel(Math.max(0, food.getFoodLevel() - recipe.hunger()));
+            int whole = (int) Math.floor(recipe.hunger());
+            double frac = recipe.hunger() - whole;
+            if (whole > 0) {
+                food.setFoodLevel(Math.max(0, food.getFoodLevel() - whole));
+            }
+            if (frac > 0.0) {
+                // vanilla: 4.0 exhaustion consumes 1 hunger/saturation point
+                food.addExhaustion((float) (frac * 4.0));
+            }
         }
-        // 5. store the result in the output slot
-        ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+        // 5. store the result in the output slot (assembling modular tool parts from the grid)
+        ItemStack result = buildResult(recipe, level, config);
         ItemStack out = this.items.get(OUTPUT_SLOT);
         if (out.isEmpty()) {
             this.items.set(OUTPUT_SLOT, result);
         } else {
             out.grow(result.getCount());
         }
+    }
+
+    /**
+     * Builds the recipe result. For modular tools the head/handle/binding materials are taken from
+     * the blade, the handle item (a vanilla stick counts as an oak wooden handle) and the rope in
+     * the crafting grid.
+     */
+    private ItemStack buildResult(WorkbenchCraftingRecipe recipe, Level level, WorkbenchConfig config) {
+        ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
+        if (!(result.getItem() instanceof ModularToolItem)) {
+            return result;
+        }
+        ToolMaterial head = null;
+        ToolMaterial handle = null;
+        ToolMaterial binding = null;
+        int gridSlots = config.gridSlots();
+        for (int i = 0; i < gridSlots; i++) {
+            ItemStack stack = this.items.get(i);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (Blades.isBlade(stack)) {
+                head = Blades.getMaterial(stack);
+            } else if (stack.is(Items.STICK)) {
+                handle = ToolMaterials.OAK;
+            } else if (Handles.isHandle(stack)) {
+                handle = Handles.getMaterial(stack);
+            }
+            if (stack.is(GrittyItems.GRASS_ROPE.get()) || stack.is(GrittyItems.VINE_ROPE.get())) {
+                binding = ToolMaterials.GRASS_ROPE;
+            }
+        }
+        ToolPartsComponent defaults = ToolPartsComponent.DEFAULT;
+        ToolPartsComponent parts = new ToolPartsComponent(
+                head != null ? head.id() : defaults.head(),
+                handle != null ? handle.id() : defaults.handle(),
+                binding != null ? binding.id() : defaults.binding()
+        );
+        return ModularToolItem.createWithParts(result.getItem(), parts);
     }
 
     private void stopCrafting() {

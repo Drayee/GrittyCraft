@@ -72,8 +72,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         g.fill(x + 6, y + 40, x + w - 6, y + 41, this.theme.panelShadow());
         g.fill(x + 6, y + 41, x + w - 6, y + 42, this.theme.panelHighlight());
 
-        // Full 3x3 crafting grid recessed tray
-        drawInsetTray(g, x + WorkbenchMenu.GRID_X - 3, y + WorkbenchMenu.GRID_Y - 3, 60, 60, this.theme);
+        // Crafting grid recessed tray sized by workbench tier (2x2 or 3x3)
+        int traySize = this.menu.getGridSize() * 18 + 6;
+        drawInsetTray(g, x + WorkbenchMenu.GRID_X - 3, y + WorkbenchMenu.GRID_Y - 3, traySize, traySize, this.theme);
 
         // Render all slots
         for (int i = 0; i < this.menu.slots.size(); i++) {

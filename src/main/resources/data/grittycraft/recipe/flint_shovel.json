@@ -1,31 +1,31 @@
 {
+    "hunger":  0.5,
     "type":  "grittycraft:workbench_shaped",
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "B":  {
+                          "item":  "grittycraft:shovel_blade"
+                      }
+            },
+    "category":  "misc",
+    "time":  100,
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:ropes"
+                                      }
+                   }
+               ],
+    "tier":  1,
     "pattern":  [
                     "B",
                     "S"
                 ],
-    "key":  {
-                "B":  {
-                          "item":  "grittycraft:shovel_blade"
-                      },
-                "S":  {
-                          "item":  "grittycraft:branch"
-                      }
-            },
     "result":  {
                    "id":  "grittycraft:modular_shovel",
                    "count":  1
-               },
-    "time":  100,
-    "extras":  [
-                   {
-                       "ingredient":  {
-                                          "item":  "grittycraft:grass_rope"
-                                      },
-                       "count":  1
-                   }
-               ],
-    "tier":  1,
-    "tool":  "grittycraft:tools/knife",
-    "hunger":  1
+               }
 }

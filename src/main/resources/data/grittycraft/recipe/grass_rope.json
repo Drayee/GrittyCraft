@@ -1,19 +1,13 @@
 {
-    "type":  "grittycraft:workbench_shaped",
-    "pattern":  [
-                    "FFF"
-                ],
-    "key":  {
-                "F":  {
-                          "item":  "grittycraft:grass_fiber"
-                      }
-            },
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:grass_fiber"
+                        }
+                    ],
+    "category":  "misc",
     "result":  {
                    "id":  "grittycraft:grass_rope",
                    "count":  1
                },
-    "time":  60,
-    "tier":  1,
-    "tool":  "grittycraft:tools/knife",
-    "hunger":  0
+    "type":  "minecraft:crafting_shapeless"
 }

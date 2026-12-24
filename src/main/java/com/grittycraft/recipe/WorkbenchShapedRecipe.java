@@ -32,7 +32,7 @@ public class WorkbenchShapedRecipe extends ShapedRecipe implements WorkbenchCraf
             Codec.BOOL.optionalFieldOf("show_notification", Boolean.TRUE).forGetter(WorkbenchShapedRecipe::showNotification),
             Codec.INT.optionalFieldOf("time", 100).forGetter(WorkbenchShapedRecipe::time),
             ResourceLocation.CODEC.optionalFieldOf("tool").forGetter(WorkbenchShapedRecipe::toolTagId),
-            Codec.INT.optionalFieldOf("hunger", 0).forGetter(WorkbenchShapedRecipe::hunger),
+            Codec.DOUBLE.optionalFieldOf("hunger", 0.0).forGetter(WorkbenchShapedRecipe::hunger),
             Codec.intRange(1, 5).optionalFieldOf("tier", 1).forGetter(WorkbenchShapedRecipe::tier),
             WorkbenchExtra.CODEC.codec().listOf().optionalFieldOf("extras", List.of()).forGetter(WorkbenchShapedRecipe::extras)
     ).apply(instance, WorkbenchShapedRecipe::new));
@@ -46,7 +46,7 @@ public class WorkbenchShapedRecipe extends ShapedRecipe implements WorkbenchCraf
                 buffer.writeBoolean(recipe.showNotification());
                 buffer.writeVarInt(recipe.time());
                 buffer.writeOptional(recipe.toolTagId(), ResourceLocation.STREAM_CODEC);
-                buffer.writeVarInt(recipe.hunger());
+                buffer.writeDouble(recipe.hunger());
                 buffer.writeVarInt(recipe.tier());
                 buffer.writeVarInt(recipe.extras().size());
                 for (WorkbenchExtra extra : recipe.extras()) {
@@ -61,7 +61,7 @@ public class WorkbenchShapedRecipe extends ShapedRecipe implements WorkbenchCraf
                 boolean showNotification = buffer.readBoolean();
                 int time = buffer.readVarInt();
                 Optional<ResourceLocation> tool = buffer.readOptional(ResourceLocation.STREAM_CODEC);
-                int hunger = buffer.readVarInt();
+                double hunger = buffer.readDouble();
                 int tier = buffer.readVarInt();
                 int extraCount = buffer.readVarInt();
                 List<WorkbenchExtra> extras = new ArrayList<>(extraCount);
@@ -76,12 +76,12 @@ public class WorkbenchShapedRecipe extends ShapedRecipe implements WorkbenchCraf
     private final ItemStack resultStack;
     private final int time;
     private final Optional<ResourceLocation> tool;
-    private final int hunger;
+    private final double hunger;
     private final int tier;
     private final List<WorkbenchExtra> extras;
 
     public WorkbenchShapedRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result,
-                                 boolean showNotification, int time, Optional<ResourceLocation> tool, int hunger, int tier,
+                                 boolean showNotification, int time, Optional<ResourceLocation> tool, double hunger, int tier,
                                  List<WorkbenchExtra> extras) {
         super(group, category, pattern, result, showNotification);
         this.pattern = pattern;
@@ -117,7 +117,7 @@ public class WorkbenchShapedRecipe extends ShapedRecipe implements WorkbenchCraf
     }
 
     @Override
-    public int hunger() {
+    public double hunger() {
         return this.hunger;
     }
 

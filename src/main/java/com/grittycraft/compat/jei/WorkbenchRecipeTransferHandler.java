@@ -90,20 +90,27 @@ public class WorkbenchRecipeTransferHandler implements IRecipeTransferHandler<Wo
 
     private List<Transfer> buildTransfers(WorkbenchMenu menu, WorkbenchCraftingRecipe recipe) {
         List<Transfer> transfers = new ArrayList<>();
+        int gridSize = menu.getGridSize();
         if (recipe instanceof WorkbenchShapedRecipe shaped) {
             int width = shaped.getWidth();
             int height = shaped.getHeight();
+            if (width > gridSize || height > gridSize) {
+                return null;
+            }
             NonNullList<Ingredient> ingredients = shaped.getIngredients();
             for (int row = 0; row < height; row++) {
                 for (int col = 0; col < width; col++) {
                     Ingredient ingredient = ingredients.get(col + row * width);
                     if (!ingredient.isEmpty()) {
-                        transfers.add(new Transfer(ingredient, 1, col + row * 3));
+                        transfers.add(new Transfer(ingredient, 1, col + row * gridSize));
                     }
                 }
             }
         } else if (recipe instanceof WorkbenchShapelessRecipe shapeless) {
             NonNullList<Ingredient> ingredients = shapeless.ingredientsList();
+            if (ingredients.size() > gridSize * gridSize) {
+                return null;
+            }
             for (int i = 0; i < ingredients.size(); i++) {
                 if (!ingredients.get(i).isEmpty()) {
                     transfers.add(new Transfer(ingredients.get(i), 1, i));

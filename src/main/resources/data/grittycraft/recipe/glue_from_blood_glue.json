@@ -1,12 +1,13 @@
 {
-  "type": "minecraft:smelting",
-  "category": "misc",
-  "cookingtime": 200,
-  "experience": 0.25,
-  "ingredient": {
-    "item": "grittycraft:blood_glue"
-  },
-  "result": {
-    "id": "grittycraft:glue"
-  }
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:blood_glue"
+                        }
+                    ],
+    "category":  "misc",
+    "result":  {
+                   "id":  "grittycraft:glue",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shapeless"
 }
