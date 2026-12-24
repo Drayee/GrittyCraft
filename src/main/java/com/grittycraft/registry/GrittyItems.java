@@ -8,6 +8,8 @@ import com.grittycraft.tool.HandleItem;
 import com.grittycraft.tool.HandleType;
 import com.grittycraft.tool.Handles;
 import com.grittycraft.tool.ModularAxeItem;
+import com.grittycraft.tool.ModularHoeItem;
+import com.grittycraft.tool.ModularPickaxeItem;
 import com.grittycraft.tool.ModularShovelItem;
 import com.grittycraft.tool.ModularSwordItem;
 import com.grittycraft.tool.ModularToolStats;
@@ -43,6 +45,8 @@ public final class GrittyItems {
 
     public static final RegistryObject<Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new BladeItem(ToolType.AXE, new Item.Properties()));
     public static final RegistryObject<Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new BladeItem(ToolType.SHOVEL, new Item.Properties()));
+    public static final RegistryObject<Item> PICKAXE_BLADE = ITEMS.register("pickaxe_blade", () -> new BladeItem(ToolType.PICKAXE, new Item.Properties()));
+    public static final RegistryObject<Item> HOE_BLADE = ITEMS.register("hoe_blade", () -> new BladeItem(ToolType.HOE, new Item.Properties()));
     public static final RegistryObject<Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new BladeItem(ToolType.SPEAR, new Item.Properties()));
     public static final RegistryObject<Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new BladeItem(ToolType.DAGGER, new Item.Properties()));
 
@@ -87,6 +91,26 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
+    public static final RegistryObject<Item> MODULAR_PICKAXE = ITEMS.register(
+            "modular_pickaxe",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.PICKAXE, ToolPartsComponent.DEFAULT);
+                return new ModularPickaxeItem(ToolType.PICKAXE, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
+    public static final RegistryObject<Item> MODULAR_HOE = ITEMS.register(
+            "modular_hoe",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.HOE, ToolPartsComponent.DEFAULT);
+                return new ModularHoeItem(ToolType.HOE, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
     public static final RegistryObject<Item> MODULAR_SPEAR = ITEMS.register(
             "modular_spear",
             () -> {
@@ -111,6 +135,8 @@ public final class GrittyItems {
     static {
         Blades.registerBladeItem(ToolType.AXE, AXE_BLADE);
         Blades.registerBladeItem(ToolType.SHOVEL, SHOVEL_BLADE);
+        Blades.registerBladeItem(ToolType.PICKAXE, PICKAXE_BLADE);
+        Blades.registerBladeItem(ToolType.HOE, HOE_BLADE);
         Blades.registerBladeItem(ToolType.SPEAR, SPEAR_BLADE);
         Blades.registerBladeItem(ToolType.DAGGER, DAGGER_BLADE);
         Handles.registerHandleItem(HandleType.BRANCH, BRANCH);

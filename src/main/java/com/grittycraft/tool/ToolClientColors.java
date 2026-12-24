@@ -20,6 +20,8 @@ public final class ToolClientColors {
                 },
                 GrittyItems.MODULAR_AXE.get(),
                 GrittyItems.MODULAR_SHOVEL.get(),
+                GrittyItems.MODULAR_PICKAXE.get(),
+                GrittyItems.MODULAR_HOE.get(),
                 GrittyItems.MODULAR_SPEAR.get(),
                 GrittyItems.MODULAR_DAGGER.get()
         );

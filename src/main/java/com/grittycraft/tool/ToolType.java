@@ -7,6 +7,8 @@ import net.minecraft.world.level.block.Block;
 public enum ToolType {
     AXE("axe", 6.0F, -3.2F, BlockTags.MINEABLE_WITH_AXE, false),
     SHOVEL("shovel", 2.5F, -3.0F, BlockTags.MINEABLE_WITH_SHOVEL, false),
+    PICKAXE("pickaxe", 1.0F, -2.8F, BlockTags.MINEABLE_WITH_PICKAXE, false),
+    HOE("hoe", 0.0F, -3.0F, BlockTags.MINEABLE_WITH_HOE, false),
     SPEAR("spear", 4.0F, -2.6F, null, true),
     DAGGER("dagger", 2.0F, -1.8F, null, true);
 

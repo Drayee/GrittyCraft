@@ -73,6 +73,8 @@ public final class GrittyCreativeTabs {
                     .displayItems((params, out) -> {
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_AXE.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_SHOVEL.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_PICKAXE.get(), ToolPartsComponent.DEFAULT));
+                        out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_HOE.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_SPEAR.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_DAGGER.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ProcessingCatalog.HAND_SIEVE.get());

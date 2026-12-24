@@ -22,6 +22,8 @@ public class GrindMenu extends AbstractContainerMenu {
     public static final List<Supplier<Item>> BLADES = List.of(
             GrittyItems.AXE_BLADE,
             GrittyItems.SHOVEL_BLADE,
+            GrittyItems.PICKAXE_BLADE,
+            GrittyItems.HOE_BLADE,
             GrittyItems.SPEAR_BLADE,
             GrittyItems.DAGGER_BLADE
     );

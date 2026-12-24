@@ -1,0 +1,28 @@
+{
+  "type": "grittycraft:workbench",
+  "pattern": [
+    "B",
+    "S"
+  ],
+  "key": {
+    "B": {
+      "item": "grittycraft:hoe_blade"
+    },
+    "S": {
+      "item": "grittycraft:branch"
+    }
+  },
+  "result": {
+    "id": "grittycraft:modular_hoe",
+    "count": 1
+  },
+  "time": 100,
+  "extras": [
+    {
+      "ingredient": {
+        "item": "grittycraft:grass_rope"
+      },
+      "count": 1
+    }
+  ]
+}
