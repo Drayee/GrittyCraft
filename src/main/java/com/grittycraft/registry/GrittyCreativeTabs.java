@@ -6,7 +6,14 @@ import com.grittycraft.processing.CraftingToolCatalog;
 import com.grittycraft.processing.ProcessingCatalog;
 import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolItem;
+import com.grittycraft.tool.Blades;
+import com.grittycraft.tool.HandleType;
+import com.grittycraft.tool.Handles;
+import com.grittycraft.tool.ToolMaterial;
+import com.grittycraft.tool.ToolMaterials;
+import com.grittycraft.tool.ToolPartType;
 import com.grittycraft.tool.ToolPartsComponent;
+import com.grittycraft.tool.ToolType;
 import com.grittycraft.workbench.WorkbenchCatalog;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -70,10 +77,20 @@ public final class GrittyCreativeTabs {
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_DAGGER.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ProcessingCatalog.HAND_SIEVE.get());
                         CraftingToolCatalog.TOOLS.values().forEach(item -> out.accept(item.get()));
-                        out.accept(GrittyItems.AXE_BLADE.get());
-                        out.accept(GrittyItems.SHOVEL_BLADE.get());
-                        out.accept(GrittyItems.SPEAR_BLADE.get());
-                        out.accept(GrittyItems.DAGGER_BLADE.get());
+                        // Every material variant of every blade and handle part, following the Tinkers part design
+                        // (one item per part type, material stored in a data component).
+                        for (ToolMaterial material : ToolMaterials.all()) {
+                            if (material.supports(ToolPartType.HEAD)) {
+                                for (ToolType type : ToolType.values()) {
+                                    out.accept(Blades.create(type, material));
+                                }
+                            }
+                            if (material.supports(ToolPartType.HANDLE)) {
+                                for (HandleType type : HandleType.values()) {
+                                    out.accept(Handles.create(type, material));
+                                }
+                            }
+                        }
                     })
                     .build()
     );
@@ -87,8 +104,6 @@ public final class GrittyCreativeTabs {
                         out.accept(GrittyItems.GRASS_FIBER.get());
                         out.accept(GrittyItems.GRASS_ROPE.get());
                         out.accept(GrittyItems.VINE_ROPE.get());
-                        out.accept(GrittyItems.BRANCH.get());
-                        out.accept(GrittyItems.SOFT_BRANCH.get());
                         out.accept(GrittyItems.TREE_RESIN.get());
                         out.accept(GrittyItems.BLOOD_GLUE.get());
                         out.accept(GrittyItems.GLUE.get());
