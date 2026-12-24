@@ -458,7 +458,7 @@
   "item.grittycraft.byproduct.neodymium": "钕（副产物）",
   "byproduct.grittycraft.neodymium.source": "铝土矿（bauxite）伴生稀土",
   "jei.grittycraft.workbench.title": "工作台合成",
-  "jei.grittycraft.workbench.time": "合成时间：%s 秒",
+  "jei.grittycraft.workbench.time": "%s 秒",
   "jei.grittycraft.workbench.tool": "需要工具：%s",
   "jei.grittycraft.workbench.hunger": "饱食度消耗：%s",
   "jei.grittycraft.workbench.tier": "工作台等级：%s",

@@ -29,36 +29,46 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * JEI category for the GrittyCraft workbench recipes. Shows the 3x3 pattern, the required tool
- * (if any), auxiliary extras, the result and the recipe metadata (time / tool / hunger / tier).
+ * JEI category for the GrittyCraft workbench recipes.
+ * Layout: auxiliary materials on the left of the 3x3 grid, the animated progress arrow in the
+ * middle (crafting time below it), the result centered on the middle grid row with the required
+ * tool slot to its right, and the hunger cost (food icon + count) in the top-right corner.
  */
 public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftingRecipe> {
     public static final RecipeType<WorkbenchCraftingRecipe> RECIPE_TYPE =
             RecipeType.create(GrittyCraft.MODID, "workbench", WorkbenchCraftingRecipe.class);
 
-    private static final int WIDTH = 176;
-    private static final int HEIGHT = 148;
+    private static final ResourceLocation FOOD_ICON =
+            ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/sprites/hud/food_full.png");
 
-    private static final int GRID_X = 20;
+    private static final int WIDTH = 176;
+    private static final int HEIGHT = 78;
+
+    private static final int GRID_X = 34;
     private static final int GRID_Y = 18;
     private static final int SLOT = 18;
-    private static final int ARROW_X = 82;
+
+    private static final int EXTRA_X = 10;
+    private static final int EXTRA_Y = 18;
+
+    private static final int ARROW_X = 96;
     private static final int ARROW_Y = 38;
-    private static final int OUT_X = 112;
-    private static final int OUT_Y = 28;
-    private static final int TOOL_X = 140;
-    private static final int TOOL_Y = 28;
-    private static final int EXTRA_X = 20;
-    private static final int EXTRA_Y = 84;
-    private static final int INFO_X = 20;
-    private static final int INFO_Y = 108;
+    private static final int OUT_X = 126;
+    private static final int OUT_Y = 36;
+    private static final int TOOL_X = 150;
+    private static final int TOOL_Y = 36;
+
+    private static final int HUNGER_X = WIDTH - 30;
+    private static final int HUNGER_Y = 4;
 
     private final IDrawable background;
     private final IDrawable icon;
+    private final IDrawable foodIcon;
 
     public WorkbenchRecipeCategory(IGuiHelper guiHelper) {
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
         this.icon = guiHelper.createDrawableItemLike(GrittyItems.DIRT_WORKBENCH.get());
+        this.foodIcon = guiHelper.createDrawable(FOOD_ICON, 0, 0, 9, 9);
     }
 
     @Override
@@ -112,18 +122,28 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
             }
         }
 
+        // Required tool: matched by item tag, placed to the right of the result
         if (recipe.toolTagId().isPresent()) {
-            TagKey<Item> tag = TagKey.create(Registries.ITEM, recipe.toolTagId().get());
+            ResourceLocation tagId = recipe.toolTagId().get();
+            TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
             builder.addSlot(RecipeIngredientRole.INPUT, TOOL_X, TOOL_Y)
                     .addIngredients(Ingredient.of(tag))
-                    .setStandardSlotBackground();
+                    .setStandardSlotBackground()
+                    .addRichTooltipCallback((slotView, tooltip) -> tooltip.add(Component.literal("#" + tagId)));
         }
 
+        // Auxiliary materials: left column beside the 3x3 grid
         List<WorkbenchExtra> extras = recipe.extras();
         for (int i = 0; i < extras.size(); i++) {
-            builder.addSlot(RecipeIngredientRole.INPUT, EXTRA_X + i * SLOT, EXTRA_Y)
-                    .addIngredients(extras.get(i).ingredient())
+            WorkbenchExtra extra = extras.get(i);
+            IRecipeSlotBuilder slot = builder.addSlot(RecipeIngredientRole.INPUT,
+                            EXTRA_X, EXTRA_Y + i * SLOT)
+                    .addIngredients(extra.ingredient())
                     .setStandardSlotBackground();
+            if (extra.count() > 1) {
+                slot.addRichTooltipCallback((slotView, tooltip) ->
+                        tooltip.add(Component.translatable("jei.grittycraft.workbench.extra", extra.count())));
+            }
         }
 
         Minecraft minecraft = Minecraft.getInstance();
@@ -135,32 +155,14 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, WorkbenchCraftingRecipe recipe, IFocusGroup focuses) {
-        builder.addRecipeArrow().setPosition(ARROW_X, ARROW_Y);
-        int y = INFO_Y;
-        int width = WIDTH - INFO_X - 4;
+        builder.addAnimatedRecipeArrow(recipe.time()).setPosition(ARROW_X, ARROW_Y);
+        int timeY = ARROW_Y + 17;
         builder.addText(Component.translatable("jei.grittycraft.workbench.time",
-                String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), INFO_X, y, width, 10);
-        y += 10;
-        if (recipe.toolTagId().isPresent()) {
-            String path = recipe.toolTagId().get().getPath();
-            String toolName = path.substring(path.lastIndexOf('/') + 1);
-            builder.addText(Component.translatable("jei.grittycraft.workbench.tool",
-                    Component.translatable("tag.grittycraft.tools." + toolName)), INFO_X, y, width, 10);
-            y += 10;
-        }
+                String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), ARROW_X, timeY, 40, 9);
+
         if (recipe.hunger() > 0) {
-            builder.addText(Component.translatable("jei.grittycraft.workbench.hunger", recipe.hunger()),
-                    INFO_X, y, width, 10);
-            y += 10;
-        }
-        builder.addText(Component.translatable("jei.grittycraft.workbench.tier", recipe.tier()), INFO_X, y, width, 10);
-        y += 10;
-        for (WorkbenchExtra extra : recipe.extras()) {
-            if (extra.count() > 1) {
-                builder.addText(Component.translatable("jei.grittycraft.workbench.extra", extra.count()),
-                        INFO_X, y, width, 10);
-                y += 10;
-            }
+            builder.addDrawable(this.foodIcon).setPosition(HUNGER_X, HUNGER_Y);
+            builder.addText(Component.literal("×" + recipe.hunger()), HUNGER_X + 11, HUNGER_Y, 20, 9);
         }
     }
 }

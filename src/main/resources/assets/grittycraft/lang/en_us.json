@@ -458,7 +458,7 @@
   "item.grittycraft.byproduct.neodymium": "Neodymium (Byproduct)",
   "byproduct.grittycraft.neodymium.source": "rare-earth byproduct of bauxite",
   "jei.grittycraft.workbench.title": "Workbench Crafting",
-  "jei.grittycraft.workbench.time": "Time: %s s",
+  "jei.grittycraft.workbench.time": "%s s",
   "jei.grittycraft.workbench.tool": "Tool: %s",
   "jei.grittycraft.workbench.hunger": "Hunger cost: %s",
   "jei.grittycraft.workbench.tier": "Workbench tier: %s",
