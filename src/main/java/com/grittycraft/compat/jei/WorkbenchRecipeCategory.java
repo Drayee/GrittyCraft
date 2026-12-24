@@ -7,8 +7,8 @@ import com.grittycraft.recipe.WorkbenchShapedRecipe;
 import com.grittycraft.recipe.WorkbenchShapelessRecipe;
 import com.grittycraft.registry.GrittyItems;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -83,6 +83,14 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WorkbenchCraftingRecipe recipe, IFocusGroup focuses) {
+        // Always draw a full 3x3 grid (empty cells still show their slot background)
+        IRecipeSlotBuilder[] grid = new IRecipeSlotBuilder[9];
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                grid[row * 3 + col] = builder.addSlot(RecipeIngredientRole.INPUT,
+                        GRID_X + col * SLOT, GRID_Y + row * SLOT).setStandardSlotBackground();
+            }
+        }
         if (recipe instanceof WorkbenchShapedRecipe shaped) {
             int width = shaped.getWidth();
             int height = shaped.getHeight();
@@ -91,20 +99,16 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
                 for (int col = 0; col < width; col++) {
                     Ingredient ingredient = ingredients.get(col + row * width);
                     if (!ingredient.isEmpty()) {
-                        builder.addSlot(RecipeIngredientRole.INPUT, GRID_X + col * SLOT, GRID_Y + row * SLOT)
-                                .addIngredients(ingredient)
-                                .setStandardSlotBackground();
+                        grid[row * 3 + col].addIngredients(ingredient);
                     }
                 }
             }
         } else if (recipe instanceof WorkbenchShapelessRecipe shapeless) {
             NonNullList<Ingredient> ingredients = shapeless.ingredientsList();
-            for (int i = 0; i < ingredients.size(); i++) {
-                int col = i % 3;
-                int row = i / 3;
-                builder.addSlot(RecipeIngredientRole.INPUT, GRID_X + col * SLOT, GRID_Y + row * SLOT)
-                        .addIngredients(ingredients.get(i))
-                        .setStandardSlotBackground();
+            for (int i = 0; i < ingredients.size() && i < 9; i++) {
+                if (!ingredients.get(i).isEmpty()) {
+                    grid[i].addIngredients(ingredients.get(i));
+                }
             }
         }
 
@@ -130,29 +134,31 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     }
 
     @Override
-    public void createRecipeExtras(IRecipeExtrasBuilder builder, WorkbenchCraftingRecipe recipe,
-                                   IRecipeSlotsView recipeSlotsView, IFocusGroup focuses) {
-        builder.addRecipeArrow(ARROW_X, ARROW_Y);
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, WorkbenchCraftingRecipe recipe, IFocusGroup focuses) {
+        builder.addRecipeArrow().setPosition(ARROW_X, ARROW_Y);
         int y = INFO_Y;
+        int width = WIDTH - INFO_X - 4;
         builder.addText(Component.translatable("jei.grittycraft.workbench.time",
-                String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), INFO_X, y);
+                String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), INFO_X, y, width, 10);
         y += 10;
         if (recipe.toolTagId().isPresent()) {
             String path = recipe.toolTagId().get().getPath();
             String toolName = path.substring(path.lastIndexOf('/') + 1);
             builder.addText(Component.translatable("jei.grittycraft.workbench.tool",
-                    Component.translatable("tag.grittycraft.tools." + toolName)), INFO_X, y);
+                    Component.translatable("tag.grittycraft.tools." + toolName)), INFO_X, y, width, 10);
             y += 10;
         }
         if (recipe.hunger() > 0) {
-            builder.addText(Component.translatable("jei.grittycraft.workbench.hunger", recipe.hunger()), INFO_X, y);
+            builder.addText(Component.translatable("jei.grittycraft.workbench.hunger", recipe.hunger()),
+                    INFO_X, y, width, 10);
             y += 10;
         }
-        builder.addText(Component.translatable("jei.grittycraft.workbench.tier", recipe.tier()), INFO_X, y);
+        builder.addText(Component.translatable("jei.grittycraft.workbench.tier", recipe.tier()), INFO_X, y, width, 10);
         y += 10;
         for (WorkbenchExtra extra : recipe.extras()) {
             if (extra.count() > 1) {
-                builder.addText(Component.translatable("jei.grittycraft.workbench.extra", extra.count()), INFO_X, y);
+                builder.addText(Component.translatable("jei.grittycraft.workbench.extra", extra.count()),
+                        INFO_X, y, width, 10);
                 y += 10;
             }
         }
