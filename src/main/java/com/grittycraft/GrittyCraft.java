@@ -6,9 +6,11 @@ import com.grittycraft.registry.GrittyCreativeTabs;
 import com.grittycraft.registry.GrittyItems;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.registry.GrittyRecipes;
+import com.grittycraft.material.ByproductCatalog;
 import com.grittycraft.multiblock.MultiblockCatalog;
 import com.grittycraft.processing.CraftingToolCatalog;
 import com.grittycraft.processing.ProcessingCatalog;
+import com.grittycraft.registry.AlloyCatalog;
 import com.grittycraft.station.StationCatalog;
 import com.grittycraft.tool.ModularToolData;
 import com.grittycraft.workbench.WorkbenchCatalog;
@@ -30,6 +32,8 @@ public class GrittyCraft {
         StationCatalog.init();
         ProcessingCatalog.init();
         CraftingToolCatalog.init();
+        AlloyCatalog.init();
+        ByproductCatalog.init();
         MultiblockCatalog.init();
 
         GrittyBlocks.BLOCKS.register(modEventBus);

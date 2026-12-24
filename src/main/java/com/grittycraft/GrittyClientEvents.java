@@ -1,5 +1,6 @@
 package com.grittycraft;
 
+import com.grittycraft.material.AlloyClientColors;
 import com.grittycraft.menu.GrindScreen;
 import com.grittycraft.menu.WorkbenchScreen;
 import com.grittycraft.menu.WorkbenchTheme;
@@ -31,6 +32,12 @@ public final class GrittyClientEvents {
     @SubscribeEvent
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         ToolClientColors.register(event);
+        AlloyClientColors.registerItems(event);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
+        AlloyClientColors.registerBlocks(event);
     }
 
     @SubscribeEvent

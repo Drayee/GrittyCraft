@@ -1,6 +1,7 @@
 package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
+import com.grittycraft.material.ByproductCatalog;
 import com.grittycraft.multiblock.MultiblockCatalog;
 import com.grittycraft.processing.CraftingToolCatalog;
 import com.grittycraft.processing.ProcessingCatalog;
@@ -114,6 +115,7 @@ public final class GrittyCreativeTabs {
                         out.accept(ProcessingCatalog.COPPER_MESH.get());
                         out.accept(ProcessingCatalog.IRON_MESH.get());
                         out.accept(ProcessingCatalog.ALLOY_MESH.get());
+                        ByproductCatalog.all().forEach(item -> out.accept(item.get()));
                     })
                     .build()
     );
@@ -154,6 +156,22 @@ public final class GrittyCreativeTabs {
                             if (shardItem != null) {
                                 out.accept(shardItem);
                             }
+                        }
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> ALLOYS = TABS.register(
+            "alloys",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.grittycraft.alloys"))
+                    .icon(() -> new ItemStack(AlloyCatalog.ingot("stainless_steel_304").get()))
+                    .displayItems((params, out) -> {
+                        for (AlloyCatalog.Entries entries : AlloyCatalog.all()) {
+                            out.accept(entries.ingot().get());
+                            out.accept(entries.plate().get());
+                            out.accept(entries.powder().get());
+                            out.accept(entries.blockItem().get());
                         }
                     })
                     .build()

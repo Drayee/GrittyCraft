@@ -1,6 +1,9 @@
 package com.grittycraft.tool;
 
 import com.grittycraft.GrittyCraft;
+import com.grittycraft.material.AlloyMaterial;
+import com.grittycraft.material.AlloyMaterials;
+import com.grittycraft.registry.AlloyCatalog;
 import com.grittycraft.registry.GrittyItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -105,6 +108,23 @@ public final class ToolMaterials {
             BlockTags.INCORRECT_FOR_IRON_TOOL, () -> Ingredient.EMPTY
     ));
 
+    // ---- strong alloys registered as blade materials (see AlloyMaterials for the full alloy list) ----
+    public static final ToolMaterial TIN_BRONZE = alloyMaterial(AlloyMaterials.TIN_BRONZE);
+    public static final ToolMaterial ALUMINUM_BRONZE = alloyMaterial(AlloyMaterials.ALUMINUM_BRONZE);
+    public static final ToolMaterial CAST_IRON = alloyMaterial(AlloyMaterials.CAST_IRON);
+    public static final ToolMaterial CARBON_STEEL = alloyMaterial(AlloyMaterials.CARBON_STEEL);
+    public static final ToolMaterial STAINLESS_STEEL_304 = alloyMaterial(AlloyMaterials.STAINLESS_STEEL_304);
+    public static final ToolMaterial HADFIELD_STEEL = alloyMaterial(AlloyMaterials.HADFIELD_STEEL);
+    public static final ToolMaterial HSS_M2 = alloyMaterial(AlloyMaterials.HSS_M2);
+    public static final ToolMaterial CHROMOLY_4140 = alloyMaterial(AlloyMaterials.CHROMOLY_4140);
+    public static final ToolMaterial DURALUMIN = alloyMaterial(AlloyMaterials.DURALUMIN);
+    public static final ToolMaterial AL7075 = alloyMaterial(AlloyMaterials.AL7075);
+    public static final ToolMaterial TI6AL4V = alloyMaterial(AlloyMaterials.TI6AL4V);
+    public static final ToolMaterial NICHROME = alloyMaterial(AlloyMaterials.NICHROME);
+    public static final ToolMaterial TUNGSTEN_COPPER = alloyMaterial(AlloyMaterials.TUNGSTEN_COPPER);
+    public static final ToolMaterial TUNGSTEN_CARBIDE = alloyMaterial(AlloyMaterials.TUNGSTEN_CARBIDE);
+    public static final ToolMaterial INCONEL_718 = alloyMaterial(AlloyMaterials.INCONEL_718);
+
     public static final ToolMaterial BRANCH = register(new ToolMaterial(
             BRANCH_ID,
             0xFF8A6239,
@@ -174,6 +194,18 @@ public final class ToolMaterials {
     ));
 
     private ToolMaterials() {
+    }
+
+    private static ToolMaterial alloyMaterial(AlloyMaterial alloy) {
+        return register(headMaterial(
+                alloy.id(),
+                alloy.color(),
+                alloy.durability(),
+                alloy.miningSpeed(),
+                alloy.attackDamage(),
+                alloy.incorrectBlocksForDrops(),
+                () -> Ingredient.of(AlloyCatalog.ingot(alloy.path()).get())
+        ));
     }
 
     private static ResourceLocation id(String path) {
