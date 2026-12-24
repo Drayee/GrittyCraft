@@ -17,7 +17,6 @@ public final class ToolPartItems {
     }
 
     private static final List<Map.Entry<Supplier<? extends Item>, PartMapping>> ENTRIES = List.of(
-            Map.entry(GrittyItems.BRANCH, new PartMapping(ToolPartType.HANDLE, ToolMaterials.BRANCH_ID)),
             Map.entry(GrittyItems.GRASS_ROPE, new PartMapping(ToolPartType.BINDING, ToolMaterials.GRASS_ROPE_ID))
     );
 
@@ -28,9 +27,12 @@ public final class ToolPartItems {
         if (stack.isEmpty()) {
             return null;
         }
-        // Blades carry their material in the stack data component (see Blades).
+        // Blades and handles carry their material in the stack data component (see Blades / Handles).
         if (partType == ToolPartType.HEAD && Blades.isBlade(stack)) {
             return Blades.getMaterialId(stack);
+        }
+        if (partType == ToolPartType.HANDLE && Handles.isHandle(stack)) {
+            return Handles.getMaterialId(stack);
         }
         Item item = stack.getItem();
         for (Map.Entry<Supplier<? extends Item>, PartMapping> entry : ENTRIES) {

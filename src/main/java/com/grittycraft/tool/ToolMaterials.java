@@ -4,18 +4,22 @@ import com.grittycraft.GrittyCraft;
 import com.grittycraft.registry.GrittyItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
- * Code-registered tool materials. Any material supporting {@link ToolPartType#HEAD} can be used
- * for blades (see {@link Blades}) and therefore for modular tools.
+ * Code-registered tool materials. A material supporting {@link ToolPartType#HEAD} can be used for
+ * blades (see {@link Blades}), and a material supporting {@link ToolPartType#HANDLE} can be used
+ * for handles (see {@link Handles}).
  */
 public final class ToolMaterials {
     private static final Map<ResourceLocation, ToolMaterial> MATERIALS = new LinkedHashMap<>();
@@ -33,6 +37,18 @@ public final class ToolMaterials {
     public static final ResourceLocation GOLD_ID = id("gold");
     public static final ResourceLocation LEAD_ID = id("lead");
     public static final ResourceLocation NICKEL_ID = id("nickel");
+    public static final ResourceLocation SOFT_BRANCH_ID = id("soft_branch");
+    public static final ResourceLocation OAK_ID = id("oak");
+    public static final ResourceLocation SPRUCE_ID = id("spruce");
+    public static final ResourceLocation BIRCH_ID = id("birch");
+    public static final ResourceLocation JUNGLE_ID = id("jungle");
+    public static final ResourceLocation ACACIA_ID = id("acacia");
+    public static final ResourceLocation DARK_OAK_ID = id("dark_oak");
+    public static final ResourceLocation MANGROVE_ID = id("mangrove");
+    public static final ResourceLocation CHERRY_ID = id("cherry");
+    public static final ResourceLocation BAMBOO_ID = id("bamboo");
+    public static final ResourceLocation CRIMSON_ID = id("crimson");
+    public static final ResourceLocation WARPED_ID = id("warped");
 
     public static final ToolMaterial FLINT = register(headMaterial(
             FLINT_ID, 0xFF5A5F66, 160, 4.5F, 1.5F,
@@ -104,6 +120,44 @@ public final class ToolMaterials {
             () -> Ingredient.of(GrittyItems.BRANCH.get())
     ));
 
+    public static final ToolMaterial SOFT_BRANCH = register(handleMaterial(
+            SOFT_BRANCH_ID, 0xFF9C8B5A, 0.95F, 1.0F, 0.1F,
+            () -> Ingredient.of(GrittyItems.SOFT_BRANCH.get())
+    ));
+
+    public static final ToolMaterial OAK = register(handleMaterial(
+            OAK_ID, 0xFFB8945F, 1.0F, 1.0F, 0.0F, () -> Ingredient.of(Items.OAK_PLANKS)));
+
+    public static final ToolMaterial SPRUCE = register(handleMaterial(
+            SPRUCE_ID, 0xFF6F5337, 1.05F, 1.0F, 0.0F, () -> Ingredient.of(Items.SPRUCE_PLANKS)));
+
+    public static final ToolMaterial BIRCH = register(handleMaterial(
+            BIRCH_ID, 0xFFD8C99A, 1.0F, 1.05F, 0.0F, () -> Ingredient.of(Items.BIRCH_PLANKS)));
+
+    public static final ToolMaterial JUNGLE = register(handleMaterial(
+            JUNGLE_ID, 0xFF9C6B3E, 1.0F, 1.0F, 0.1F, () -> Ingredient.of(Items.JUNGLE_PLANKS)));
+
+    public static final ToolMaterial ACACIA = register(handleMaterial(
+            ACACIA_ID, 0xFFBA6337, 0.95F, 1.05F, 0.1F, () -> Ingredient.of(Items.ACACIA_PLANKS)));
+
+    public static final ToolMaterial DARK_OAK = register(handleMaterial(
+            DARK_OAK_ID, 0xFF4A3520, 1.1F, 0.98F, -0.05F, () -> Ingredient.of(Items.DARK_OAK_PLANKS)));
+
+    public static final ToolMaterial MANGROVE = register(handleMaterial(
+            MANGROVE_ID, 0xFF7A4B3A, 1.0F, 1.02F, 0.0F, () -> Ingredient.of(Items.MANGROVE_PLANKS)));
+
+    public static final ToolMaterial CHERRY = register(handleMaterial(
+            CHERRY_ID, 0xFFD9A0A8, 0.98F, 1.02F, 0.08F, () -> Ingredient.of(Items.CHERRY_PLANKS)));
+
+    public static final ToolMaterial BAMBOO = register(handleMaterial(
+            BAMBOO_ID, 0xFFB5C05A, 0.9F, 1.08F, 0.12F, () -> Ingredient.of(Items.BAMBOO_PLANKS)));
+
+    public static final ToolMaterial CRIMSON = register(handleMaterial(
+            CRIMSON_ID, 0xFF8A3A5A, 1.05F, 1.0F, 0.0F, () -> Ingredient.of(Items.CRIMSON_PLANKS)));
+
+    public static final ToolMaterial WARPED = register(handleMaterial(
+            WARPED_ID, 0xFF2E7A6B, 1.05F, 1.0F, 0.0F, () -> Ingredient.of(Items.WARPED_PLANKS)));
+
     public static final ToolMaterial GRASS_ROPE = register(new ToolMaterial(
             GRASS_ROPE_ID,
             0xFF8B9B4E,
@@ -127,8 +181,8 @@ public final class ToolMaterials {
     }
 
     private static ToolMaterial headMaterial(ResourceLocation id, int color, int durability, float miningSpeed,
-                                             float attackDamage, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> incorrect,
-                                             java.util.function.Supplier<Ingredient> repair) {
+                                             float attackDamage, TagKey<Block> incorrect,
+                                             Supplier<Ingredient> repair) {
         return new ToolMaterial(
                 id,
                 color,
@@ -141,6 +195,25 @@ public final class ToolMaterials {
                 attackDamage,
                 0.0F,
                 incorrect,
+                repair
+        );
+    }
+
+    private static ToolMaterial handleMaterial(ResourceLocation id, int color, float durabilityMultiplier,
+                                               float speedMultiplier, float attackSpeedBonus,
+                                               Supplier<Ingredient> repair) {
+        return new ToolMaterial(
+                id,
+                color,
+                Set.of(ToolPartType.HANDLE),
+                0,
+                durabilityMultiplier,
+                0,
+                0.0F,
+                speedMultiplier,
+                0.0F,
+                attackSpeedBonus,
+                null,
                 repair
         );
     }

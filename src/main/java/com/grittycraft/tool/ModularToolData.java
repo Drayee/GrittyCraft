@@ -32,6 +32,17 @@ public final class ModularToolData {
                             .build()
             );
 
+    /** Material id of a handle item stack (see {@link Handles}); absent means branch. */
+    public static final RegistryObject<DataComponentType<ResourceLocation>> HANDLE_MATERIAL =
+            DATA_COMPONENTS.register(
+                    "handle_material",
+                    () -> DataComponentType.<ResourceLocation>builder()
+                            .persistent(ResourceLocation.CODEC)
+                            .networkSynchronized(ResourceLocation.STREAM_CODEC)
+                            .cacheEncoding()
+                            .build()
+            );
+
     private ModularToolData() {
     }
 }

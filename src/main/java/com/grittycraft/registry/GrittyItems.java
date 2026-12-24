@@ -4,6 +4,9 @@ import com.grittycraft.GrittyCraft;
 import com.grittycraft.item.GrittyTiers;
 import com.grittycraft.tool.BladeItem;
 import com.grittycraft.tool.Blades;
+import com.grittycraft.tool.HandleItem;
+import com.grittycraft.tool.HandleType;
+import com.grittycraft.tool.Handles;
 import com.grittycraft.tool.ModularAxeItem;
 import com.grittycraft.tool.ModularShovelItem;
 import com.grittycraft.tool.ModularSwordItem;
@@ -32,8 +35,8 @@ public final class GrittyItems {
     public static final RegistryObject<Item> GRASS_FIBER = ITEMS.register("grass_fiber", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GRASS_ROPE = ITEMS.register("grass_rope", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> VINE_ROPE = ITEMS.register("vine_rope", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> BRANCH = ITEMS.register("branch", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BRANCH = ITEMS.register("branch", () -> new HandleItem(HandleType.BRANCH, new Item.Properties()));
+    public static final RegistryObject<Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new HandleItem(HandleType.SOFT, new Item.Properties()));
     public static final RegistryObject<Item> TREE_RESIN = ITEMS.register("tree_resin", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
@@ -110,6 +113,8 @@ public final class GrittyItems {
         Blades.registerBladeItem(ToolType.SHOVEL, SHOVEL_BLADE);
         Blades.registerBladeItem(ToolType.SPEAR, SPEAR_BLADE);
         Blades.registerBladeItem(ToolType.DAGGER, DAGGER_BLADE);
+        Handles.registerHandleItem(HandleType.BRANCH, BRANCH);
+        Handles.registerHandleItem(HandleType.SOFT, SOFT_BRANCH);
     }
 
     private GrittyItems() {

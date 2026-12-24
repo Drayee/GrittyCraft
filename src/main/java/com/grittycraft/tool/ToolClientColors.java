@@ -30,5 +30,10 @@ public final class ToolClientColors {
                 GrittyItems.SPEAR_BLADE.get(),
                 GrittyItems.DAGGER_BLADE.get()
         );
+        event.register(
+                (stack, tintIndex) -> Handles.getMaterial(stack).color(),
+                GrittyItems.BRANCH.get(),
+                GrittyItems.SOFT_BRANCH.get()
+        );
     }
 }
