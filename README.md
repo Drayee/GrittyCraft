@@ -1,6 +1,6 @@
 # GrittyCraft
 
-一个面向 **Minecraft Forge 1.21.1** 的硬核生存模组，用更真实、更复杂的制作流程替代原版的一键合成。
+一个面向 **Minecraft NeoForge 1.21.1** 的硬核生存模组，用更真实、更复杂的制作流程替代原版的一键合成。
 
 ## 特性
 
@@ -17,7 +17,7 @@
 ## 环境要求
 
 - Minecraft **1.21.1**
-- Forge **52.1.x**
+- NeoForge **21.1.x**（开发基线 21.1.268）
 - Java **21**
 
 ## 构建
@@ -54,4 +54,4 @@ src/main/resources/
 ## 说明
 
 - 当前版本：`0.1.0-SNAPSHOT`（开发中）
-- 基于 Forge MDK 构建
+- 基于 NeoForge ModDevGradle 构建

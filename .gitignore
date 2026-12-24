@@ -31,3 +31,6 @@ forge*changelog.txt
 
 # Third-party runtime jars for dev runs (JEI, MezzConfig, JEI API)
 libs/
+
+# Downloaded reference mod jars (compat research)
+compat-mods/

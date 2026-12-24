@@ -1,7 +1,7 @@
 # GrittyCraft 开发规划
 
 > 目标：面向生存模式，做一条更真实、更复杂的玩法路线。
-> 版本基线：Minecraft 1.21.1 / Forge 52.1.22 / Java 21。
+> 版本基线：Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21。
 
 ## 设计原则
 
@@ -61,4 +61,4 @@
 - 方块：`dirt_workbench`（`DirtWorkbenchBlock` + `DirtWorkbenchBlockEntity`），`ContainerData` 同步进度。
 - 界面：`WorkbenchScreen`（3×3 + 附加格 + 配方列表 + 进度条 + 开始/取消）、`GrindScreen`（选刃）。
 - 事件：创造栏移除、掉落表取消、放置/交互拦截、方块破坏掉落物、玩家 tick 推进打磨计时。
-- 构建：Forge 1.21.1，Gradle 9.4.1；项目内 `.gradle-home` 与 `.mcdata` 分别存放 Gradle 缓存与 MC 资源（均在 `.gitignore` 中）。
+- 构建：NeoForge 21.1.268 / ModDevGradle 2.0.151，Gradle 9.4.1；项目内 `.gradle-home` 与 `.mcdata` 分别存放 Gradle 缓存与 MC 资源（均在 `.gitignore` 中）。
