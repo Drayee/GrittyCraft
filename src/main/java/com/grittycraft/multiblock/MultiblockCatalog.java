@@ -49,6 +49,18 @@ public final class MultiblockCatalog {
     public static final RegistryObject<Block> TUYERE_PORT = reg("tuyere_port", MapColor.COLOR_GRAY, SoundType.METAL, 4.0F, false);
     public static final RegistryObject<Block> FIRE_EMBER = reg("fire_ember", MapColor.COLOR_ORANGE, SoundType.STONE, 2.5F, false);
 
+    // --- Invisible proxy shell used when a multiblock is formed in A2 mode (not in creative tab) ---
+    public static final RegistryObject<Block> MULTIBLOCK_SHELL = GrittyBlocks.BLOCKS.register(
+            "multiblock_shell",
+            () -> new MultiblockShellBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.NONE)
+                            .sound(SoundType.STONE)
+                            .strength(3.5F, 6.0F)
+                            .noOcclusion()
+            )
+    );
+
     private MultiblockCatalog() {
     }
 

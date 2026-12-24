@@ -3,10 +3,13 @@ package com.grittycraft;
 import com.grittycraft.menu.GrindScreen;
 import com.grittycraft.menu.WorkbenchScreen;
 import com.grittycraft.menu.WorkbenchTheme;
+import com.grittycraft.multiblock.MultiblockRenderer;
+import com.grittycraft.registry.GrittyBlockEntities;
 import com.grittycraft.registry.GrittyMenus;
 import com.grittycraft.tool.ToolClientColors;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -28,5 +31,13 @@ public final class GrittyClientEvents {
     @SubscribeEvent
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         ToolClientColors.register(event);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+                GrittyBlockEntities.MULTIBLOCK_CONTROLLER.get(),
+                MultiblockRenderer::new
+        );
     }
 }

@@ -44,10 +44,10 @@ public final class MultiblockCommands {
                                             .above(1);
                                     pattern.place(level, controllerPos, controllerFacing);
                                     if (level.getBlockEntity(controllerPos) instanceof MultiblockControllerBlockEntity controller) {
-                                        controller.revalidate(player);
+                                        controller.reportStatus(player);
                                     }
                                     source.sendSuccess(
-                                            () -> Component.literal("已生成真实多方块：" + id + " (" + pattern.dimensionsLabel() + ")"),
+                                            () -> Component.literal("已生成多方块：" + id + " (" + pattern.dimensionsLabel() + ")，请手持活动扳手右键控制器成型为 A2 整体建筑"),
                                             true
                                     );
                                     return 1;

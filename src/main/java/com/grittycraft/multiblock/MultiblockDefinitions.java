@@ -54,25 +54,25 @@ public final class MultiblockDefinitions {
     public static final MultiblockPattern BLAST_FURNACE = register(new MultiblockPattern(
             "blast_furnace",
             new String[][]{
-                    { // y = 0 (hearth base)
+                    { // y = 0 (hearth base: front tap hole, side tuyeres, ember bed)
                             "RTR",
-                            "RFR",
-                            "RHR"
-                    },
-                    { // y = 1 (controller + hatches)
-                            "ICO",
-                            "RFR",
+                            "HFH",
                             "RRR"
                     },
-                    { // y = 2 (stack)
+                    { // y = 1 (layer 2: controller at front center, hollow core)
+                            "RCR",
+                            "R R",
+                            "RRR"
+                    },
+                    { // y = 2 (stack: hollow core)
                             "RRR",
                             "R R",
                             "RRR"
                     },
-                    { // y = 3 (crown vent)
-                            "SRS",
-                            "RGR",
-                            "SRS"
+                    { // y = 3 (crown: hollow center 1-block vent hole)
+                            "RRR",
+                            "R R",
+                            "RRR"
                     }
             },
             'C',
@@ -81,22 +81,14 @@ public final class MultiblockDefinitions {
                     'R', MultiblockCatalog.REFRACTORY_BRICK.get(),
                     'T', MultiblockCatalog.TAP_HOLE.get(),
                     'H', MultiblockCatalog.TUYERE_PORT.get(),
-                    'I', MultiblockCatalog.ITEM_INPUT_HATCH.get(),
-                    'O', MultiblockCatalog.ITEM_OUTPUT_HATCH.get(),
-                    'S', MultiblockCatalog.IRON_STRAP.get(),
-                    'F', MultiblockCatalog.FIRE_EMBER.get(),
-                    'G', MultiblockCatalog.IRON_GRATE.get()
+                    'F', MultiblockCatalog.FIRE_EMBER.get()
             ),
             Map.of(
-                    'C', "高温高炉控制器",
-                    'R', "耐火砖块",
-                    'T', "出铁口",
-                    'H', "风口",
-                    'I', "物品输入仓",
-                    'O', "物品输出仓",
-                    'S', "铁箍加固块",
-                    'F', "余烬火床",
-                    'G', "铁格栅"
+                    'C', "高炉控制器",
+                    'R', "高岭土耐火砖",
+                    'T', "出铁/出渣口",
+                    'H', "鼓风口",
+                    'F', "余烬火床"
             )
     ));
 
@@ -104,60 +96,54 @@ public final class MultiblockDefinitions {
     public static final MultiblockPattern ADV_BLAST_FURNACE = register(new MultiblockPattern(
             "adv_blast_furnace",
             new String[][]{
-                    { // y = 0 (stainless base)
+                    { // y = 0 (stainless pillars, front tap hole, back HV power port)
                             "STS",
                             "AFA",
                             "SPS"
                     },
-                    { // y = 1 (controller + hatches + HV port)
-                            "ICO",
-                            "PFP",
-                            "ASA"
+                    { // y = 1 (layer 2: controller front, I/O hatches on sides, HV power port back)
+                            "SCS",
+                            "I O",
+                            "APA"
                     },
-                    { // y = 2 (lower refractory core)
-                            "AAA",
+                    { // y = 2 (lower refractory core with stainless corner pillars)
+                            "SAS",
                             "A A",
-                            "AAA"
+                            "SAS"
                     },
-                    { // y = 3 (upper frame + copper piping)
-                            "DBD",
-                            "D D",
-                            "DBD"
+                    { // y = 3 (upper refractory core with stainless corner pillars)
+                            "SAS",
+                            "A A",
+                            "SAS"
                     },
-                    { // y = 4 (electrode crown)
+                    { // y = 4 (electrode crown: 3 graphite electrode mounts + center vent)
                             "SES",
-                            "EGE",
-                            "SES"
+                            "E E",
+                            "SAS"
                     }
             },
             'C',
-            Map.ofEntries(
-                    Map.entry('C', MultiblockCatalog.ADVANCED_BLAST_FURNACE_CONTROLLER.get()),
-                    Map.entry('S', MultiblockCatalog.STAINLESS_CASING.get()),
-                    Map.entry('A', MultiblockCatalog.ADVANCED_REFRACTORY_LINING.get()),
-                    Map.entry('D', MultiblockCatalog.DARK_FRAME.get()),
-                    Map.entry('B', MultiblockCatalog.COPPER_PIPE.get()),
-                    Map.entry('E', MultiblockCatalog.GRAPHITE_ELECTRODE_MOUNT.get()),
-                    Map.entry('P', MultiblockCatalog.HV_POWER_PORT.get()),
-                    Map.entry('I', MultiblockCatalog.ITEM_INPUT_HATCH.get()),
-                    Map.entry('O', MultiblockCatalog.ITEM_OUTPUT_HATCH.get()),
-                    Map.entry('T', MultiblockCatalog.TAP_HOLE.get()),
-                    Map.entry('F', MultiblockCatalog.FIRE_EMBER.get()),
-                    Map.entry('G', MultiblockCatalog.IRON_GRATE.get())
+            Map.of(
+                    'C', MultiblockCatalog.ADVANCED_BLAST_FURNACE_CONTROLLER.get(),
+                    'S', MultiblockCatalog.STAINLESS_CASING.get(),
+                    'A', MultiblockCatalog.ADVANCED_REFRACTORY_LINING.get(),
+                    'E', MultiblockCatalog.GRAPHITE_ELECTRODE_MOUNT.get(),
+                    'P', MultiblockCatalog.HV_POWER_PORT.get(),
+                    'I', MultiblockCatalog.ITEM_INPUT_HATCH.get(),
+                    'O', MultiblockCatalog.ITEM_OUTPUT_HATCH.get(),
+                    'T', MultiblockCatalog.TAP_HOLE.get(),
+                    'F', MultiblockCatalog.FIRE_EMBER.get()
             ),
-            Map.ofEntries(
-                    Map.entry('C', "高级高炉控制器"),
-                    Map.entry('S', "不锈钢外壳"),
-                    Map.entry('A', "高级耐火内衬"),
-                    Map.entry('D', "深色框架"),
-                    Map.entry('B', "铜管"),
-                    Map.entry('E', "石墨电极座"),
-                    Map.entry('P', "高压电力接口"),
-                    Map.entry('I', "物品输入仓"),
-                    Map.entry('O', "物品输出仓"),
-                    Map.entry('T', "出铁口"),
-                    Map.entry('F', "余烬火床"),
-                    Map.entry('G', "铁格栅")
+            Map.of(
+                    'C', "高级高炉控制器",
+                    'S', "不锈钢工业外壳",
+                    'A', "高级耐火内衬砖",
+                    'E', "石墨电极座",
+                    'P', "高压电力接口",
+                    'I', "物料输入仓",
+                    'O', "物料输出仓",
+                    'T', "出铁/出渣口",
+                    'F', "余烬火床"
             )
     ));
 

@@ -5,6 +5,7 @@ import com.grittycraft.block.DirtWorkbenchBlockEntity;
 import com.grittycraft.multiblock.HatchBlockEntity;
 import com.grittycraft.multiblock.MultiblockCatalog;
 import com.grittycraft.multiblock.MultiblockControllerBlockEntity;
+import com.grittycraft.multiblock.MultiblockShellBlockEntity;
 import com.grittycraft.station.StationCatalog;
 import com.grittycraft.workbench.AlloyWorkbenchBlockEntity;
 import com.grittycraft.workbench.WorkbenchCatalog;
@@ -79,6 +80,14 @@ public final class GrittyBlockEntities {
                             MultiblockCatalog.ITEM_INPUT_HATCH.get(),
                             MultiblockCatalog.ITEM_OUTPUT_HATCH.get(),
                             MultiblockCatalog.HV_POWER_PORT.get()
+                    )
+                    .build(null));
+
+    public static final RegistryObject<BlockEntityType<MultiblockShellBlockEntity>> MULTIBLOCK_SHELL =
+            BLOCK_ENTITIES.register("multiblock_shell", () -> BlockEntityType.Builder
+                    .of(
+                            MultiblockShellBlockEntity::new,
+                            MultiblockCatalog.MULTIBLOCK_SHELL.get()
                     )
                     .build(null));
 
