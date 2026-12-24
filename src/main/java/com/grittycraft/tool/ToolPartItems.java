@@ -17,10 +17,6 @@ public final class ToolPartItems {
     }
 
     private static final List<Map.Entry<Supplier<? extends Item>, PartMapping>> ENTRIES = List.of(
-            Map.entry(GrittyItems.AXE_BLADE, new PartMapping(ToolPartType.HEAD, ToolMaterials.FLINT_ID)),
-            Map.entry(GrittyItems.SHOVEL_BLADE, new PartMapping(ToolPartType.HEAD, ToolMaterials.FLINT_ID)),
-            Map.entry(GrittyItems.SPEAR_BLADE, new PartMapping(ToolPartType.HEAD, ToolMaterials.FLINT_ID)),
-            Map.entry(GrittyItems.DAGGER_BLADE, new PartMapping(ToolPartType.HEAD, ToolMaterials.FLINT_ID)),
             Map.entry(GrittyItems.BRANCH, new PartMapping(ToolPartType.HANDLE, ToolMaterials.BRANCH_ID)),
             Map.entry(GrittyItems.GRASS_ROPE, new PartMapping(ToolPartType.BINDING, ToolMaterials.GRASS_ROPE_ID))
     );
@@ -31,6 +27,10 @@ public final class ToolPartItems {
     private static ResourceLocation findMaterial(ItemStack stack, ToolPartType partType) {
         if (stack.isEmpty()) {
             return null;
+        }
+        // Blades carry their material in the stack data component (see Blades).
+        if (partType == ToolPartType.HEAD && Blades.isBlade(stack)) {
+            return Blades.getMaterialId(stack);
         }
         Item item = stack.getItem();
         for (Map.Entry<Supplier<? extends Item>, PartMapping> entry : ENTRIES) {

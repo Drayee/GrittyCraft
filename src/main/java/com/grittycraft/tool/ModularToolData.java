@@ -3,6 +3,7 @@ package com.grittycraft.tool;
 import com.grittycraft.GrittyCraft;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -16,6 +17,17 @@ public final class ModularToolData {
                     () -> DataComponentType.<ToolPartsComponent>builder()
                             .persistent(ToolPartsComponent.CODEC)
                             .networkSynchronized(ToolPartsComponent.STREAM_CODEC)
+                            .cacheEncoding()
+                            .build()
+            );
+
+    /** Material id of a blade item stack (see {@link Blades}); absent means flint. */
+    public static final RegistryObject<DataComponentType<ResourceLocation>> BLADE_MATERIAL =
+            DATA_COMPONENTS.register(
+                    "blade_material",
+                    () -> DataComponentType.<ResourceLocation>builder()
+                            .persistent(ResourceLocation.CODEC)
+                            .networkSynchronized(ResourceLocation.STREAM_CODEC)
                             .cacheEncoding()
                             .build()
             );

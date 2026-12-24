@@ -2,6 +2,8 @@ package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
 import com.grittycraft.item.GrittyTiers;
+import com.grittycraft.tool.BladeItem;
+import com.grittycraft.tool.Blades;
 import com.grittycraft.tool.ModularAxeItem;
 import com.grittycraft.tool.ModularShovelItem;
 import com.grittycraft.tool.ModularSwordItem;
@@ -36,10 +38,10 @@ public final class GrittyItems {
     public static final RegistryObject<Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
 
-    public static final RegistryObject<Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new BladeItem(ToolType.AXE, new Item.Properties()));
+    public static final RegistryObject<Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new BladeItem(ToolType.SHOVEL, new Item.Properties()));
+    public static final RegistryObject<Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new BladeItem(ToolType.SPEAR, new Item.Properties()));
+    public static final RegistryObject<Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new BladeItem(ToolType.DAGGER, new Item.Properties()));
 
     public static final RegistryObject<Item> FLINT_AXE = ITEMS.register(
             "flint_axe",
@@ -102,6 +104,13 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
+
+    static {
+        Blades.registerBladeItem(ToolType.AXE, AXE_BLADE);
+        Blades.registerBladeItem(ToolType.SHOVEL, SHOVEL_BLADE);
+        Blades.registerBladeItem(ToolType.SPEAR, SPEAR_BLADE);
+        Blades.registerBladeItem(ToolType.DAGGER, DAGGER_BLADE);
+    }
 
     private GrittyItems() {
     }

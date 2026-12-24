@@ -23,5 +23,12 @@ public final class ToolClientColors {
                 GrittyItems.MODULAR_SPEAR.get(),
                 GrittyItems.MODULAR_DAGGER.get()
         );
+        event.register(
+                (stack, tintIndex) -> Blades.getMaterial(stack).color(),
+                GrittyItems.AXE_BLADE.get(),
+                GrittyItems.SHOVEL_BLADE.get(),
+                GrittyItems.SPEAR_BLADE.get(),
+                GrittyItems.DAGGER_BLADE.get()
+        );
     }
 }
