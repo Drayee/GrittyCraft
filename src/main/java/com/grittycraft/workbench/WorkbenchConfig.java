@@ -30,15 +30,24 @@ public record WorkbenchConfig(int materialSlots, int toolSlots, int gridSize) {
         return this.gridSize * this.gridSize;
     }
 
+    /** Config for a workbench tier (1= mound, 2= table, 3= smith station, 4= basic machine, 5= alloy machine). */
+    public static WorkbenchConfig forTier(int tier) {
+        return switch (tier) {
+            case 1 -> MOUND;
+            case 2 -> TABLE;
+            case 3 -> SMITH_STATION;
+            case 4 -> BASIC_MACHINE;
+            case 5 -> ALLOY_MACHINE;
+            default -> DEFAULT;
+        };
+    }
+
     public static WorkbenchConfig forBlock(Block block) {
+        if (block instanceof com.grittycraft.block.DirtWorkbenchBlock) {
+            return MOUND;
+        }
         if (block instanceof WorkbenchStationBlock station) {
-            return switch (station.archetype()) {
-                case MOUND -> MOUND;
-                case TABLE -> TABLE;
-                case SMITH_STATION -> SMITH_STATION;
-                case BASIC_MACHINE -> BASIC_MACHINE;
-                case ALLOY_MACHINE -> ALLOY_MACHINE;
-            };
+            return forTier(station.archetype().tier());
         }
         return DEFAULT;
     }

@@ -345,7 +345,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
     }
 
     public WorkbenchConfig getConfig() {
-        return WorkbenchConfig.forBlock(this.getBlockState().getBlock());
+        return WorkbenchConfig.forTier(this.workbenchTier());
     }
 
     public ContainerData getData() {
