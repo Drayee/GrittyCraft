@@ -58,7 +58,6 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     private static final int TOOL_X = 150;
     private static final int TOOL_Y = 36;
 
-    private static final int HUNGER_X = WIDTH - 30;
     private static final int HUNGER_Y = 4;
 
     private final IDrawable background;
@@ -161,8 +160,13 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
                 String.format(Locale.ROOT, "%.1f", recipe.time() / 20.0F)), ARROW_X, timeY, 40, 9);
 
         if (recipe.hunger() > 0) {
-            builder.addDrawable(this.foodIcon).setPosition(HUNGER_X, HUNGER_Y);
-            builder.addText(Component.literal("×" + recipe.hunger()), HUNGER_X + 11, HUNGER_Y, 20, 9);
+            // Vanilla HUD-style row of drumsticks in the top-right corner (8px step, right-aligned)
+            int count = Math.min(recipe.hunger(), 10);
+            int rowWidth = (count - 1) * 8 + 9;
+            int startX = WIDTH - 4 - rowWidth;
+            for (int i = 0; i < count; i++) {
+                builder.addDrawable(this.foodIcon).setPosition(startX + i * 8, HUNGER_Y);
+            }
         }
     }
 }
