@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "grittycraft:item/hand_sieve/rim_handle",
+    "layer1": "grittycraft:item/hand_sieve/mesh_nickel"
+  }
+}

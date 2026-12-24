@@ -40,6 +40,7 @@ public class GrittyCraft {
         GrittyRecipes.SERIALIZERS.register(modEventBus);
         GrittyRecipes.TYPES.register(modEventBus);
         ModularToolData.DATA_COMPONENTS.register(modEventBus);
+        com.grittycraft.processing.HandSieveData.DATA_COMPONENTS.register(modEventBus);
         GrittyCreativeTabs.TABS.register(modEventBus);
 
         GrittyEvents.register(modEventBus);

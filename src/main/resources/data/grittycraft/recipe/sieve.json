@@ -1,0 +1,23 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 100,
+  "hunger": 0.5,
+  "pattern": [
+    "BR",
+    "BR"
+  ],
+  "key": {
+    "B": {
+      "item": "grittycraft:branch"
+    },
+    "R": {
+      "tag": "grittycraft:ropes"
+    }
+  },
+  "result": {
+    "id": "grittycraft:sieve",
+    "count": 1
+  }
+}

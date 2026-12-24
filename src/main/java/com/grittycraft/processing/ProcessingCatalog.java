@@ -51,7 +51,7 @@ public final class ProcessingCatalog {
 
     public static final DeferredHolder<Item, Item> HAND_SIEVE = GrittyItems.ITEMS.register(
             "hand_sieve",
-            () -> new Item(new Item.Properties().stacksTo(1).durability(96))
+            () -> new HandSieveItem(new Item.Properties().stacksTo(1).durability(96))
     );
 
     /**
@@ -91,7 +91,7 @@ public final class ProcessingCatalog {
     }
 
     private static DeferredHolder<Item, Item> registerMesh(String id) {
-        return GrittyItems.ITEMS.register(id, () -> new Item(new Item.Properties()));
+        return GrittyItems.ITEMS.register(id, () -> new MeshItem(id, new Item.Properties()));
     }
 
     public static DeferredHolder<Item, Item> mesh(String meshId) {

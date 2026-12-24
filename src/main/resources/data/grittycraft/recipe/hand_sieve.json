@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 80,
+  "hunger": 0.5,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "grittycraft:branch"
+    },
+    {
+      "tag": "grittycraft:ropes"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:hand_sieve",
+    "count": 1
+  }
+}

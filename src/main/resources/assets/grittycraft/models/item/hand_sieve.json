@@ -1,7 +1,86 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "grittycraft:item/hand_sieve/rim_handle",
-    "layer1": "grittycraft:item/hand_sieve/mesh"
-  }
+    "layer0": "grittycraft:item/hand_sieve/rim_handle"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "grittycraft:mesh": 13
+      },
+      "model": "grittycraft:item/hand_sieve_chemical"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 12
+      },
+      "model": "grittycraft:item/hand_sieve_silicon_carbide"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 11
+      },
+      "model": "grittycraft:item/hand_sieve_tungsten"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 10
+      },
+      "model": "grittycraft:item/hand_sieve_titanium"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 9
+      },
+      "model": "grittycraft:item/hand_sieve_nickel"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 8
+      },
+      "model": "grittycraft:item/hand_sieve_hadfield_steel"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 7
+      },
+      "model": "grittycraft:item/hand_sieve_aluminum_bronze"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 6
+      },
+      "model": "grittycraft:item/hand_sieve_cupronickel"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 5
+      },
+      "model": "grittycraft:item/hand_sieve_tin_bronze"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 4
+      },
+      "model": "grittycraft:item/hand_sieve_brass"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 3
+      },
+      "model": "grittycraft:item/hand_sieve_copper"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 2
+      },
+      "model": "grittycraft:item/hand_sieve_iron"
+    },
+    {
+      "predicate": {
+        "grittycraft:mesh": 1
+      },
+      "model": "grittycraft:item/hand_sieve_simple"
+    }
+  ]
 }
