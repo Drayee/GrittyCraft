@@ -80,6 +80,7 @@
   "tooltip.grittycraft.time": "耗时：%s 秒",
   "tooltip.grittycraft.extra": "附加材料：%s ×%s",
   "message.grittycraft.no_recipe": "没有匹配的配方",
+    "message.grittycraft.sieve.no_mesh": "请先给网筛装上筛网",
   "message.grittycraft.clear_workbench": "请先取走工作台里的物品",
   "message.grittycraft.not_enough_materials": "背包里材料不足",
   "message.grittycraft.need_flint": "需要手持燧石才能打磨",

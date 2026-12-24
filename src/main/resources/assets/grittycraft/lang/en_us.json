@@ -80,6 +80,7 @@
   "tooltip.grittycraft.time": "Time: %ss",
   "tooltip.grittycraft.extra": "Extra: %s x%s",
   "message.grittycraft.no_recipe": "No matching recipe",
+    "message.grittycraft.sieve.no_mesh": "Install a mesh on the sieve first",
   "message.grittycraft.clear_workbench": "Take the items out of the workbench first",
   "message.grittycraft.not_enough_materials": "Not enough materials in your inventory",
   "message.grittycraft.need_flint": "Hold flint to grind",

@@ -26,3 +26,11 @@ description='''GrittyCraft mod.'''
     versionRange="[1.21.1,1.22)"
     ordering="NONE"
     side="BOTH"
+
+# Optional integration targets: GrittyCraft runs without them and detects them at runtime.
+[[dependencies.grittycraft]]
+    modId="exdeorum"
+    type="optional"
+    versionRange="[3.0.0,)"
+    ordering="NONE"
+    side="BOTH"

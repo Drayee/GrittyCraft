@@ -207,3 +207,35 @@
 - Neo Tinkers / TFC 尚未与 GrittyCraft 做联调测试；建议下一步把 `compat-mods` 里的 jar
   （Neo Tinkers + Neo Mantle、TFC + Patchouli、Create、IE、Ex Deorum）一起拷入 `run/mods` 做联合启动测试，
   观察配方过滤、原版工作方块移除、背包 1×1 与这些模组 UI 的冲突。
+
+## 6. 已实现：弱依赖框架 + 筛子试点（Ex Deorum）
+
+已落地的「有对方模组就用对方 API，没有就用内部移植实现」框架与第一个试点：
+
+- **框架**
+  - `compat/CompatHooks`：`ModList.get().isLoaded(modId)` 统一门禁。
+  - `neoforge.mods.toml`：`exdeorum` 声明为 `type="optional"`（未安装不影响启动）。
+  - `build.gradle`：`compileOnly files('libs/compat/exdeorum-3.12.jar')`（jar 在 gitignore 的 `libs/` 下，需保留）。
+- **内部实现（回退）**
+  - 新配方类型 `grittycraft:sieve`（`recipe/SieveRecipe`），JSON 结构与 `exdeorum:sieve` 对齐：
+    `ingredient` / `result` / `result_amount`（原版 `NumberProvider`：constant / uniform / binomial）/
+    可选 `mesh`（`Ingredient`）/ `by_hand_only`。
+  - `processing/sieve/SieveDrop` + `SieveLoot`：合并内部配方与可选模组掉落源；
+    `rollDrops(ServerLevel, drops)` 用 `LootContext` 对每个掉落做数量随机。
+  - `processing/SieveBlock` 交互：手持筛网物品（`grass_mesh` / `silk_mesh` / `copper_mesh` /
+    `iron_mesh` / `alloy_mesh`）右键安装/更换筛网；手持食材（沙砾、泥土等）右键筛；
+    未装筛网时提示 `message.grittycraft.sieve.no_mesh`；没有匹配配方返回 PASS，不误伤其它交互。
+  - 内置配方：`data/grittycraft/recipe/sieve/` 3 个（沙砾→燧石 12%、沙砾+铁筛网→赤铁矿碎块 5%、
+    泥土→草纤维 15%）。
+- **Ex Deorum 直接 API 适配**
+  - `compat/ExDeorumSieveCompat`（仅 `exdeorum` 存在时被加载）：通过 `ERecipeTypes.SIEVE` +
+    `level.getRecipeManager().getAllRecipesFor` 读取 `SieveRecipe.ingredient()` / `result()` /
+    `resultAmount()`（`NumberProvider`，含其 `exdeorum:summation` 等自定义 provider）。
+  - 数据包条件配方：`data/exdeorum/recipe/sieve/...` 带
+    `"neoforge:conditions": [{"type":"neoforge:mod_loaded","modid":"exdeorum"}]`，装 Ex Deorum 时
+    给它的筛子加我们的产出（沙砾→赤铁矿碎块、泥土→草纤维），未安装时安全跳过。
+- **验证结果（2026-12-24，runServer）**
+  - 无 Ex Deorum：`Loaded 1305 recipes`（1290 原版 + 12 旧模组配方 + 3 筛子配方），无解析错误。
+  - 有 Ex Deorum：`Loaded 2682 recipes`（含 `exdeorum:sieve` 541 条与 2 条 grittycraft 条件配方）；
+    探针显示 `internalSieveRecipes=3 exDeorumSieveRecipes=541 exDeorumGrittyRecipes=2 extGravelDrops=70`，
+    `rollDrops` 执行无异常。

@@ -1,6 +1,7 @@
 package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
+import com.grittycraft.recipe.SieveRecipe;
 import com.grittycraft.recipe.WorkbenchCraftingRecipe;
 import com.grittycraft.recipe.WorkbenchShapedRecipe;
 import com.grittycraft.recipe.WorkbenchShapelessRecipe;
@@ -26,6 +27,13 @@ public final class GrittyRecipes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<WorkbenchCraftingRecipe>> WORKBENCH_TYPE =
             TYPES.register("workbench", () -> RecipeType.<WorkbenchCraftingRecipe>simple(
                     ResourceLocation.fromNamespaceAndPath(GrittyCraft.MODID, "workbench")));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SieveRecipe>> SIEVE_SERIALIZER =
+            SERIALIZERS.register("sieve", SieveRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<SieveRecipe>> SIEVE_TYPE =
+            TYPES.register("sieve", () -> RecipeType.<SieveRecipe>simple(
+                    ResourceLocation.fromNamespaceAndPath(GrittyCraft.MODID, "sieve")));
 
     private GrittyRecipes() {
     }

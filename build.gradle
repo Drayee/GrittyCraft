@@ -89,6 +89,8 @@ configurations {
 dependencies {
     // JEI API for compilation (common + neoforge api jars), full mod jar for development runtime
     compileOnly files('libs/jei-1.21.1-common-api-19.76.1.484.jar', 'libs/jei-1.21.1-neoforge-api-19.76.1.484.jar')
+    // Optional-mod APIs (weak dependency): only referenced by guarded compat adapters
+    compileOnly files('libs/compat/exdeorum-3.12.jar')
     localRuntime files('libs/jei-1.21.1-neoforge-19.76.1.484.jar',
             'libs/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar')
 }
