@@ -1,4 +1,4 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": { "layer0": "grittycraft:block/mesh/iron" }
+  "textures": { "layer0": "grittycraft:item/mesh/iron_mesh" }
 }

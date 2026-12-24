@@ -59,17 +59,22 @@ public final class GrittyEvents {
 
     /**
      * Removes every vanilla ({@code minecraft:}) recipe before the recipe list is synced to
-     * clients. Only recipes added by mods remain craftable.
+     * clients. Only recipes added by mods remain craftable. Optional-mod compat hooks
+     * (e.g. Ex Deorum mesh replacement) run on the remaining list before it is stored.
      */
     public static void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
         net.minecraft.world.item.crafting.RecipeManager manager =
                 event.getPlayerList().getServer().getRecipeManager();
         int total = manager.getRecipes().size();
-        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> kept = manager.getRecipes().stream()
-                .filter(holder -> !"minecraft".equals(holder.id().getNamespace()))
-                .toList();
+        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> kept = new java.util.ArrayList<>();
+        for (net.minecraft.world.item.crafting.RecipeHolder<?> holder : manager.getRecipes()) {
+            if (!"minecraft".equals(holder.id().getNamespace())) {
+                kept.add(holder);
+            }
+        }
+        kept = com.grittycraft.compat.SieveCompat.transformRecipes(kept);
         manager.replaceRecipes(kept);
-        GrittyCraft.LOGGER.info("Removed {} vanilla recipes, {} recipes remain", total - kept.size(), kept.size());
+        GrittyCraft.LOGGER.info("Filtered {} recipes, {} recipes remain", total - kept.size(), kept.size());
     }
 
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
@@ -87,7 +92,8 @@ public final class GrittyEvents {
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         java.util.List<ItemStack> toRemove = new java.util.ArrayList<>();
         for (ItemStack stack : event.getSearchEntries()) {
-            if (RemovedWorkstations.isDisabledItem(stack.getItem())) {
+            if (RemovedWorkstations.isDisabledItem(stack.getItem())
+                    || com.grittycraft.compat.SieveCompat.isHiddenItem(stack.getItem())) {
                 toRemove.add(stack);
             }
         }

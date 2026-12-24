@@ -1,49 +1,59 @@
 {
   "multipart": [
     {
-      "apply": {
-        "model": "grittycraft:block/sieve_frame"
-      }
-    },
-    {
-      "when": {
-        "mesh": "grass"
-      },
-      "apply": {
-        "model": "grittycraft:block/sieve_mesh_grass"
-      }
-    },
-    {
-      "when": {
-        "mesh": "silk"
-      },
-      "apply": {
-        "model": "grittycraft:block/sieve_mesh_silk"
-      }
-    },
-    {
-      "when": {
-        "mesh": "copper"
-      },
-      "apply": {
-        "model": "grittycraft:block/sieve_mesh_copper"
-      }
-    },
-    {
-      "when": {
-        "mesh": "iron"
-      },
-      "apply": {
-        "model": "grittycraft:block/sieve_mesh_iron"
-      }
-    },
-    {
-      "when": {
-        "mesh": "alloy"
-      },
-      "apply": {
-        "model": "grittycraft:block/sieve_mesh_alloy"
-      }
+      "apply": { "model": "grittycraft:block/sieve_frame" }
+    }
+    ,{
+      "when": { "mesh": "simple" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_simple" }
+    }
+    ,{
+      "when": { "mesh": "iron" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_iron" }
+    }
+    ,{
+      "when": { "mesh": "copper" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_copper" }
+    }
+    ,{
+      "when": { "mesh": "brass" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_brass" }
+    }
+    ,{
+      "when": { "mesh": "tin_bronze" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_tin_bronze" }
+    }
+    ,{
+      "when": { "mesh": "cupronickel" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_cupronickel" }
+    }
+    ,{
+      "when": { "mesh": "aluminum_bronze" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_aluminum_bronze" }
+    }
+    ,{
+      "when": { "mesh": "hadfield_steel" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_hadfield_steel" }
+    }
+    ,{
+      "when": { "mesh": "nickel" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_nickel" }
+    }
+    ,{
+      "when": { "mesh": "titanium" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_titanium" }
+    }
+    ,{
+      "when": { "mesh": "tungsten" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_tungsten" }
+    }
+    ,{
+      "when": { "mesh": "silicon_carbide" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_silicon_carbide" }
+    }
+    ,{
+      "when": { "mesh": "chemical" },
+      "apply": { "model": "grittycraft:block/sieve_mesh_chemical" }
     }
   ]
 }

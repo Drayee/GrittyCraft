@@ -208,34 +208,45 @@
   （Neo Tinkers + Neo Mantle、TFC + Patchouli、Create、IE、Ex Deorum）一起拷入 `run/mods` 做联合启动测试，
   观察配方过滤、原版工作方块移除、背包 1×1 与这些模组 UI 的冲突。
 
-## 6. 已实现：弱依赖框架 + 筛子试点（Ex Deorum）
-
-已落地的「有对方模组就用对方 API，没有就用内部移植实现」框架与第一个试点：
+## 6. 已实现：弱依赖框架 + 筛子试点（13 种四级筛网 / Ex Deorum 接管）
 
 - **框架**
   - `compat/CompatHooks`：`ModList.get().isLoaded(modId)` 统一门禁。
-  - `neoforge.mods.toml`：`exdeorum` 声明为 `type="optional"`（未安装不影响启动）。
-  - `build.gradle`：`compileOnly files('libs/compat/exdeorum-3.12.jar')`（jar 在 gitignore 的 `libs/` 下，需保留）。
-- **内部实现（回退）**
-  - 新配方类型 `grittycraft:sieve`（`recipe/SieveRecipe`），JSON 结构与 `exdeorum:sieve` 对齐：
-    `ingredient` / `result` / `result_amount`（原版 `NumberProvider`：constant / uniform / binomial）/
-    可选 `mesh`（`Ingredient`）/ `by_hand_only`。
-  - `processing/sieve/SieveDrop` + `SieveLoot`：合并内部配方与可选模组掉落源；
-    `rollDrops(ServerLevel, drops)` 用 `LootContext` 对每个掉落做数量随机。
-  - `processing/SieveBlock` 交互：手持筛网物品（`grass_mesh` / `silk_mesh` / `copper_mesh` /
-    `iron_mesh` / `alloy_mesh`）右键安装/更换筛网；手持食材（沙砾、泥土等）右键筛；
-    未装筛网时提示 `message.grittycraft.sieve.no_mesh`；没有匹配配方返回 PASS，不误伤其它交互。
-  - 内置配方：`data/grittycraft/recipe/sieve/` 3 个（沙砾→燧石 12%、沙砾+铁筛网→赤铁矿碎块 5%、
-    泥土→草纤维 15%）。
-- **Ex Deorum 直接 API 适配**
-  - `compat/ExDeorumSieveCompat`（仅 `exdeorum` 存在时被加载）：通过 `ERecipeTypes.SIEVE` +
-    `level.getRecipeManager().getAllRecipesFor` 读取 `SieveRecipe.ingredient()` / `result()` /
-    `resultAmount()`（`NumberProvider`，含其 `exdeorum:summation` 等自定义 provider）。
-  - 数据包条件配方：`data/exdeorum/recipe/sieve/...` 带
-    `"neoforge:conditions": [{"type":"neoforge:mod_loaded","modid":"exdeorum"}]`，装 Ex Deorum 时
-    给它的筛子加我们的产出（沙砾→赤铁矿碎块、泥土→草纤维），未安装时安全跳过。
-- **验证结果（2026-12-24，runServer）**
-  - 无 Ex Deorum：`Loaded 1305 recipes`（1290 原版 + 12 旧模组配方 + 3 筛子配方），无解析错误。
-  - 有 Ex Deorum：`Loaded 2682 recipes`（含 `exdeorum:sieve` 541 条与 2 条 grittycraft 条件配方）；
-    探针显示 `internalSieveRecipes=3 exDeorumSieveRecipes=541 exDeorumGrittyRecipes=2 extGravelDrops=70`，
-    `rollDrops` 执行无异常。
+  - `neoforge.mods.toml`：`exdeorum` 为 `type="optional"`。
+  - `build.gradle`：`compileOnly files('libs/compat/exdeorum-3.12.jar')`（`libs/` 被 gitignore，需本机保留该 jar）。
+- **内部实现（回退）：`grittycraft:sieve`**
+  - 配方字段：`ingredient`、`result`、`result_amount`（原版 `NumberProvider`：constant / uniform / binomial /
+    `exdeorum:summation` 等模组 provider）、`min_mesh_level`（1..4，默认 1）、`by_hand_only`（默认 false）。
+  - **按等级下限匹配**：筛子安装的筛网等级 ≥ 配方的 `min_mesh_level` 即可筛。
+  - 13 种筛网（4 级）：
+    - L1：`simple_mesh`（简单筛网）
+    - L2：`iron_mesh`、`copper_mesh`、`brass_mesh`、`tin_bronze_mesh`
+    - L3：`cupronickel_mesh`、`aluminum_bronze_mesh`、`hadfield_steel_mesh`、`nickel_mesh`、`titanium_mesh`、`tungsten_mesh`
+    - L4：`silicon_carbide_mesh`、`chemical_mesh`（化工材料筛网）
+  - `SieveBlock`（13 个 `mesh` 枚举值 + `none`）：手持筛网物品右键安装/更换（旧网退回，不消耗成品），
+    未装网提示 `message.grittycraft.sieve.no_mesh`，等级不足提示 `message.grittycraft.sieve.mesh_too_low`。
+  - 等级标签：`grittycraft:meshes/tier_{1..4}_plus`。
+  - 内置配方 3 条：沙砾→燧石 12%（L1）、沙砾→赤铁矿碎块 5%（L3）、泥土→草纤维 15%（L1）。
+  - 旧占位筛网 `grass_mesh` / `silk_mesh` / `alloy_mesh` 已删除，`copper_mesh` / `iron_mesh` 保留为新 ID。
+- **Ex Deorum 接管（装了 exdeorum 时）**
+  - `ExDeorumSieveCompat.filterAndRewrite`（在 `OnDatapackSync` 里先改再同步给客户端）：
+    - 删除 exdeorum 自己的筛网合成配方（配方 id 以 `_mesh` 结尾，共 10 条）；
+    - 把 `exdeorum:sieve` / `exdeorum:compressed_sieve` 配方的 `mesh` 由 Ex 筛网物品改写为
+      “所有等级 ≥ 映射等级的本模组筛网” Ingredient（按 Ex 等级映射：string=L1，flint/iron=L2，
+      golden/diamond=L3，netherite=L4）；
+    - `SieveCompat.isHiddenItem` 在创造栏/搜索栏移除 Ex 筛网物品（JEI 物品列表随之隐藏）。
+  - 数据包：`data/exdeorum/tags/item/sieve_meshes.json` 额外加入本模组 13 种筛网，让 Ex Deorum 的
+    `SieveLogic.isValidMesh`（`stack.is(EItemTags.SIEVE_MESHES)`）接受我们的筛网。
+    注意：NeoForge 标签按包合并，顺序导致 Ex 原 6 个筛网仍留在该 tag（实测 tag 19 项）；但它们已无配方、
+    无获取途径、无配方引用，实际等于删除。
+  - **Ex Deorum 的筛网渲染**：`SieveRenderer` 用方块图集 sprite `<ns>:item/mesh/<物品路径>` 绘制已装筛网。
+    因此必须提供 `assets/grittycraft/textures/item/mesh/<id>.png` 且被物品模型引用才会 stitch 进图集；
+    已由 `item/*_mesh.json` 的 `layer0=grittycraft:item/mesh/<id>` 引用（缺则显示洋红/黑缺失贴图）。
+  - 数据包兼容配方：`data/exdeorum/recipe/sieve/...`（带 `neoforge:mod_loaded` 条件）改用
+    `grittycraft:meshes/tier_*_plus` 标签作 `mesh`。
+- **探针实测（2026-12-24，runClient + exdeorum 3.12）**
+  - `sieveTotal=541 ourMesh=541 exMesh=0 other=0 | compTotal=539 compOur=539 compEx=0`
+  - `meshCraftingLeft=[] | tagSize=19 exInTag=true | internalSieve=3`
+  - 沙砾掉落按筛网等级：`simple=10, iron/copper/brass/tin_bronze=35, 全部 L3=59, L4=70`
+  - 踩坑：删掉旧筛网物品后 `run/config/exdeorum/compost_colors/grittycraft.txt` 与
+    `run/config/jei/world/local/*/lookupHistory.json` 里旧 item id 会报错，删掉让其重新生成即可。

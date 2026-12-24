@@ -1,8 +1,11 @@
 package com.grittycraft.processing;
 
+import com.grittycraft.GrittyCraft;
 import com.grittycraft.registry.GrittyBlocks;
 import com.grittycraft.registry.GrittyItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -16,7 +19,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Registers processing stations (mortar, quern, sieve, hand sieve) and all 17 ore vein blocks.
@@ -48,16 +54,79 @@ public final class ProcessingCatalog {
             () -> new Item(new Item.Properties().stacksTo(1).durability(96))
     );
 
-    /** 5 interchangeable sieve mesh items matching textures/block/mesh/*.png. */
-    public static final List<String> MESH_IDS = List.of("grass", "silk", "copper", "iron", "alloy");
-    public static final DeferredHolder<Item, Item> GRASS_MESH = registerMesh("grass_mesh");
-    public static final DeferredHolder<Item, Item> SILK_MESH = registerMesh("silk_mesh");
-    public static final DeferredHolder<Item, Item> COPPER_MESH = registerMesh("copper_mesh");
-    public static final DeferredHolder<Item, Item> IRON_MESH = registerMesh("iron_mesh");
-    public static final DeferredHolder<Item, Item> ALLOY_MESH = registerMesh("alloy_mesh");
+    /**
+     * Sieve mesh tiers: 13 meshes in 4 levels. A recipe declares a minimum mesh level and a
+     * sieve with a higher-level mesh can sift every lower-level recipe.
+     * <ul>
+     *   <li>Level 1: simple mesh</li>
+     *   <li>Level 2: iron, copper, brass, tin bronze</li>
+     *   <li>Level 3: cupronickel, aluminum bronze, high manganese steel (hadfield), nickel, titanium, tungsten</li>
+     *   <li>Level 4: silicon carbide, chemical</li>
+     * </ul>
+     */
+    public static final List<String> MESH_LEVEL_1 = List.of("simple_mesh");
+    public static final List<String> MESH_LEVEL_2 = List.of("iron_mesh", "copper_mesh", "brass_mesh", "tin_bronze_mesh");
+    public static final List<String> MESH_LEVEL_3 = List.of(
+            "cupronickel_mesh", "aluminum_bronze_mesh", "hadfield_steel_mesh",
+            "nickel_mesh", "titanium_mesh", "tungsten_mesh");
+    public static final List<String> MESH_LEVEL_4 = List.of("silicon_carbide_mesh", "chemical_mesh");
+    public static final List<String> MESH_IDS = List.of(
+            "simple_mesh",
+            "iron_mesh", "copper_mesh", "brass_mesh", "tin_bronze_mesh",
+            "cupronickel_mesh", "aluminum_bronze_mesh", "hadfield_steel_mesh",
+            "nickel_mesh", "titanium_mesh", "tungsten_mesh",
+            "silicon_carbide_mesh", "chemical_mesh");
+
+    private static final Map<String, DeferredHolder<Item, Item>> MESHES = new LinkedHashMap<>();
+    private static final Map<String, Integer> MESH_LEVELS = new LinkedHashMap<>();
+
+    static {
+        for (String id : MESH_IDS) {
+            int level = MESH_LEVEL_1.contains(id) ? 1
+                    : MESH_LEVEL_2.contains(id) ? 2
+                    : MESH_LEVEL_3.contains(id) ? 3 : 4;
+            MESHES.put(id, registerMesh(id));
+            MESH_LEVELS.put(id, level);
+        }
+    }
 
     private static DeferredHolder<Item, Item> registerMesh(String id) {
         return GrittyItems.ITEMS.register(id, () -> new Item(new Item.Properties()));
+    }
+
+    public static DeferredHolder<Item, Item> mesh(String meshId) {
+        return MESHES.get(meshId);
+    }
+
+    public static Item meshItem(String meshId) {
+        return MESHES.get(meshId).get();
+    }
+
+    /** Mesh tier (1..4) for a GrittyCraft mesh item, otherwise 0. */
+    public static int meshLevel(Item item) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        if (!GrittyCraft.MODID.equals(id.getNamespace())) {
+            return 0;
+        }
+        return MESH_LEVELS.getOrDefault(id.getPath(), 0);
+    }
+
+    public static List<String> meshIdsAtLeast(int minLevel) {
+        List<String> ids = new ArrayList<>();
+        for (String id : MESH_IDS) {
+            if (MESH_LEVELS.get(id) >= minLevel) {
+                ids.add(id);
+            }
+        }
+        return ids;
+    }
+
+    public static List<Item> meshItemsAtLeast(int minLevel) {
+        List<Item> items = new ArrayList<>();
+        for (String id : meshIdsAtLeast(minLevel)) {
+            items.add(meshItem(id));
+        }
+        return items;
     }
 
     /** All 20 ore vein texture IDs supplied by the art agent. */

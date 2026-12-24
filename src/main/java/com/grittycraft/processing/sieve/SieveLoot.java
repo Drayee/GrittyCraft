@@ -20,25 +20,32 @@ import java.util.Optional;
 
 /**
  * Sieve drop resolution shared by the processing sieve block.
- * Combines the internal {@code grittycraft:sieve} recipes with optional-mod drop sources.
+ * Combines the internal {@code grittycraft:sieve} recipes (tier-based: installed mesh level
+ * must be at least the recipe's {@code min_mesh_level}) with optional-mod drop sources
+ * (Ex Deorum, whose recipe mesh ingredients were rewritten to GrittyCraft meshes).
  */
 public final class SieveLoot {
     /**
-     * Finds all drop definitions matching the given sieve state, mesh and input item.
+     * Finds all drop definitions matching the given sieve state, installed mesh and input item.
      * Safe on client and server (recipe managers exist on both sides).
      */
     public static List<SieveDrop> matchingDrops(Level level, BlockState state, ItemStack input) {
         List<SieveDrop> drops = new ArrayList<>();
-        if (state.getBlock() instanceof SieveBlock) {
-            ItemStack meshStack = SieveBlock.meshStack(state.getValue(SieveBlock.MESH));
-            for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(GrittyRecipes.SIEVE_TYPE.get())) {
-                SieveRecipe recipe = holder.value();
-                if (recipe.ingredient().test(input) && (recipe.mesh().isEmpty() || recipe.mesh().test(meshStack))) {
-                    drops.add(new SieveDrop(recipe.result(), recipe.resultAmount()));
-                }
+        if (!(state.getBlock() instanceof SieveBlock)) {
+            return drops;
+        }
+        SieveBlock.MeshType meshType = state.getValue(SieveBlock.MESH);
+        int meshLevel = meshType.level();
+        if (meshLevel <= 0) {
+            return drops;
+        }
+        for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(GrittyRecipes.SIEVE_TYPE.get())) {
+            SieveRecipe recipe = holder.value();
+            if (recipe.ingredient().test(input) && meshLevel >= recipe.minMeshLevel()) {
+                drops.add(new SieveDrop(recipe.result(), recipe.resultAmount()));
             }
         }
-        drops.addAll(SieveCompat.findExternalDrops(level, input));
+        drops.addAll(SieveCompat.findExternalDrops(level, input, SieveBlock.meshStack(meshType)));
         return drops;
     }
 
@@ -62,10 +69,16 @@ public final class SieveLoot {
     }
 
     /**
-     * True when the given sieve state can use the input item (either internal or optional-mod recipes).
+     * True when some sieve recipe accepts the input item regardless of the installed mesh level.
+     * Used to tell "no recipe" apart from "mesh missing / mesh tier too low".
      */
-    public static boolean hasRecipe(Level level, BlockState state, ItemStack input) {
-        return !matchingDrops(level, state, input).isEmpty();
+    public static boolean hasInputRecipe(Level level, ItemStack input) {
+        for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(GrittyRecipes.SIEVE_TYPE.get())) {
+            if (holder.value().ingredient().test(input)) {
+                return true;
+            }
+        }
+        return SieveCompat.hasExternalInputRecipe(level, input);
     }
 
     private SieveLoot() {

@@ -1,0 +1,17 @@
+{
+  "values": [
+    "grittycraft:simple_mesh",
+    "grittycraft:iron_mesh",
+    "grittycraft:copper_mesh",
+    "grittycraft:brass_mesh",
+    "grittycraft:tin_bronze_mesh",
+    "grittycraft:cupronickel_mesh",
+    "grittycraft:aluminum_bronze_mesh",
+    "grittycraft:hadfield_steel_mesh",
+    "grittycraft:nickel_mesh",
+    "grittycraft:titanium_mesh",
+    "grittycraft:tungsten_mesh",
+    "grittycraft:silicon_carbide_mesh",
+    "grittycraft:chemical_mesh"
+  ]
+}

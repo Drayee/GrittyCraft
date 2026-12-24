@@ -4,7 +4,7 @@
   ],
   "type": "exdeorum:sieve",
   "ingredient": { "item": "minecraft:dirt" },
-  "mesh": { "item": "exdeorum:flint_mesh" },
+  "mesh": { "tag": "grittycraft:meshes/tier_1_plus" },
   "result": { "id": "grittycraft:grass_fiber", "count": 1 },
   "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.10 }
 }

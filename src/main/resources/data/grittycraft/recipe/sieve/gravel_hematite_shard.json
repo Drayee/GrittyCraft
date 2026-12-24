@@ -1,7 +1,7 @@
 {
   "type": "grittycraft:sieve",
   "ingredient": { "item": "minecraft:gravel" },
-  "mesh": { "item": "grittycraft:iron_mesh" },
   "result": { "id": "grittycraft:hematite_shard", "count": 1 },
-  "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.05 }
+  "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.05 },
+  "min_mesh_level": 3
 }

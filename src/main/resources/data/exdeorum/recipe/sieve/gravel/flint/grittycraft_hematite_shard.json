@@ -4,7 +4,7 @@
   ],
   "type": "exdeorum:sieve",
   "ingredient": { "item": "minecraft:gravel" },
-  "mesh": { "item": "exdeorum:flint_mesh" },
+  "mesh": { "tag": "grittycraft:meshes/tier_3_plus" },
   "result": { "id": "grittycraft:hematite_shard", "count": 1 },
   "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.05 }
 }

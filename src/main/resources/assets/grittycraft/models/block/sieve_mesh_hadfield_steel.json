@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/template_sieve_mesh",
+  "textures": {
+    "mesh": "grittycraft:block/mesh/hadfield_steel"
+  }
+}

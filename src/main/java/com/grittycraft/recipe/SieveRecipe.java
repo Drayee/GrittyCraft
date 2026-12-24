@@ -1,7 +1,7 @@
 package com.grittycraft.recipe;
 
-import com.google.gson.JsonParser;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.grittycraft.registry.GrittyRecipes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -24,24 +24,25 @@ import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
  * Data-driven sieve recipe ({@code grittycraft:sieve}) used when Ex Deorum is absent,
  * and additionally always available alongside it.
  *
- * <p>The JSON schema intentionally mirrors {@code exdeorum:sieve}:
+ * <p>JSON schema (result_amount mirrors {@code exdeorum:sieve}):
  * <pre>
  * {
  *   "type": "grittycraft:sieve",
  *   "ingredient": { "item": "minecraft:gravel" },
  *   "result": { "id": "minecraft:flint", "count": 1 },
  *   "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.12 },
- *   "mesh": { "item": "grittycraft:iron_mesh" },   // optional ingredient
- *   "by_hand_only": false                          // optional, default false
+ *   "min_mesh_level": 1,          // required mesh tier, 1..4, default 1
+ *   "by_hand_only": false         // optional, default false
  * }
  * </pre>
+ * A sieve mesh of tier {@code N} can sift every recipe with {@code min_mesh_level <= N}.
  */
 public class SieveRecipe implements Recipe<SingleRecipeInput> {
     public static final MapCodec<SieveRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(SieveRecipe::ingredient),
             ItemStack.STRICT_CODEC.fieldOf("result").forGetter(SieveRecipe::result),
             NumberProviders.CODEC.fieldOf("result_amount").forGetter(SieveRecipe::resultAmount),
-            Ingredient.CODEC_NONEMPTY.optionalFieldOf("mesh", Ingredient.EMPTY).forGetter(SieveRecipe::mesh),
+            Codec.intRange(1, 4).optionalFieldOf("min_mesh_level", 1).forGetter(SieveRecipe::minMeshLevel),
             Codec.BOOL.optionalFieldOf("by_hand_only", Boolean.FALSE).forGetter(SieveRecipe::byHandOnly)
     ).apply(instance, SieveRecipe::new));
 
@@ -50,30 +51,30 @@ public class SieveRecipe implements Recipe<SingleRecipeInput> {
                 Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.ingredient);
                 ItemStack.STREAM_CODEC.encode(buffer, recipe.result);
                 buffer.writeUtf(encodeNumberProvider(recipe.resultAmount));
-                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.mesh);
+                buffer.writeVarInt(recipe.minMeshLevel);
                 buffer.writeBoolean(recipe.byHandOnly);
             },
             buffer -> {
                 Ingredient ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
                 ItemStack result = ItemStack.STREAM_CODEC.decode(buffer);
                 NumberProvider resultAmount = decodeNumberProvider(buffer.readUtf());
-                Ingredient mesh = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
+                int minMeshLevel = buffer.readVarInt();
                 boolean byHandOnly = buffer.readBoolean();
-                return new SieveRecipe(ingredient, result, resultAmount, mesh, byHandOnly);
+                return new SieveRecipe(ingredient, result, resultAmount, minMeshLevel, byHandOnly);
             }
     );
 
     private final Ingredient ingredient;
     private final ItemStack result;
     private final NumberProvider resultAmount;
-    private final Ingredient mesh;
+    private final int minMeshLevel;
     private final boolean byHandOnly;
 
-    public SieveRecipe(Ingredient ingredient, ItemStack result, NumberProvider resultAmount, Ingredient mesh, boolean byHandOnly) {
+    public SieveRecipe(Ingredient ingredient, ItemStack result, NumberProvider resultAmount, int minMeshLevel, boolean byHandOnly) {
         this.ingredient = ingredient;
         this.result = result;
         this.resultAmount = resultAmount;
-        this.mesh = mesh;
+        this.minMeshLevel = minMeshLevel;
         this.byHandOnly = byHandOnly;
     }
 
@@ -89,8 +90,8 @@ public class SieveRecipe implements Recipe<SingleRecipeInput> {
         return this.resultAmount;
     }
 
-    public Ingredient mesh() {
-        return this.mesh;
+    public int minMeshLevel() {
+        return this.minMeshLevel;
     }
 
     public boolean byHandOnly() {

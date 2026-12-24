@@ -110,11 +110,7 @@ public final class GrittyCreativeTabs {
                         out.accept(GrittyItems.TREE_RESIN.get());
                         out.accept(GrittyItems.BLOOD_GLUE.get());
                         out.accept(GrittyItems.GLUE.get());
-                        out.accept(ProcessingCatalog.GRASS_MESH.get());
-                        out.accept(ProcessingCatalog.SILK_MESH.get());
-                        out.accept(ProcessingCatalog.COPPER_MESH.get());
-                        out.accept(ProcessingCatalog.IRON_MESH.get());
-                        out.accept(ProcessingCatalog.ALLOY_MESH.get());
+                        ProcessingCatalog.MESH_IDS.forEach(id -> out.accept(ProcessingCatalog.meshItem(id)));
                         ByproductCatalog.all().forEach(item -> out.accept(item.get()));
                     })
                     .build()
