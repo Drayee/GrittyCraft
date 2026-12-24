@@ -1,7 +1,11 @@
 package com.grittycraft.material;
 
 import com.grittycraft.registry.AlloyCatalog;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.Map;
 
 /**
  * Tints the shared greyscale alloy textures with each alloy's colour.
@@ -20,6 +24,10 @@ public final class AlloyClientColors {
                     entries.powder().get(),
                     entries.blockItem().get()
             );
+        }
+        for (Map.Entry<String, RegistryObject<Item>> entry : ByproductCatalog.entries()) {
+            int color = ByproductCatalog.color(entry.getKey());
+            event.register((stack, tintIndex) -> color, entry.getValue().get());
         }
     }
 
