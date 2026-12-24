@@ -22,9 +22,9 @@ public final class StationCatalog {
     public static final RegistryObject<Block> OBSIDIAN_FURNACE = register("obsidian_furnace", ShapedStationBlock.StationShape.FURNACE, MapColor.COLOR_BLACK, SoundType.STONE, 6.0F);
     public static final RegistryObject<Block> BASALT_FURNACE = register("basalt_furnace", ShapedStationBlock.StationShape.FURNACE, MapColor.COLOR_BLACK, SoundType.BASALT, 4.0F);
 
-    // --- Multiblock controllers (for Batch 3 logic) ---
-    public static final RegistryObject<Block> COKE_OVEN_CONTROLLER = register("coke_oven_controller", ShapedStationBlock.StationShape.CONTROLLER, MapColor.COLOR_RED, SoundType.STONE, 4.0F);
-    public static final RegistryObject<Block> BLAST_FURNACE_CONTROLLER = register("blast_furnace_controller", ShapedStationBlock.StationShape.CONTROLLER, MapColor.TERRACOTTA_ORANGE, SoundType.METAL, 5.0F);
+    // --- Multiblock controllers (A1 real 3x3x3 / 3x3x4 multiblocks) ---
+    public static final RegistryObject<Block> COKE_OVEN_CONTROLLER = registerController("coke_oven_controller", MapColor.COLOR_RED, SoundType.STONE, 4.0F);
+    public static final RegistryObject<Block> BLAST_FURNACE_CONTROLLER = registerController("blast_furnace_controller", MapColor.TERRACOTTA_ORANGE, SoundType.METAL, 5.0F);
 
     // --- Utility non-full stations ---
     public static final RegistryObject<Block> CHOPPING_BLOCK = register("chopping_block", ShapedStationBlock.StationShape.CHOPPING_BLOCK, MapColor.WOOD, SoundType.WOOD, 2.0F);
@@ -46,6 +46,17 @@ public final class StationCatalog {
                 )
         );
         GrittyItems.ITEMS.register("meat_rack", () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
+    }
+
+    private static RegistryObject<Block> registerController(String name, MapColor color, SoundType sound, float strength) {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new com.grittycraft.multiblock.MultiblockControllerBlock(
+                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength)
+                )
+        );
+        GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 

@@ -44,6 +44,8 @@ public final class GrittyEvents {
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onLootTableLoad);
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(GrittyEvents::onPlayerLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) ->
+                com.grittycraft.multiblock.MultiblockCommands.register(e.getDispatcher()));
     }
 
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {

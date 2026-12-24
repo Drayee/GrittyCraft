@@ -2,6 +2,10 @@ package com.grittycraft.registry;
 
 import com.grittycraft.GrittyCraft;
 import com.grittycraft.block.DirtWorkbenchBlockEntity;
+import com.grittycraft.multiblock.HatchBlockEntity;
+import com.grittycraft.multiblock.MultiblockCatalog;
+import com.grittycraft.multiblock.MultiblockControllerBlockEntity;
+import com.grittycraft.station.StationCatalog;
 import com.grittycraft.workbench.AlloyWorkbenchBlockEntity;
 import com.grittycraft.workbench.WorkbenchCatalog;
 import net.minecraft.core.registries.Registries;
@@ -57,6 +61,26 @@ public final class GrittyBlockEntities {
                         .of(AlloyWorkbenchBlockEntity::new, powered.toArray(Block[]::new))
                         .build(null);
             });
+
+    public static final RegistryObject<BlockEntityType<MultiblockControllerBlockEntity>> MULTIBLOCK_CONTROLLER =
+            BLOCK_ENTITIES.register("multiblock_controller", () -> BlockEntityType.Builder
+                    .of(
+                            MultiblockControllerBlockEntity::new,
+                            StationCatalog.COKE_OVEN_CONTROLLER.get(),
+                            StationCatalog.BLAST_FURNACE_CONTROLLER.get(),
+                            MultiblockCatalog.ADVANCED_BLAST_FURNACE_CONTROLLER.get()
+                    )
+                    .build(null));
+
+    public static final RegistryObject<BlockEntityType<HatchBlockEntity>> MULTIBLOCK_HATCH =
+            BLOCK_ENTITIES.register("multiblock_hatch", () -> BlockEntityType.Builder
+                    .of(
+                            HatchBlockEntity::new,
+                            MultiblockCatalog.ITEM_INPUT_HATCH.get(),
+                            MultiblockCatalog.ITEM_OUTPUT_HATCH.get(),
+                            MultiblockCatalog.HV_POWER_PORT.get()
+                    )
+                    .build(null));
 
     private GrittyBlockEntities() {
     }

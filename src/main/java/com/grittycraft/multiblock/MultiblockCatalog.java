@@ -39,12 +39,12 @@ public final class MultiblockCatalog {
     public static final RegistryObject<Block> IRON_GRATE = reg("iron_grate", MapColor.METAL, SoundType.METAL, 3.5F, true);
 
     // --- 9 Functional ports, hatches, & advanced controller ---
-    public static final RegistryObject<Block> ADVANCED_BLAST_FURNACE_CONTROLLER = reg("advanced_blast_furnace_controller", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F, false);
+    public static final RegistryObject<Block> ADVANCED_BLAST_FURNACE_CONTROLLER = regController("advanced_blast_furnace_controller", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F);
     public static final RegistryObject<Block> COPPER_PIPE = reg("copper_pipe", MapColor.COLOR_ORANGE, SoundType.COPPER, 3.5F, true);
     public static final RegistryObject<Block> GRAPHITE_ELECTRODE_MOUNT = reg("graphite_electrode_mount", MapColor.COLOR_BLACK, SoundType.METAL, 4.5F, false);
-    public static final RegistryObject<Block> HV_POWER_PORT = reg("hv_power_port", MapColor.COLOR_YELLOW, SoundType.METAL, 5.0F, false);
-    public static final RegistryObject<Block> ITEM_INPUT_HATCH = reg("item_input_hatch", MapColor.METAL, SoundType.METAL, 4.0F, false);
-    public static final RegistryObject<Block> ITEM_OUTPUT_HATCH = reg("item_output_hatch", MapColor.METAL, SoundType.METAL, 4.0F, false);
+    public static final RegistryObject<Block> HV_POWER_PORT = regHatch("hv_power_port", MapColor.COLOR_YELLOW, SoundType.METAL, 5.0F);
+    public static final RegistryObject<Block> ITEM_INPUT_HATCH = regHatch("item_input_hatch", MapColor.METAL, SoundType.METAL, 4.0F);
+    public static final RegistryObject<Block> ITEM_OUTPUT_HATCH = regHatch("item_output_hatch", MapColor.METAL, SoundType.METAL, 4.0F);
     public static final RegistryObject<Block> TAP_HOLE = reg("tap_hole", MapColor.COLOR_ORANGE, SoundType.STONE, 4.0F, false);
     public static final RegistryObject<Block> TUYERE_PORT = reg("tuyere_port", MapColor.COLOR_GRAY, SoundType.METAL, 4.0F, false);
     public static final RegistryObject<Block> FIRE_EMBER = reg("fire_ember", MapColor.COLOR_ORANGE, SoundType.STONE, 2.5F, false);
@@ -58,6 +58,30 @@ public final class MultiblockCatalog {
 
     public static List<RegistryObject<Item>> allItems() {
         return Collections.unmodifiableList(ALL_ITEMS);
+    }
+
+    private static RegistryObject<Block> regController(String name, MapColor color, SoundType sound, float strength) {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new MultiblockControllerBlock(
+                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength)
+                )
+        );
+        RegistryObject<Item> item = GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ALL_ITEMS.add(item);
+        return block;
+    }
+
+    private static RegistryObject<Block> regHatch(String name, MapColor color, SoundType sound, float strength) {
+        RegistryObject<Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new HatchBlock(
+                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength)
+                )
+        );
+        RegistryObject<Item> item = GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ALL_ITEMS.add(item);
+        return block;
     }
 
     private static RegistryObject<Block> reg(String name, MapColor color, SoundType sound, float strength, boolean noOcclusion) {
