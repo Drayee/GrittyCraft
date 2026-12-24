@@ -30,6 +30,13 @@ public final class AlloyMaterials {
     public static final AlloyMaterial WOODS_METAL = solder("woods_metal", 0xFFA9AEB4, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
     public static final AlloyMaterial STERLING_SILVER = solder("sterling_silver", 0xFFE3E6EA, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
     public static final AlloyMaterial ELECTRUM = solder("electrum", 0xFFE6D38A, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    // coloured precious alloys (intermetallic colours)
+    public static final AlloyMaterial ROSE_GOLD = solder("rose_gold", 0xFFE8A090, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial GREEN_GOLD = solder("green_gold", 0xFFC9C46A, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial WHITE_GOLD = solder("white_gold", 0xFFDDE0E4, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial BLUE_GOLD = solder("blue_gold", 0xFF4A6FD0, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial PURPLE_GOLD = solder("purple_gold", 0xFF7A4AA8, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial BLACK_GOLD = solder("black_gold", 0xFF2E2E32, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
 
     // ---- iron and steel family ----
     public static final AlloyMaterial CAST_IRON = steel("cast_iron", 0xFF4E4E52, true, 300, 6.0F, 2.5F, AlloyMaterial.MiningTier.IRON);
@@ -51,11 +58,14 @@ public final class AlloyMaterials {
     public static final AlloyMaterial CONSTANTAN = functional("constantan", 0xFFC9B39B, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
     public static final AlloyMaterial INVAR = functional("invar", 0xFF9AA0A6, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
     public static final AlloyMaterial ALNICO = functional("alnico", 0xFF7E7A74, false, 0, 0.0F, 0.0F, AlloyMaterial.MiningTier.IRON);
+    public static final AlloyMaterial SHAPE_MEMORY_ALLOY = functional("shape_memory_alloy", 0xFFA8B0B8, true, 700, 8.0F, 3.0F, AlloyMaterial.MiningTier.DIAMOND);
+    public static final AlloyMaterial MAGNETIC_ALLOY = functional("magnetic_alloy", 0xFF5A6470, true, 520, 7.5F, 2.8F, AlloyMaterial.MiningTier.DIAMOND);
 
     // ---- high-temperature and special materials ----
     public static final AlloyMaterial INCONEL_718 = superalloy("inconel_718", 0xFF8C9499, true, 700, 8.5F, 3.5F, AlloyMaterial.MiningTier.DIAMOND);
     public static final AlloyMaterial TUNGSTEN_COPPER = superalloy("tungsten_copper", 0xFF8B6B4A, true, 520, 8.0F, 3.0F, AlloyMaterial.MiningTier.DIAMOND);
     public static final AlloyMaterial TUNGSTEN_CARBIDE = superalloy("tungsten_carbide", 0xFF3E4145, true, 950, 10.0F, 4.0F, AlloyMaterial.MiningTier.NETHERITE);
+    public static final AlloyMaterial SUPERCONDUCTING_ALLOY = superalloy("superconducting_alloy", 0xFF5F7FCF, true, 650, 8.0F, 3.0F, AlloyMaterial.MiningTier.DIAMOND);
 
     private AlloyMaterials() {
     }

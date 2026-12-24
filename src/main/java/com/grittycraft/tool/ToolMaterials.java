@@ -124,6 +124,9 @@ public final class ToolMaterials {
     public static final ToolMaterial TUNGSTEN_COPPER = alloyMaterial(AlloyMaterials.TUNGSTEN_COPPER);
     public static final ToolMaterial TUNGSTEN_CARBIDE = alloyMaterial(AlloyMaterials.TUNGSTEN_CARBIDE);
     public static final ToolMaterial INCONEL_718 = alloyMaterial(AlloyMaterials.INCONEL_718);
+    public static final ToolMaterial SHAPE_MEMORY_ALLOY = alloyMaterial(AlloyMaterials.SHAPE_MEMORY_ALLOY);
+    public static final ToolMaterial MAGNETIC_ALLOY = alloyMaterial(AlloyMaterials.MAGNETIC_ALLOY);
+    public static final ToolMaterial SUPERCONDUCTING_ALLOY = alloyMaterial(AlloyMaterials.SUPERCONDUCTING_ALLOY);
 
     public static final ToolMaterial BRANCH = register(new ToolMaterial(
             BRANCH_ID,

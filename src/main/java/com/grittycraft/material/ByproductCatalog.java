@@ -25,6 +25,7 @@ public final class ByproductCatalog {
     public static final RegistryObject<Item> BISMUTH = reg("bismuth", 0xFFB7A6C9);
     public static final RegistryObject<Item> CADMIUM = reg("cadmium", 0xFFD4B25A);
     public static final RegistryObject<Item> NIOBIUM = reg("niobium", 0xFF7A8AA0);
+    public static final RegistryObject<Item> NEODYMIUM = reg("neodymium", 0xFF8FA3B8);
 
     private ByproductCatalog() {
     }
