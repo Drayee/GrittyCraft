@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:workbench",
+  "pattern": [
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "grittycraft:blood_glue"
+    }
+  },
+  "result": {
+    "id": "grittycraft:glue",
+    "count": 1
+  },
+  "time": 60
+}

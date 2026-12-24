@@ -34,6 +34,7 @@ public final class GrittyItems {
     public static final RegistryObject<Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TREE_RESIN = ITEMS.register("tree_resin", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new Item(new Item.Properties()));

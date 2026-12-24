@@ -91,6 +91,7 @@ public final class GrittyCreativeTabs {
                         out.accept(GrittyItems.SOFT_BRANCH.get());
                         out.accept(GrittyItems.TREE_RESIN.get());
                         out.accept(GrittyItems.BLOOD_GLUE.get());
+                        out.accept(GrittyItems.GLUE.get());
                         out.accept(ProcessingCatalog.GRASS_MESH.get());
                         out.accept(ProcessingCatalog.SILK_MESH.get());
                         out.accept(ProcessingCatalog.COPPER_MESH.get());
