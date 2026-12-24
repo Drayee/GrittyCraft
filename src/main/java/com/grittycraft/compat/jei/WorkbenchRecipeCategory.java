@@ -39,7 +39,7 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
             RecipeType.create(GrittyCraft.MODID, "workbench", WorkbenchCraftingRecipe.class);
 
     private static final ResourceLocation FOOD_ICON =
-            ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/sprites/hud/food_full.png");
+            ResourceLocation.withDefaultNamespace("hud/food_full");
 
     private static final int WIDTH = 176;
     private static final int HEIGHT = 78;
@@ -67,7 +67,7 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     public WorkbenchRecipeCategory(IGuiHelper guiHelper) {
         this.background = guiHelper.createBlankDrawable(WIDTH, HEIGHT);
         this.icon = guiHelper.createDrawableItemLike(GrittyItems.DIRT_WORKBENCH.get());
-        this.foodIcon = guiHelper.createDrawable(FOOD_ICON, 0, 0, 9, 9);
+        this.foodIcon = guiHelper.createDrawableSprite(FOOD_ICON, 9, 9);
     }
 
     @Override
