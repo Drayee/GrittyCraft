@@ -49,6 +49,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         super(GrittyMenus.WORKBENCH.get(), containerId);
         this.workbench = workbench;
         this.config = workbench.getConfig();
+        workbench.setOwner(inventory.player);
 
         int auxCount = this.config.materialSlots();
         int toolCount = this.config.toolSlots();
