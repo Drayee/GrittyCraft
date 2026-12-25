@@ -132,6 +132,11 @@ public final class GrittyItems {
             }
     );
 
+    public static final DeferredHolder<Item, Item> ORE_PROSPECTOR = ITEMS.register(
+            "ore_prospector",
+            () -> new com.grittycraft.worldgen.ProspectorItem(new Item.Properties().stacksTo(1).durability(96))
+    );
+
     static {
         Blades.registerBladeItem(ToolType.AXE, AXE_BLADE);
         Blades.registerBladeItem(ToolType.SHOVEL, SHOVEL_BLADE);

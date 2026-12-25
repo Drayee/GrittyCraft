@@ -1,0 +1,21 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 100,
+  "hunger": 0.5,
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "grittycraft:raw_pentlandite"
+    }
+  },
+  "result": {
+    "id": "grittycraft:raw_pentlandite_block",
+    "count": 1
+  }
+}

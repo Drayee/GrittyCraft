@@ -6,7 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "grittycraft:limonite_ore"
+          "name": "grittycraft:raw_limonite",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ],
       "conditions": [

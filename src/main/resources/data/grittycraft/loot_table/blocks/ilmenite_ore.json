@@ -6,7 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "grittycraft:ilmenite_ore"
+          "name": "grittycraft:raw_ilmenite",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
         }
       ],
       "conditions": [

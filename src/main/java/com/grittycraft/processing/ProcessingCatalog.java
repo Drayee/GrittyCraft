@@ -153,12 +153,33 @@ public final class ProcessingCatalog {
             "wolframite"
     );
 
+    /** Ore ids that have no raw-ore drop (gems / non-metallic minerals): their veins use ore in the core too. */
+    public static final List<String> NO_RAW_ORE_IDS = List.of(
+            "bituminous_coal", "calcite", "halite", "native_sulfur"
+    );
+
     static {
         for (String oreId : ORE_VEIN_IDS) {
             registerBlock(
                     oreId + "_ore",
                     () -> new Block(BlockBehaviour.Properties.of()
                             .mapColor(MapColor.STONE)
+                            .sound(SoundType.STONE)
+                            .strength(3.0F, 3.0F)
+                            .requiresCorrectToolForDrops())
+            );
+            registerBlock(
+                    "deepslate_" + oreId + "_ore",
+                    () -> new Block(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.DEEPSLATE)
+                            .sound(SoundType.DEEPSLATE)
+                            .strength(4.5F, 6.0F)
+                            .requiresCorrectToolForDrops())
+            );
+            registerBlock(
+                    "raw_" + oreId + "_block",
+                    () -> new Block(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
                             .sound(SoundType.STONE)
                             .strength(3.0F, 3.0F)
                             .requiresCorrectToolForDrops())

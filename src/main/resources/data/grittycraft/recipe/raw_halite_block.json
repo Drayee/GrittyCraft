@@ -1,0 +1,21 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 100,
+  "hunger": 0.5,
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "grittycraft:raw_halite"
+    }
+  },
+  "result": {
+    "id": "grittycraft:raw_halite_block",
+    "count": 1
+  }
+}

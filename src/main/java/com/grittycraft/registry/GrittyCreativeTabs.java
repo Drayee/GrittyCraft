@@ -79,6 +79,7 @@ public final class GrittyCreativeTabs {
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_SPEAR.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ModularToolItem.createWithParts(GrittyItems.MODULAR_DAGGER.get(), ToolPartsComponent.DEFAULT));
                         out.accept(ProcessingCatalog.HAND_SIEVE.get());
+                        out.accept(GrittyItems.ORE_PROSPECTOR.get());
                         CraftingToolCatalog.TOOLS.values().forEach(item -> out.accept(item.get()));
                         // Every material variant of every blade and handle part, following the Tinkers part design
                         // (one item per part type, material stored in a data component).
@@ -145,6 +146,16 @@ public final class GrittyCreativeTabs {
                             Item rawItem = findItem("raw_" + oreId);
                             if (rawItem != null) {
                                 out.accept(rawItem);
+                            }
+                        }
+                        for (String oreId : ProcessingCatalog.ORE_VEIN_IDS) {
+                            Item deepslateItem = findItem("deepslate_" + oreId + "_ore");
+                            if (deepslateItem != null) {
+                                out.accept(deepslateItem);
+                            }
+                            Item rawBlockItem = findItem("raw_" + oreId + "_block");
+                            if (rawBlockItem != null) {
+                                out.accept(rawBlockItem);
                             }
                         }
                         for (String oreId : ProcessingCatalog.ORE_VEIN_IDS) {
