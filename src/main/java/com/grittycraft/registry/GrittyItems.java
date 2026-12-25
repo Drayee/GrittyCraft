@@ -134,7 +134,7 @@ public final class GrittyItems {
 
     public static final DeferredHolder<Item, Item> ORE_PROSPECTOR = ITEMS.register(
             "ore_prospector",
-            () -> new com.grittycraft.worldgen.ProspectorItem(new Item.Properties().stacksTo(1).durability(96))
+            () -> new BlockItem(GrittyBlocks.ORE_PROSPECTOR.get(), new Item.Properties())
     );
 
     static {

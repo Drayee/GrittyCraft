@@ -548,8 +548,11 @@
   "block.grittycraft.deepslate_wolframite_ore": "Deepslate Wolframite",
   "block.grittycraft.raw_wolframite_block": "Raw Wolframite Block",
   "item.grittycraft.ore_prospector": "Ore Prospector",
-  "tooltip.grittycraft.ore_prospector": "Right-click to scan a 3x3 column down to bedrock (no exact positions)",
+  "tooltip.grittycraft.ore_prospector": "Right-click to start a 10-second scan and report ores in a 3x3 column to bedrock (no exact positions)",
   "message.grittycraft.prospector.header": "Survey (%sx%s, Y %s to %s):",
   "message.grittycraft.prospector.empty": "No ores detected",
-  "message.grittycraft.prospector.more": "... and %s more types, %s blocks total"
+  "message.grittycraft.prospector.more": "... and %s more types, %s blocks total",
+  "block.grittycraft.ore_prospector": "Ore Prospector",
+  "message.grittycraft.prospector.started": "Prospector activated, scanning for 10 seconds...",
+  "message.grittycraft.prospector.busy": "Prospector is already scanning"
 }

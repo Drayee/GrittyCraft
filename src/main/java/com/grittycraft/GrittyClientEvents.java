@@ -57,5 +57,9 @@ public final class GrittyClientEvents {
                 GrittyBlockEntities.MULTIBLOCK_CONTROLLER.get(),
                 MultiblockRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                GrittyBlockEntities.ORE_PROSPECTOR.get(),
+                com.grittycraft.worldgen.ProspectorRenderer::new
+        );
     }
 }

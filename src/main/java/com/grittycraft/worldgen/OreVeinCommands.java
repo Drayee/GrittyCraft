@@ -40,7 +40,22 @@ public final class OreVeinCommands {
                 .executes(ctx -> locateNearest(ctx.getSource()))
                 .then(Commands.literal("audit").executes(ctx -> runAudit(ctx.getSource())))
                 .then(Commands.literal("survey").executes(ctx -> runSurvey(ctx.getSource())))
-                .then(Commands.literal("sizes").executes(ctx -> runSizes(ctx.getSource()))));
+                .then(Commands.literal("sizes").executes(ctx -> runSizes(ctx.getSource())))
+                .then(Commands.literal("test_prospector").executes(ctx -> runTestProspector(ctx.getSource()))));
+    }
+
+    private static int runTestProspector(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof net.minecraft.world.entity.player.Player player)) {
+            source.sendFailure(Component.literal("必须由玩家执行"));
+            return 0;
+        }
+        net.minecraft.core.BlockPos pos = player.blockPosition();
+        net.minecraft.world.level.block.state.BlockState state = source.getLevel().getBlockState(pos);
+        if (!(state.getBlock() instanceof com.grittycraft.worldgen.ProspectorBlock)) {
+            source.getLevel().setBlock(pos, com.grittycraft.registry.GrittyBlocks.ORE_PROSPECTOR.get().defaultBlockState(), 3);
+            state = source.getLevel().getBlockState(pos);
+        }
+        return com.grittycraft.worldgen.ProspectorBlock.startScan(state, source.getLevel(), pos, player) ? 1 : 0;
     }
 
     private static int runSizes(CommandSourceStack source) {
@@ -77,8 +92,7 @@ public final class OreVeinCommands {
             source.sendFailure(Component.literal("必须由玩家执行"));
             return 0;
         }
-        new net.minecraft.world.item.ItemStack(com.grittycraft.registry.GrittyItems.ORE_PROSPECTOR.get())
-                .use(player.level(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        com.grittycraft.worldgen.ProspectorScan.scan(player.level(), player.blockPosition(), player);
         return 1;
     }
 

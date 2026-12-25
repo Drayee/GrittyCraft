@@ -548,8 +548,11 @@
   "block.grittycraft.deepslate_wolframite_ore": "深板岩黑钨矿",
   "block.grittycraft.raw_wolframite_block": "粗黑钨矿块",
   "item.grittycraft.ore_prospector": "探矿仪",
-  "tooltip.grittycraft.ore_prospector": "右键扫描脚下 3×3 直到基岩的所有矿物（不显示具体位置）",
+  "tooltip.grittycraft.ore_prospector": "右键启动 10 秒探矿扫描，完成后显示脚下 3×3 直到基岩的矿物种类与数量（不显示坐标）",
   "message.grittycraft.prospector.header": "探矿结果（%s×%s，Y %s→%s）：",
   "message.grittycraft.prospector.empty": "未探测到矿物",
-  "message.grittycraft.prospector.more": "……另有 %s 种矿物，共 %s 块"
+  "message.grittycraft.prospector.more": "……另有 %s 种矿物，共 %s 块",
+  "block.grittycraft.ore_prospector": "探矿仪",
+  "message.grittycraft.prospector.started": "探矿仪启动，正在扫描 10 秒……",
+  "message.grittycraft.prospector.busy": "探矿仪正在扫描中，请稍候"
 }

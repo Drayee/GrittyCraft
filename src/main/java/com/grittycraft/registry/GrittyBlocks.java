@@ -22,6 +22,15 @@ public final class GrittyBlocks {
                     .sound(SoundType.GRAVEL))
     );
 
+    public static final DeferredHolder<Block, Block> ORE_PROSPECTOR = BLOCKS.register(
+            "ore_prospector",
+            () -> new com.grittycraft.worldgen.ProspectorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
     private GrittyBlocks() {
     }
 }

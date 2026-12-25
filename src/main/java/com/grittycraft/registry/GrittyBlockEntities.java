@@ -93,4 +93,10 @@ public final class GrittyBlockEntities {
 
     private GrittyBlockEntities() {
     }
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.grittycraft.worldgen.ProspectorBlockEntity>> ORE_PROSPECTOR =
+            BLOCK_ENTITIES.register("ore_prospector", () -> BlockEntityType.Builder
+                    .of(com.grittycraft.worldgen.ProspectorBlockEntity::new,
+                            GrittyBlocks.ORE_PROSPECTOR.get())
+                    .build(null));
 }

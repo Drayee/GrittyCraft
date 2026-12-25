@@ -5,20 +5,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -27,26 +20,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Prospecting tool: right-click scans a 3x3 vertical column from the player's feet down to
- * bedrock and reports every ore type with its block count. Individual ore positions are not
- * revealed.
+ * Shared 3x3-to-bedrock ore survey used by the Prospector Block and the debug command.
+ * Reports ore types and block counts in chat; exact deposit positions are not revealed.
  */
-public class ProspectorItem extends Item {
+public final class ProspectorScan {
     public static final int RADIUS = 1;
     private static final TagKey<Block> PROSPECTABLE_ORES = TagKey.create(
             Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("grittycraft", "prospectable_ores"));
 
-    public ProspectorItem(Properties properties) {
-        super(properties);
+    private ProspectorScan() {
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide) {
-            return InteractionResultHolder.sidedSuccess(stack, true);
-        }
-        BlockPos origin = player.blockPosition();
+    /** Runs the survey centered on {@code origin} and prints the result to {@code player}. */
+    public static void scan(Level level, BlockPos origin, Player player) {
         int topY = origin.getY();
         int bottomY = level.getMinBuildHeight() + 1;
 
@@ -93,19 +79,6 @@ public class ProspectorItem extends Item {
                         .withStyle(ChatFormatting.GRAY), false);
             }
         }
-
-        level.playSound(null, origin, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.8F, 1.0F);
-        stack.hurtAndBreak(1, (ServerLevel) level,
-                player instanceof ServerPlayer serverPlayer ? serverPlayer : null,
-                broken -> player.onEquippedItemBroken(broken,
-                        hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND
-                                : net.minecraft.world.entity.EquipmentSlot.OFFHAND));
-        return InteractionResultHolder.consume(stack);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.grittycraft.ore_prospector")
-                .withStyle(ChatFormatting.GRAY));
+        level.playSound(null, origin, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.0F);
     }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "scanning=false": {
+      "model": "grittycraft:block/ore_prospector"
+    },
+    "scanning=true": {
+      "model": "grittycraft:block/ore_prospector"
+    }
+  }
+}
