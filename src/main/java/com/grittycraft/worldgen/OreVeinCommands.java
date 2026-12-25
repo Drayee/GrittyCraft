@@ -39,7 +39,37 @@ public final class OreVeinCommands {
         dispatcher.register(Commands.literal("grittyvein")
                 .executes(ctx -> locateNearest(ctx.getSource()))
                 .then(Commands.literal("audit").executes(ctx -> runAudit(ctx.getSource())))
-                .then(Commands.literal("survey").executes(ctx -> runSurvey(ctx.getSource()))));
+                .then(Commands.literal("survey").executes(ctx -> runSurvey(ctx.getSource())))
+                .then(Commands.literal("sizes").executes(ctx -> runSizes(ctx.getSource()))));
+    }
+
+    private static int runSizes(CommandSourceStack source) {
+        long seed = source.getLevel().getSeed();
+        for (OreVeinDefinitions.VeinType type : OreVeinDefinitions.VEINS) {
+            int count = 0, min = Integer.MAX_VALUE, max = 0, giant = 0, maxBranches = 0;
+            long sum = 0;
+            for (int rx = -10; rx < 10; rx++) {
+                for (int rz = -10; rz < 10; rz++) {
+                    OreVeinDefinitions.PlacedVein v = OreVeinDefinitions.getVein(seed, rx, rz, type);
+                    if (v == null) continue;
+                    OreVeinFeature.VeinPlan plan = OreVeinFeature.plan(v);
+                    count++;
+                    sum += plan.targetBlocks();
+                    min = Math.min(min, plan.targetBlocks());
+                    max = Math.max(max, plan.targetBlocks());
+                    if (plan.giant()) giant++;
+                    maxBranches = Math.max(maxBranches, plan.mainBranches() + plan.extraBranchBudget());
+                }
+            }
+            final int fCount = count, fMin = min, fMax = max, fAvg = count == 0 ? 0 : (int) (sum / count);
+            final int fBranches = maxBranches, fGiant = giant;
+            final OreVeinDefinitions.VeinType fType = type;
+            source.sendSuccess(() -> Component.literal(String.format(
+                    "[矿脉规模] %s: 出现 %d/400 区域 | 目标 %d~%d (均值 %d) | 最多 %d 枝 | 巨脉 %d",
+                    fType.displayName(), fCount, fCount == 0 ? 0 : fMin, fMax,
+                    fAvg, fBranches, fGiant)), false);
+        }
+        return 1;
     }
 
     private static int runSurvey(CommandSourceStack source) {
@@ -86,7 +116,11 @@ public final class OreVeinCommands {
         String ores = found.type().displayName()
                 + " | 矿石: " + found.type().stoneOre()
                 + " / " + found.type().deepslateOre()
-                + " | 核心: " + (found.type().rawBlock() == null ? "矿石" : found.type().rawBlock());
+                + " | 核心: " + (found.type().rawBlock() == null ? "矿石" : found.type().rawBlock())
+                + " | 规模: " + found.type().minBlocks() + "-" + found.type().maxBlocks()
+                + " 块, 最多 " + found.type().maxBranches() + " 枝"
+                + " (巨脉 " + OreVeinDefinitions.GIANT_MIN_BLOCKS + "-" + OreVeinDefinitions.GIANT_MAX_BLOCKS + " 块 / "
+                + OreVeinDefinitions.GIANT_MAX_BRANCHES + " 枝)";
         source.sendSuccess(() -> Component.literal(String.format(
                 "最近矿脉: %s | 中心: (%d, %d, %d) | 水平距离: %d 格 | 高度: Y %d..%d | %s",
                 found.type().displayName(),
