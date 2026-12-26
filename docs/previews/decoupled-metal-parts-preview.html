@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 解耦金属配件预览（灰度底图 × 全金属着色）</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,-apple-system,sans-serif; padding:24px; max-width:1050px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  h2 { font-size:15px; color:#e2b87d; margin:20px 0 10px; border-bottom:1px solid #2b313d; padding-bottom:6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .mbtn { background:#1f242d; border:1px solid #353d4c; color:#e6e8ec; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:7px; }
+  .mbtn.active { border-color:#e5a93c; background:#2c281f; font-weight:700; }
+  .swatch { width:12px; height:12px; border-radius:3px; border:1px solid rgba(255,255,255,0.25); display:inline-block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+  .card { background:#1f242d; border:1px solid #323946; border-radius:8px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .pair { display:flex; align-items:center; gap:8px; }
+  .slot { width:68px; height:68px; background:#8B8B8B; border:2px solid #373737; border-right-color:#FFF; border-bottom-color:#FFF; display:flex; align-items:center; justify-content:center; }
+  .slot.mini { width:42px; height:42px; }
+  .slot canvas { width:58px; height:58px; image-rendering:pixelated; }
+  .slot.mini img { width:34px; height:34px; image-rendering:pixelated; }
+  .name { font-size:13px; font-weight:600; }
+  .id { font-size:10px; color:#8f98a8; font-family:Consolas,monospace; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 解耦金属配件系统（1 套灰度贴图 × 任意金属/合金）</h1>
+<div class="hint">
+  与本模组现有 <code>AlloyClientColors</code>（锭/板/粒/粉）完全一致：全部 <strong>7 款通用金属配件</strong>均采用白亮归一化灰度贴图，
+  仅需按金属主色 <code>ItemColor</code> 着色，即可零重复贴图扩展到铜、锡、铅、银、青铜、黄铜、铁、钢、不锈钢、钛、钨等任意金属！
+</div>
+
+<h2>一、点击切换金属材质</h2>
+<div class="bar" id="bar"><button class="mbtn" data-hex="#E07E56" data-name="铜"><span class="swatch" style="background:#E07E56"></span>铜</button>
+<button class="mbtn" data-hex="#CFD8DE" data-name="锡"><span class="swatch" style="background:#CFD8DE"></span>锡</button>
+<button class="mbtn" data-hex="#788094" data-name="铅"><span class="swatch" style="background:#788094"></span>铅</button>
+<button class="mbtn" data-hex="#C5D4CC" data-name="锌"><span class="swatch" style="background:#C5D4CC"></span>锌</button>
+<button class="mbtn" data-hex="#E4ECF2" data-name="银"><span class="swatch" style="background:#E4ECF2"></span>银</button>
+<button class="mbtn active" data-hex="#C88A46" data-name="青铜"><span class="swatch" style="background:#C88A46"></span>青铜</button>
+<button class="mbtn" data-hex="#E8BE56" data-name="黄铜"><span class="swatch" style="background:#E8BE56"></span>黄铜</button>
+<button class="mbtn" data-hex="#D8D8D8" data-name="铁"><span class="swatch" style="background:#D8D8D8"></span>铁</button>
+<button class="mbtn" data-hex="#FAD64A" data-name="金"><span class="swatch" style="background:#FAD64A"></span>金</button>
+<button class="mbtn" data-hex="#8E99A8" data-name="钢"><span class="swatch" style="background:#8E99A8"></span>钢</button>
+<button class="mbtn" data-hex="#D2DCE6" data-name="不锈钢"><span class="swatch" style="background:#D2DCE6"></span>不锈钢</button>
+<button class="mbtn" data-hex="#DCE4EC" data-name="铝"><span class="swatch" style="background:#DCE4EC"></span>铝</button>
+<button class="mbtn" data-hex="#B6A8C8" data-name="钛"><span class="swatch" style="background:#B6A8C8"></span>钛</button>
+<button class="mbtn" data-hex="#5C6370" data-name="钨"><span class="swatch" style="background:#5C6370"></span>钨</button></div>
+
+<h2>二、实时着色效果（左：当前金属着色 · 右：共享灰度底图）</h2>
+<div class="grid" id="grid"></div>
+
+<script>
+const PARTS = [{"id": "gear", "zh": "齿轮", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIklEQVR4nI1Tsa2EMAxN0C+pGIQSGiZgAEomoMgYlMyQESgYAQkqREWBqKFB1FDc6UXfUULu0D3JMjHPjv0MjD0giqIX7InzlYxn4DxPJ+4Ujf7JABEomYzi0zQpoyJ/ViXGWNd1ysdxbMXrumbHcdzpjJtdUPK2bQ5xWRblgyBgeZ6zvu/5xw42I7ksS+WzLNOxfd+d4oxmhl/XVZkQQgs1juOrbVtl4EgptQYetX5dl3VzVVV6vDAMue/7bJ5nzSmKQl3s4WAm/wrSxIMYSZJYLzEz2jZHGIbBSm6aRgnJTR2wKqoMoG3gW7KzheO2ZzPRbNsEp9ullDqIVQkhLGKaptaZunC+A3wkAFS+t/2pkKUBPM2GM4rcZ77zHvHL7/wGhHLoYCQavhkAAAAASUVORK5CYII="}, {"id": "rod", "zh": "金属棍", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASUlEQVR4nGNgoDews7P7D8JkawaBe/fuwQ1hIkXzwYMHGe7fv89w5coV8m3etGkTaV6wG9X8fyQEGAiANFRVVZGnGQYoyiSUAAB4L6LzYJOLyQAAAABJRU5ErkJggg=="}, {"id": "nail", "zh": "金属钉", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcUlEQVR4nGNgoAewsrL6D8JkawaBe/fukWeIFdT2gTXEysrq/4YNG7AawkSM5rKyMoYzZ86A+dbW1gyKiopweRZiNe/bt4/h2LFjjFBD/hPt7JqaGvL9XDP0NN+7d49kzSjROG/ePJTQJtkFZGcYSgAA0fWAA0819PkAAAAASUVORK5CYII="}, {"id": "nut", "zh": "六角螺母", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3ElEQVR4nMWSsQ2EMAxFzYl5qKhSMkWKVBmCIZiDgjIT0CUVFQOAlEU4fY5YueCTrsNSpNhx/F8cEz1tlRRUSh1SPIQg5t8uS7Zt2yEVrsrL3nva9/3013Xls6ZpTn8YBplEXcpQcs4dWmtWwx6xdJaT1HkRKENlmiYsVrn2Yl9eUlBrTSUBYrBlWeQeqAxrHMev918UFGNkP/WhzpO6riNrLRljJDDOmeeZ/VpK6vueUdu2FdFvBcIH6XwGKNIlrFQEBvX8G6uyYuoFUHNL2OUM/BzNcur+GuNH7A1GdJJnrsJVvQAAAABJRU5ErkJggg=="}, {"id": "shears_blade", "zh": "剪刀单刃", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVR4nGNgGFLAzs7uPwiTrRkE7t27h2IIE7GaDx48yHD//n2GK1eukG/zpk2bSPOCHaWaq6qqCGpmxKXZxsaGwcLCAszv6elhOHToEFa1jPg0nzhxguHIkSM4NYMACy7NIFtJAnZQP6P7l1DAMSFzYM4mBaD4DZtt+Pw/OAAAxotnxaYhnGYAAAAASUVORK5CYII="}, {"id": "armor_scale", "zh": "盔甲鳞片", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nN1SsQ0DIQz0vxiHASgQG7ADBeMwAgWrgL5gAHpGITJJpDz4w3eRcg3yyXdnMAC/xjYSSqn2TZBSOmnYKI4xQq2VFJdS8GifJmxsQrExBqSUIIToXM4ZjuOAEMJkulNJ2IhirXWvrbWd897fMyjPUaf6PdHSgAKVPhmklDa8P+f81IRvgOnOuWkL+900NKHARuKV0EYhbmFMJw0okyvxEkqptvqZf4AHJMdQVRWDzxQAAAAASUVORK5CYII="}, {"id": "rail_bar", "zh": "铁轨条", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXElEQVR4nNWOQQqAUAhEbQ7m3RUXHsC9R6lVEB+N4hfRrNQ3zEj0tZbjwszrPqvqJYYxUUTatophPGRmG1Ax0KQwHiKiNVcMj38wHeDurbliuF35eoCZteYz9mNtBMUgFsKRrcoAAAAASUVORK5CYII="}];
+function loadImg(u) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; }); }
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n>>16)&255, (n>>8)&255, n&255]; }
+
+(async () => {
+  const imgs = {};
+  for (const p of PARTS) imgs[p.id] = await loadImg(p.img);
+  const grid = document.getElementById('grid');
+  const cards = [];
+  for (const p of PARTS) {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="pair">
+        <div class="slot"><canvas width="16" height="16"></canvas></div>
+        <div class="slot mini" title="共享灰度底图"><img src="${p.img}"/></div>
+      </div>
+      <div class="name"></div>
+      <div class="id">${p.id}</div>
+    `;
+    grid.appendChild(el);
+    cards.push({ p, ctx: el.querySelector('canvas').getContext('2d'), title: el.querySelector('.name') });
+  }
+
+  function render(hex, mname) {
+    const [r, g, b] = hexRgb(hex);
+    for (const c of cards) {
+      c.ctx.imageSmoothingEnabled = false;
+      c.ctx.clearRect(0, 0, 16, 16);
+      c.ctx.drawImage(imgs[c.p.id], 0, 0);
+      const id = c.ctx.getImageData(0, 0, 16, 16);
+      for (let i = 0; i < id.data.length; i += 4) {
+        if (id.data[i+3] > 0) {
+          id.data[i]   = Math.round(id.data[i]   * r / 255);
+          id.data[i+1] = Math.round(id.data[i+1] * g / 255);
+          id.data[i+2] = Math.round(id.data[i+2] * b / 255);
+        }
+      }
+      c.ctx.putImageData(id, 0, 0);
+      c.title.textContent = mname + c.p.zh.replace(/^金属/, '');
+    }
+  }
+
+  document.querySelectorAll('.mbtn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.mbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.hex, btn.dataset.name);
+    };
+  });
+  render('#C88A46', '青铜');
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -22,8 +23,12 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -33,12 +38,14 @@ import org.jetbrains.annotations.Nullable;
 public class MultiblockControllerBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final MapCodec<MultiblockControllerBlock> CODEC = simpleCodec(MultiblockControllerBlock::new);
     public static final BooleanProperty FORMED = BooleanProperty.create("formed");
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public MultiblockControllerBlock(Properties properties) {
-        super(properties.noOcclusion().lightLevel(state -> state.getValue(FORMED) ? 13 : 0));
+        super(properties.noOcclusion().lightLevel(state -> state.getValue(LIT) ? 13 : 0));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(FORMED, false));
+                .setValue(FORMED, false)
+                .setValue(LIT, false));
     }
 
     @Override
@@ -53,15 +60,44 @@ public class MultiblockControllerBlock extends HorizontalDirectionalBlock implem
     }
 
     @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (state.getValue(FORMED) && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity ctrl) {
+            MultiblockPattern p = !ctrl.getFormedPatternId().isEmpty()
+                    ? MultiblockDefinitions.get(ctrl.getFormedPatternId())
+                    : MultiblockDefinitions.forController(state.getBlock());
+            if (p != null) {
+                return MultiblockCollisionShapes.getCollisionShape(
+                        p.id(), p.controllerX(), p.controllerY(), p.controllerZ(), state.getValue(FACING));
+            }
+        }
+        return Shapes.block();
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (state.getValue(FORMED) && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity ctrl) {
+            MultiblockPattern p = !ctrl.getFormedPatternId().isEmpty()
+                    ? MultiblockDefinitions.get(ctrl.getFormedPatternId())
+                    : MultiblockDefinitions.forController(state.getBlock());
+            if (p != null) {
+                return MultiblockCollisionShapes.getOutlineShape(
+                        p.id(), p.controllerX(), p.controllerY(), p.controllerZ(), state.getValue(FACING));
+            }
+        }
+        return Shapes.block();
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, FORMED);
+        builder.add(FACING, FORMED, LIT);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(FORMED, false);
+                .setValue(FORMED, false)
+                .setValue(LIT, false);
     }
 
     @Nullable
@@ -93,6 +129,13 @@ public class MultiblockControllerBlock extends HorizontalDirectionalBlock implem
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (state.getValue(FORMED)) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                    && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity controller) {
+                controller.openFurnaceGui(serverPlayer);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
@@ -100,7 +143,11 @@ public class MultiblockControllerBlock extends HorizontalDirectionalBlock implem
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity controller) {
-            controller.reportStatus(serverPlayer);
+            if (controller.isFormed()) {
+                controller.openFurnaceGui(serverPlayer);
+            } else {
+                controller.reportStatus(serverPlayer);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

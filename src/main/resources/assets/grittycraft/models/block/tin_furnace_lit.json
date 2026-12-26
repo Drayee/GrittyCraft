@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/tin_furnace",
+  "textures": {
+    "fire": "grittycraft:block/metal_furnace_fire"
+  }
+}

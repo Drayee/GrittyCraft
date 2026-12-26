@@ -1,0 +1,17 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 60,
+  "hunger": 0.25,
+  "tool": "grittycraft:tools/axe",
+  "ingredients": [
+    {
+      "item": "minecraft:jungle_planks"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:rough_jungle_plank",
+    "count": 2
+  }
+}

@@ -13,6 +13,23 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 // Include generated resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// Isolated development-only test sourceSet (GameTests + optional client control bridge).
+// Never packaged into the release jar produced by ./gradlew build.
+sourceSets {
+    devtest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+def playtestStandalone = providers.gradleProperty('standalone').map { it.toBoolean() }.orElse(false)
+def playtestWithBridge = providers.gradleProperty('withDevBridge').map { it.toBoolean() }.orElse(false)
+def playtestRound = providers.gradleProperty('playtestRound').orElse('dev')
+def playtestSeed = providers.gradleProperty('playtestSeed').orElse('1001')
+def playtestBridgePort = providers.gradleProperty('bridgePort').orElse('0')
+def playtestAutoExit = providers.gradleProperty('autoExit').map { it.toBoolean() }.orElse(false)
+def playtestReportDir = layout.buildDirectory.dir('playtest-reports').get().asFile.absolutePath
+
 repositories {
     // Locally built artifacts (DevLaunch: tiny launcher library, compiled from source)
     maven {
@@ -43,21 +60,55 @@ neoRepos.each { repositories.add(it) }
 neoForge {
     version = '21.1.268'
 
+    addModdingDependenciesTo(sourceSets.devtest)
+
+    mods {
+        grittycraft {
+            sourceSet sourceSets.main
+        }
+        grittycraft_devtest {
+            sourceSet sourceSets.devtest
+        }
+    }
+
     runs {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+            if (playtestWithBridge.get()) {
+                loadedMods = [mods.grittycraft, mods.grittycraft_devtest]
+                systemProperty 'grittycraft.devBridge', 'true'
+                systemProperty 'grittycraft.bridgePort', playtestBridgePort.get()
+                systemProperty 'grittycraft.playtestRound', playtestRound.get()
+                systemProperty 'grittycraft.playtestReportDir', playtestReportDir
+                systemProperty 'grittycraft.playtestSeed', playtestSeed.get()
+                systemProperty 'grittycraft.autoExit', playtestAutoExit.get().toString()
+            } else {
+                loadedMods = [mods.grittycraft]
+            }
         }
 
         server {
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+            loadedMods = [mods.grittycraft]
+            if (playtestStandalone.get()) {
+                gameDirectory = file('run-standalone')
+            }
         }
 
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'grittycraft_devtest'
+            systemProperty 'grittycraft.playtestRound', playtestRound.get()
+            systemProperty 'grittycraft.playtestSeed', playtestSeed.get()
+            systemProperty 'grittycraft.playtestStandalone', playtestStandalone.get().toString()
+            systemProperty 'grittycraft.playtestReportDir', playtestReportDir
+            loadedMods = [mods.grittycraft, mods.grittycraft_devtest]
+            if (playtestStandalone.get()) {
+                gameDirectory = file('run-standalone')
+            }
         }
 
         data {
@@ -69,21 +120,19 @@ neoForge {
         }
 
         configureEach {
-            gameDirectory = file('run')
+            if (!playtestStandalone.get()) {
+                gameDirectory = file('run')
+            }
             // Keep Minecraft assets inside the workspace instead of %APPDATA%\.minecraft
             environment 'APPDATA', file('.mcdata').getAbsolutePath()
-        }
-    }
-
-    mods {
-        grittycraft {
-            sourceSet sourceSets.main
         }
     }
 }
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    devtestCompileClasspath.extendsFrom compileClasspath
+    devtestRuntimeClasspath.extendsFrom runtimeClasspath
 }
 
 dependencies {
@@ -92,7 +141,8 @@ dependencies {
     // Optional-mod APIs (weak dependency): only referenced by guarded compat adapters
     compileOnly files('libs/compat/exdeorum-3.12.jar')
     localRuntime files('libs/jei-1.21.1-neoforge-19.76.1.484.jar',
-            'libs/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar')
+            'libs/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar',
+            'libs/Jade-1.21.1-NeoForge-15.11.0.jar')
 }
 
 tasks.withType(JavaCompile).configureEach {

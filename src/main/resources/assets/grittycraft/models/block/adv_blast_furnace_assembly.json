@@ -1,3 +1,8 @@
 {
-  "parent": "grittycraft:block/multiblock/template_adv_blast_furnace_3x3x5"
+  "parent": "grittycraft:block/multiblock/template_adv_blast_furnace_5x5x6",
+  "textures": {
+    "ember": "grittycraft:block/multiblock/fire_ember_off",
+    "tap": "grittycraft:block/multiblock/tap_hole_off",
+    "ctrl": "grittycraft:block/multiblock/advanced_blast_furnace_controller_off"
+  }
 }

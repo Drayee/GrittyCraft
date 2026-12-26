@@ -1,0 +1,40 @@
+{
+    "textures":  {
+                     "particle":  "grittycraft:block/cooking/cutting_board",
+                     "tex":  "grittycraft:block/cooking/cutting_board"
+                 },
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#tex"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#tex"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#tex"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#tex"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#tex"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#tex"
+                                                }
+                                   },
+                         "from":  [
+                                      1,
+                                      0,
+                                      1
+                                  ],
+                         "to":  [
+                                    15,
+                                    1,
+                                    15
+                                ]
+                     }
+                 ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "grittycraft:block/furniture/work_table_shelf_ext",
+  "textures": {
+    "particle": "grittycraft:block/furniture/spruce/wood",
+    "wood": "grittycraft:block/furniture/spruce/wood",
+    "dark": "grittycraft:block/furniture/spruce/dark"
+  }
+}

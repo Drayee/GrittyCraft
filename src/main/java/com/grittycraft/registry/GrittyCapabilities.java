@@ -66,5 +66,37 @@ public final class GrittyCapabilities {
                     MultiblockControllerBlockEntity controller = be.getController();
                     return controller != null ? controller.itemStorage() : null;
                 });
+
+        // --- Molten metal fluid capabilities for furnaces, tap holes, pipes, channels, tanks & casters ---
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.MULTIBLOCK_CONTROLLER.get(),
+                (be, side) -> be.isFormed() && be.isBlastFurnace() ? be.moltenBuffer() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.MULTIBLOCK_SHELL.get(),
+                (be, side) -> {
+                    if (!be.isTapHole()) {
+                        return null;
+                    }
+                    MultiblockControllerBlockEntity controller = be.getController();
+                    return controller != null && controller.isBlastFurnace() ? controller.moltenBuffer() : null;
+                });
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.MOLTEN_CHANNEL.get(),
+                (be, side) -> be.buffer());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.MOLTEN_PIPE.get(),
+                (be, side) -> be.buffer());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.MOLTEN_TANK.get(),
+                (be, side) -> be.buffer());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.CASTING_BLOCK.get(),
+                (be, side) -> be);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.CONTINUOUS_CASTER.get(),
+                (be, side) -> be.buffer());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GrittyBlockEntities.CRUCIBLE.get(),
+                (be, side) -> be);
+
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GrittyBlockEntities.SIMPLE_FURNACE.get(),
+                (be, side) -> be.itemStorage());
+
+        // --- Item Energy capability for Magnetic Compass ---
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> com.grittycraft.item.MagneticCompassItem.energyCapability(stack),
+                GrittyItems.MAGNETIC_COMPASS.get());
     }
 }

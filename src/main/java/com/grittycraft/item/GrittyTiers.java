@@ -9,7 +9,9 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.Block;
 
 public enum GrittyTiers implements Tier {
-    FLINT(BlockTags.INCORRECT_FOR_STONE_TOOL, 160, 4.5F, 1.5F, 5);
+    FLINT(BlockTags.INCORRECT_FOR_STONE_TOOL, 40, 4.5F, 1.5F, 5),
+    STONE(BlockTags.INCORRECT_FOR_STONE_TOOL, 20, 3.5F, 1.0F, 3),
+    SANDSTONE(BlockTags.INCORRECT_FOR_STONE_TOOL, 20, 3.0F, 0.8F, 2);
 
     private final TagKey<Block> incorrectBlocksForDrops;
     private final int uses;

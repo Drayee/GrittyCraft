@@ -1,0 +1,36 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 900,
+  "hunger": 6.0,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "grittycraft:mortise_planks"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "grittycraft:wooden_cabinet",
+    "count": 1
+  }
+}

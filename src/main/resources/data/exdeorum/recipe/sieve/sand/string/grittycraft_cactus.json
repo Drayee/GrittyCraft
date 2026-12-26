@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exdeorum"
+    }
+  ],
+  "type": "exdeorum:sieve",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "mesh": {
+    "tag": "grittycraft:meshes/tier_1_plus"
+  },
+  "result": {
+    "id": "minecraft:cactus",
+    "count": 1
+  },
+  "result_amount": {
+    "type": "minecraft:binomial",
+    "n": 1,
+    "p": 0.05
+  }
+}

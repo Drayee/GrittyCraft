@@ -1,0 +1,32 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  1,
+    "time":  80,
+    "hunger":  0.6,
+    "tool":  "grittycraft:tools/knife",
+    "pattern":  [
+                    "G",
+                    "S"
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "G":  {
+                          "item":  "minecraft:gravel"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:ropes"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:stone_file",
+                   "count":  1
+               }
+}

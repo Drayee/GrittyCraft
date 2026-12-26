@@ -1,0 +1,11 @@
+{
+    "feature":  "grittycraft:ore_vein",
+    "placement":  [
+                      {
+                          "type":  "minecraft:in_square"
+                      },
+                      {
+                          "type":  "minecraft:biome"
+                      }
+                  ]
+}

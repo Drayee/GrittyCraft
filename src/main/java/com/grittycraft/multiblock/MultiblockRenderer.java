@@ -29,43 +29,42 @@ public class MultiblockRenderer implements BlockEntityRenderer<MultiblockControl
             return;
         }
         Block controllerBlock = be.getBlockState().getBlock();
-        MultiblockPattern pattern = MultiblockDefinitions.forController(controllerBlock);
+        MultiblockPattern pattern = !be.getFormedPatternId().isEmpty()
+                ? MultiblockDefinitions.get(be.getFormedPatternId())
+                : MultiblockDefinitions.forController(controllerBlock);
         if (pattern == null) {
             return;
         }
 
-        Block assemblyBlock;
-        float scaleY;
-        switch (pattern.id()) {
-            case "brick_kiln" -> {
-                assemblyBlock = MultiblockCatalog.BRICK_KILN.get();
-                scaleY = 3.0F;
-            }
-            case "blast_furnace" -> {
-                assemblyBlock = MultiblockCatalog.BLAST_FURNACE_ASSEMBLY.get();
-                scaleY = 4.0F;
-            }
-            case "adv_blast_furnace" -> {
-                assemblyBlock = MultiblockCatalog.ADV_BLAST_FURNACE_ASSEMBLY.get();
-                scaleY = 5.0F;
-            }
-            default -> {
-                return;
-            }
+        Block assemblyBlock = switch (pattern.id()) {
+            case "brick_kiln" -> MultiblockCatalog.BRICK_KILN.get();
+            case "coke_oven" -> MultiblockCatalog.COKE_OVEN.get();
+            case "obsidian_basalt_furnace" -> MultiblockCatalog.OBSIDIAN_BASALT_FURNACE.get();
+            case "blast_furnace" -> MultiblockCatalog.BLAST_FURNACE_ASSEMBLY.get();
+            case "adv_blast_furnace" -> MultiblockCatalog.ADV_BLAST_FURNACE_ASSEMBLY.get();
+            default -> null;
+        };
+        if (assemblyBlock == null) {
+            return;
         }
 
         Direction facing = be.getFacing();
         Direction back = facing.getOpposite();
-        float cx = 0.5F + back.getStepX();
-        float cz = 0.5F + back.getStepZ();
+        float backDist = (pattern.depth() - 1) / 2.0F - pattern.controllerZ();
+        float cx = 0.5F + back.getStepX() * backDist;
+        float cz = 0.5F + back.getStepZ() * backDist;
 
+        boolean lit = be.isLit();
         BlockState modelState = assemblyBlock.defaultBlockState();
+        if (modelState.hasProperty(MultiblockAssemblyBlock.LIT)) {
+            modelState = modelState.setValue(MultiblockAssemblyBlock.LIT, lit);
+        }
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
         BakedModel model = dispatcher.getBlockModel(modelState);
 
         poseStack.pushPose();
-        // Move to exact center of the 3x3 base layer (controller is at y=1, front center).
-        poseStack.translate(cx, -1.0F, cz);
+        // Move to exact center of the base layer (handles both 3x3 and 5x5 footprints).
+        poseStack.translate(cx, -pattern.controllerY(), cz);
         float yaw = switch (facing) {
             case SOUTH -> 180.0F;
             case WEST -> 90.0F;
@@ -73,8 +72,10 @@ public class MultiblockRenderer implements BlockEntityRenderer<MultiblockControl
             default -> 0.0F;
         };
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
-        poseStack.scale(3.0F, scaleY, 3.0F);
+        poseStack.scale(pattern.width(), pattern.height(), pattern.depth());
         poseStack.translate(-0.5F, 0.0F, -0.5F);
+
+        int light = lit ? 0x00F000F0 : packedLight;
 
         dispatcher.getModelRenderer().renderModel(
                 poseStack.last(),
@@ -82,7 +83,7 @@ public class MultiblockRenderer implements BlockEntityRenderer<MultiblockControl
                 modelState,
                 model,
                 1.0F, 1.0F, 1.0F,
-                packedLight,
+                light,
                 OverlayTexture.NO_OVERLAY
         );
         poseStack.popPose();
@@ -91,5 +92,10 @@ public class MultiblockRenderer implements BlockEntityRenderer<MultiblockControl
     @Override
     public int getViewDistance() {
         return 128;
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(MultiblockControllerBlockEntity be) {
+        return new net.minecraft.world.phys.AABB(be.getBlockPos()).inflate(5.5, 6.5, 5.5);
     }
 }

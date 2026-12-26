@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/drying_mud_brick_3",
+  "textures": {
+    "particle": "grittycraft:block/drying_mud_brick_dry",
+    "brick": "grittycraft:block/drying_mud_brick_dry"
+  }
+}

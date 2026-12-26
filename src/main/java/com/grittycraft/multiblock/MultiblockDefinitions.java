@@ -13,14 +13,14 @@ import java.util.Map;
 public final class MultiblockDefinitions {
     private static final Map<String, MultiblockPattern> BY_ID = new LinkedHashMap<>();
 
-    /** 3x3x3 Brick Kiln / Coke Oven (controller: coke_oven_controller). */
+    /** 3x3x3 Brick Kiln (smelting kiln, NO iron required, controller: coke_oven_controller). */
     public static final MultiblockPattern BRICK_KILN = register(new MultiblockPattern(
             "brick_kiln",
             new String[][]{
                     { // y = 0 (base)
-                            "SKS",
                             "KKK",
-                            "SKS"
+                            "KKK",
+                            "KKK"
                     },
                     { // y = 1 (mid, front is z = 0)
                             "KCK",
@@ -28,36 +28,65 @@ public final class MultiblockDefinitions {
                             "KKK"
                     },
                     { // y = 2 (top)
-                            "SKS",
-                            "KGK",
-                            "SKS"
+                            "KKK",
+                            "K K",
+                            "KKK"
                     }
             },
             'C',
             Map.of(
                     'C', StationCatalog.COKE_OVEN_CONTROLLER.get(),
                     'K', MultiblockCatalog.KILN_BRICK.get(),
-                    'S', MultiblockCatalog.IRON_STRAP.get(),
-                    'F', MultiblockCatalog.FIRE_EMBER.get(),
-                    'G', MultiblockCatalog.IRON_GRATE.get()
+                    'F', MultiblockCatalog.FIRE_EMBER.get()
             ),
             Map.of(
-                    'C', "焦炉控制器",
+                    'C', "窑炉控制器",
                     'K', "窑砖块",
-                    'S', "铁箍加固块",
-                    'F', "余烬火床",
-                    'G', "铁格栅"
+                    'F', "余烬火床"
             )
     ));
 
-    /** 3x3x4 Blast Furnace (controller: blast_furnace_controller). */
+    /** 3x3x3 Coke Oven (coke-only oven using coke_oven_brick_block, NO iron required). */
+    public static final MultiblockPattern COKE_OVEN = register(new MultiblockPattern(
+            "coke_oven",
+            new String[][]{
+                    {
+                            "BBB",
+                            "BBB",
+                            "BBB"
+                    },
+                    {
+                            "BCB",
+                            "BFB",
+                            "BBB"
+                    },
+                    {
+                            "BBB",
+                            "B B",
+                            "BBB"
+                    }
+            },
+            'C',
+            Map.of(
+                    'C', StationCatalog.COKE_OVEN_CONTROLLER.get(),
+                    'B', MultiblockCatalog.COKE_OVEN_BRICK_BLOCK.get(),
+                    'F', MultiblockCatalog.FIRE_EMBER.get()
+            ),
+            Map.of(
+                    'C', "焦炉控制器",
+                    'B', "焦炉砖块",
+                    'F', "余烬火床"
+            )
+    ));
+
+    /** 3x3x4 Blast Furnace (controller: blast_furnace_controller; front/west/east tap ports, south tuyere). */
     public static final MultiblockPattern BLAST_FURNACE = register(new MultiblockPattern(
             "blast_furnace",
             new String[][]{
-                    { // y = 0 (hearth base: front tap hole, side tuyeres, ember bed)
+                    { // y = 0 (hearth base: front/west/east tap ports, south tuyere, ember bed)
                             "RTR",
-                            "HFH",
-                            "RRR"
+                            "TFT",
+                            "RHR"
                     },
                     { // y = 1 (layer 2: controller at front center, hollow core)
                             "RCR",
@@ -92,34 +121,51 @@ public final class MultiblockDefinitions {
             )
     ));
 
-    /** 3x3x5 Advanced Electric Blast Furnace (controller: advanced_blast_furnace_controller). */
+    /** 5x5x6 Advanced Electric Blast Furnace (controller: advanced_blast_furnace_controller). */
     public static final MultiblockPattern ADV_BLAST_FURNACE = register(new MultiblockPattern(
             "adv_blast_furnace",
             new String[][]{
-                    { // y = 0 (stainless pillars, front tap hole, back HV power port)
-                            "STS",
-                            "AFA",
-                            "SPS"
+                    { // y = 0 (5x5 hearth: 4-way tap port sockets N/W/E/S, ember bed center)
+                            "SSTSS",
+                            "SAAAS",
+                            "TAFAT",
+                            "SAAAS",
+                            "SSTSS"
                     },
-                    { // y = 1 (layer 2: controller front, I/O hatches on sides, HV power port back)
-                            "SCS",
-                            "I O",
-                            "APA"
+                    { // y = 1 (5x5 control & I/O layer: controller front, I/O hatches sides, HV power port back)
+                            "SSCSS",
+                            "S   S",
+                            "I   O",
+                            "S   S",
+                            "SSPSS"
                     },
-                    { // y = 2 (lower refractory core with stainless corner pillars)
-                            "SAS",
-                            "A A",
-                            "SAS"
+                    { // y = 2 (lower refractory shaft with stainless corner pillars)
+                            "SAAAS",
+                            "A   A",
+                            "A   A",
+                            "A   A",
+                            "SAAAS"
                     },
-                    { // y = 3 (upper refractory core with stainless corner pillars)
-                            "SAS",
-                            "A A",
-                            "SAS"
+                    { // y = 3 (mid refractory shaft)
+                            "SAAAS",
+                            "A   A",
+                            "A   A",
+                            "A   A",
+                            "SAAAS"
                     },
-                    { // y = 4 (electrode crown: 3 graphite electrode mounts + center vent)
-                            "SES",
-                            "E E",
-                            "SAS"
+                    { // y = 4 (upper refractory shaft)
+                            "SAAAS",
+                            "A   A",
+                            "A   A",
+                            "A   A",
+                            "SAAAS"
+                    },
+                    { // y = 5 (electrode crown: 3 graphite electrode mounts + center vent)
+                            "SSESS",
+                            "S   S",
+                            "E   E",
+                            "S   S",
+                            "SSASS"
                     }
             },
             'C',
@@ -147,6 +193,43 @@ public final class MultiblockDefinitions {
             )
     ));
 
+    /** 3x3x3 Obsidian-Basalt High-Temp Furnace (uses blast_furnace_controller if formed). */
+    public static final MultiblockPattern OBSIDIAN_BASALT_FURNACE = register(new MultiblockPattern(
+            "obsidian_basalt_furnace",
+            new String[][]{
+                    { // y = 0 (obsidian base with front/west/east tap ports)
+                            "OTO",
+                            "TFT",
+                            "OOO"
+                    },
+                    { // y = 1 (obsidian walls + controller front)
+                            "OCO",
+                            "O O",
+                            "OOO"
+                    },
+                    { // y = 2 (basalt crown with center vent)
+                            "BBB",
+                            "B B",
+                            "BBB"
+                    }
+            },
+            'C',
+            Map.of(
+                    'C', StationCatalog.BLAST_FURNACE_CONTROLLER.get(),
+                    'O', MultiblockCatalog.OBSIDIAN_WALL.get(),
+                    'B', MultiblockCatalog.BASALT_CROWN.get(),
+                    'T', MultiblockCatalog.TAP_HOLE.get(),
+                    'F', MultiblockCatalog.FIRE_EMBER.get()
+            ),
+            Map.of(
+                    'C', "高炉控制器",
+                    'O', "黑曜石耐火墙",
+                    'B', "玄武岩炉顶",
+                    'T', "出铁/出渣口",
+                    'F', "余烬火床"
+            )
+    ));
+
     private MultiblockDefinitions() {
     }
 
@@ -164,15 +247,20 @@ public final class MultiblockDefinitions {
     }
 
     public static MultiblockPattern forController(Block block) {
+        java.util.List<MultiblockPattern> patterns = patternsForController(block);
+        return patterns.isEmpty() ? null : patterns.get(0);
+    }
+
+    public static java.util.List<MultiblockPattern> patternsForController(Block block) {
         if (block == StationCatalog.COKE_OVEN_CONTROLLER.get()) {
-            return BRICK_KILN;
+            return java.util.List.of(COKE_OVEN, BRICK_KILN);
         }
         if (block == StationCatalog.BLAST_FURNACE_CONTROLLER.get()) {
-            return BLAST_FURNACE;
+            return java.util.List.of(BLAST_FURNACE, OBSIDIAN_BASALT_FURNACE);
         }
         if (block == MultiblockCatalog.ADVANCED_BLAST_FURNACE_CONTROLLER.get()) {
-            return ADV_BLAST_FURNACE;
+            return java.util.List.of(ADV_BLAST_FURNACE);
         }
-        return null;
+        return java.util.List.of();
     }
 }

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 3级解耦金属炉方块预览（全金属着色 + 不染色真实火光）</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:980px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .mbtn { background:#1f242d; border:1px solid #353d4c; color:#e6e8ec; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:7px; }
+  .mbtn.active { border-color:#e5a93c; background:#2c281f; font-weight:700; }
+  .sw { width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid rgba(255,255,255,0.25); }
+  .stage { background:#1d222b; border:1px solid #303846; border-radius:10px; padding:18px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; }
+  .faces { display:flex; gap:14px; flex-wrap:wrap; }
+  .f { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:#a8b3c4; }
+  .f canvas { width:80px; height:80px; image-rendering:pixelated; border:1px solid #3a4252; background:#2a2e38; }
+  .iso { background:#12161e; border:1px solid #2a3140; border-radius:8px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 3 级解耦金属炉方块（<code>template_metal_furnace</code>）</h1>
+<div class="hint">
+  与合金锭/金属配件和金属炉 UI 保持同一套解耦体系：所有金属外壳/角肋/风口/烟囱均带 <code>"tintindex": 0</code>（一套白亮拉丝金属灰度贴图适配全部金属/合金），而栅格后方的 <strong>炽热火芯无 tintindex</strong>，确保在任何金属色下火焰始终保持真实橙红白热！
+</div>
+<div class="bar"><button class="mbtn" data-hex="#E07E56" data-name="铜炉"><span class="sw" style="background:#E07E56"></span>铜炉</button>
+<button class="mbtn" data-hex="#CFD8DE" data-name="锡炉"><span class="sw" style="background:#CFD8DE"></span>锡炉</button>
+<button class="mbtn active" data-hex="#C88A46" data-name="青铜炉"><span class="sw" style="background:#C88A46"></span>青铜炉</button>
+<button class="mbtn" data-hex="#E8BE56" data-name="黄铜炉"><span class="sw" style="background:#E8BE56"></span>黄铜炉</button>
+<button class="mbtn" data-hex="#D8DCE2" data-name="铁炉"><span class="sw" style="background:#D8DCE2"></span>铁炉</button>
+<button class="mbtn" data-hex="#8894A6" data-name="钢炉"><span class="sw" style="background:#8894A6"></span>钢炉</button>
+<button class="mbtn" data-hex="#D2DCE6" data-name="不锈钢炉"><span class="sw" style="background:#D2DCE6"></span>不锈钢炉</button>
+<button class="mbtn" data-hex="#DCE4EC" data-name="铝炉"><span class="sw" style="background:#DCE4EC"></span>铝炉</button>
+<button class="mbtn" data-hex="#CFC296" data-name="镍炉"><span class="sw" style="background:#CFC296"></span>镍炉</button>
+<button class="mbtn" data-hex="#B6A8C8" data-name="钛炉"><span class="sw" style="background:#B6A8C8"></span>钛炉</button>
+<button class="mbtn" data-hex="#687080" data-name="钨炉"><span class="sw" style="background:#687080"></span>钨炉</button></div>
+<div class="stage">
+  <div class="iso">
+    <canvas id="iso" width="180" height="180"></canvas>
+    <div id="mTitle" style="font-size:14px;font-weight:700;">青铜炉</div>
+  </div>
+  <div class="faces">
+    <div class="f"><canvas id="cFront" width="16" height="16"></canvas><span>正面（栅格+真火）</span></div>
+    <div class="f"><canvas id="cMat" width="16" height="16"></canvas><span>侧面金属板</span></div>
+    <div class="f"><canvas id="cFrm" width="16" height="16"></canvas><span>骨架/边框</span></div>
+    <div class="f"><canvas id="cTop" width="16" height="16"></canvas><span>顶部烟囱口</span></div>
+  </div>
+</div>
+
+<script>
+const SRC = {
+  front: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWTMQ5EQBSGnwmFRuICKj0HEbXSEdQKolHqta7AOSQaUdCqSLQjEpthzcquXez8xfzfTN778zKT4RzHmYFBPFnCMPyr2XXdNYBIFEUIggBM04RpmkAQBOrDMCwsyzKkaQq+70Mcx68JiLqug7quIYoiOFNRFJT5DZqmWdwwjJ/NWZYBxpjuEQVEESzL4vI8X3zPZVl+1KKjgDMpisIWgFgnwEd30Pf95YC2bdkmQLtafgNJkuih53nz3t/5MAA9D8k735mAkq7roKoqjOMItm1/dVKjaRoN4MhvJJ8pSZLLd7Cpqqo14HbnTg9EvGZM0s4DngAAAABJRU5ErkJggg==",
+  fire:  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR4nGOco8X3n4ECwESJ5iFgQJADBxiTZUAQkkZ8hjDh0ywYowHG+AxhwqeZwagGjPEZwoRXMwzgMYSJgULAhMxZd+AHmH6/5AYDw7kWhMS5FogYkhoYYMSWlFG8AjMQi2acBjBg8Ss2zRhewKUBl2YQYMEpQ0AjQRcQCwDXVy5LYVAORgAAAABJRU5ErkJggg==",
+  mat:   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA90lEQVR4nKVTMYqEQBDsHc7AZMDMyC/oPwTfYmwiJv7Bd4jvEB9gaqRgNDAg7FKz14Nyoy63DW0NdFVROvYjz/MnfVE/eNR1/S9xURRvA5Tv+1RVFWVZRtu2ked5Ftd1NecgCKhtWyrLkpqmMTrBBvM8U5qmJIQwrbU2uCyLQSmlQXCGYbApBB/GcTwI0Uqpg5hnwD8G4le0F4MI8d6U22mgT2LvG5wois4TqIvYQIhPE6ib2Cx2foPlg9hsOk2TO4G8ic1i5yvID2JDzJzba9SO2JfXmCQJdV13GRszcOI4tgZ2F/Bvh2FIfd/boavA4T1APb5d5xdDw550NaAeagAAAABJRU5ErkJggg==",
+  frm:   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArElEQVR4nKWTYQ4DERCFZxuJeziSH+IgjuEgSLjgJNqMRlu6a9mdhMkTPs9gk1I+4UYw6owxlxZba98ACiEEOOcg5wyc85Jr67XWGmKMXwcUKSVgjJUJiNgs7HUIoeQGgN2kGVADYAe7j0BDBzgBmnKAA9CfA75w/l0HuFjIQwc4CTp1gCeg3SLmhUJSPCpASlkGCVQb6d+xqpVSRTcO6G3PFtJ7/7mF7e53fgF7KnGumloObQAAAABJRU5ErkJggg==",
+  top:   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9ElEQVR4nKVTMQ5FQBAdGwqNRKdyBa6hcQBnUKg1onECDQdwAY0j6MQBtEJCot1E8n/G/+v7IfxvX7I7L5OZt5PZGcHzvAdwQMQriqJbyb7vvwQQsixDGIZg2zbM8wySJK12mqaFq6oKeZ5DEASQJMmnAsQwDNB1HaRpCleo63rlIiNN0yzWdd3T5DiOgVK6FyCErE7HcQ6TsyzbxZIjgSvous4nQHgroJseEEbGcfxZoG1bvgrIJlZkRFGUXbf/EiBvJ/7zrQpM0wRN08CyrGV8kbNx7vt+sXiKogDDMKAsy28BnG1Mqqrq9HWMYXuAEHjX+Qn5z1cck6aEBAAAAABJRU5ErkJggg=="
+};
+function loadImg(u) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; }); }
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n>>16)&255, (n>>8)&255, n&255]; }
+
+function drawTinted(ctx, img, rgb, bgImg=null) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, 16, 16);
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const cx = c.getContext('2d'); cx.drawImage(img, 0, 0);
+  const id = cx.getImageData(0, 0, 16, 16);
+  for (let i = 0; i < id.data.length; i += 4) {
+    if (id.data[i+3] > 0) {
+      id.data[i]   = Math.round(id.data[i]   * rgb[0] / 255);
+      id.data[i+1] = Math.round(id.data[i+1] * rgb[1] / 255);
+      id.data[i+2] = Math.round(id.data[i+2] * rgb[2] / 255);
+    }
+  }
+  cx.putImageData(id, 0, 0);
+  if (bgImg) ctx.drawImage(bgImg, 0, 0);
+  ctx.drawImage(c, 0, 0);
+}
+
+function drawIsoBox(ctx, ox, oy, sx, sy, sz, x0, y0, z0, x1, y1, z1, ct, cl, cr) {
+  const p = (x, y, z) => [ox + (x - z) * sx, oy + (x + z) * sy - y * sz];
+  const poly = (pts, col) => {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.8; ctx.stroke();
+  };
+  poly([p(x0,y0,z1), p(x1,y0,z1), p(x1,y1,z1), p(x0,y1,z1)], cl);
+  poly([p(x1,y0,z0), p(x1,y0,z1), p(x1,y1,z1), p(x1,y1,z0)], cr);
+  poly([p(x0,y1,z0), p(x1,y1,z0), p(x1,y1,z1), p(x0,y1,z1)], ct);
+}
+
+(async () => {
+  const imgs = {};
+  for (const [k,v] of Object.entries(SRC)) imgs[k] = await loadImg(v);
+  const cFront = document.getElementById('cFront').getContext('2d');
+  const cMat   = document.getElementById('cMat').getContext('2d');
+  const cFrm   = document.getElementById('cFrm').getContext('2d');
+  const cTop   = document.getElementById('cTop').getContext('2d');
+  const cIso   = document.getElementById('iso').getContext('2d');
+
+  function render(hex, name) {
+    const rgb = hexRgb(hex);
+    document.getElementById('mTitle').textContent = name;
+    drawTinted(cFront, imgs.front, rgb, imgs.fire);
+    drawTinted(cMat, imgs.mat, rgb);
+    drawTinted(cFrm, imgs.frm, rgb);
+    drawTinted(cTop, imgs.top, rgb);
+
+    const sc = (f) => `rgb(${Math.round(rgb[0]*f)},${Math.round(rgb[1]*f)},${Math.round(rgb[2]*f)})`;
+    cIso.clearRect(0, 0, 180, 180);
+    const ox=90, oy=108, sx=4.0, sy=2.0, sz=4.2;
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 0.5,0,0.5, 15.5,2.5,15.5, sc(0.65),sc(0.55),sc(0.45));
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 1.5,2.5,1.5, 14.5,12,14.5, sc(0.85),sc(0.78),sc(0.64));
+    // Glowing fire window on front-left face (z=14.5)
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 4.5,4.5,14.2, 11.5,9.8,14.6, '#ffae34','#ff9424','#d84a16');
+    // Corner ribs + side vent
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 1,2.5,13.4, 2.6,12.2,15, sc(0.65),sc(0.52),sc(0.42));
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 13.4,2.5,13.4, 15,12.2,15, sc(0.65),sc(0.52),sc(0.42));
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 14.5,5.5,5.5, 15.1,9.0,10.5, sc(0.65),sc(0.52),sc(0.42));
+    // Hood + chimney
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 2.5,12,2.5, 13.5,14,13.5, sc(0.88),sc(0.72),sc(0.58));
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 4.5,14,4.5, 11.5,15.8,11.5, sc(0.70),sc(0.58),sc(0.46));
+    drawIsoBox(cIso,ox,oy,sx,sy,sz, 6,15.6,6, 10,15.85,10, '#1e2026','#1e2026','#1e2026');
+  }
+
+  document.querySelectorAll('.mbtn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.mbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.hex, btn.dataset.name);
+    };
+  });
+  render('#C88A46', '青铜炉');
+})();
+</script>
+</body>
+</html>

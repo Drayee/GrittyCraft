@@ -27,24 +27,59 @@ public final class GrittyInventoryPatcher {
         if (menu == null || menu.slots.size() < 5) {
             return;
         }
+        Slot resultSlot = menu.slots.get(0);
         Slot keep = menu.slots.get(1);
         Slot removed2 = menu.slots.get(2);
         Slot removed3 = menu.slots.get(3);
         Slot removed4 = menu.slots.get(4);
         if (keep.x == CRAFT_SLOT_X && keep.y == CRAFT_SLOT_Y
+                && resultSlot instanceof TimedResultSlot
                 && removed2 instanceof DisabledSlot && removed3 instanceof DisabledSlot
                 && removed4 instanceof DisabledSlot) {
             return;
         }
-        menu.slots.set(1, new Slot(keep.container, keep.index, CRAFT_SLOT_X, CRAFT_SLOT_Y));
+        Slot timedResult = new TimedResultSlot(resultSlot);
+        timedResult.index = resultSlot.index;
+        menu.slots.set(0, timedResult);
+        Slot replacement = new Slot(keep.container, keep.getContainerSlot(), CRAFT_SLOT_X, CRAFT_SLOT_Y);
+        replacement.index = keep.index;
+        menu.slots.set(1, replacement);
         menu.slots.set(2, new DisabledSlot(removed2));
         menu.slots.set(3, new DisabledSlot(removed3));
         menu.slots.set(4, new DisabledSlot(removed4));
     }
 
+    private static final class TimedResultSlot extends Slot {
+        TimedResultSlot(Slot original) {
+            super(original.container, original.getContainerSlot(), original.x, original.y);
+            this.index = original.index;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return false;
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            if (!player.level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                ItemStack input = sp.inventoryMenu.slots.get(1).getItem();
+                ItemStack output = this.getItem();
+                if (!input.isEmpty() && !output.isEmpty()) {
+                    GrittyInventoryCraftingManager.startOrUpdate(
+                            sp, input, output, GrittyInventoryCraftingManager.DEFAULT_CRAFT_TICKS
+                    );
+                }
+                return false;
+            }
+            return false;
+        }
+    }
+
     private static final class DisabledSlot extends Slot {
         DisabledSlot(Slot original) {
-            super(original.container, original.index, original.x, original.y);
+            super(original.container, original.getContainerSlot(), original.x, original.y);
+            this.index = original.index;
         }
 
         @Override

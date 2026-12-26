@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_pouring_ladle",
+    "layer1": "grittycraft:item/tools/head_pouring_ladle"
+  }
+}

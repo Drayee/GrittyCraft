@@ -1,0 +1,30 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 140,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "grittycraft:mortise_planks"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:chest",
+    "count": 1
+  }
+}

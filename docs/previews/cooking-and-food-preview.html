@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 烹饪与食物预览（含解耦粥实时混搭器）</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,-apple-system,sans-serif; padding:24px; max-width:1100px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  h2 { font-size:15px; color:#e2b87d; margin:24px 0 10px; border-bottom:1px solid #2b313d; padding-bottom:6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+  .card { background:#1f242d; border:1px solid #323946; border-radius:8px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .card.hl { border-color:#d98b3a; }
+  .slot { width:72px; height:72px; background:#8B8B8B; border:2px solid #373737; border-right-color:#FFF; border-bottom-color:#FFF; display:flex; align-items:center; justify-content:center; }
+  .slot img, .slot canvas { width:64px; height:64px; image-rendering:pixelated; }
+  .name { font-size:13px; font-weight:600; }
+  .id { font-size:11px; color:#8f98a8; font-family:Consolas,monospace; }
+  .sub { font-size:11px; color:#a9b3c4; text-align:center; }
+  .builder { background:#1c212a; border:1px solid #384152; border-radius:10px; padding:16px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+  .builder-left { display:flex; flex-direction:column; align-items:center; gap:8px; min-width:160px; }
+  .big-slot { width:112px; height:112px; background:#8B8B8B; border:3px solid #373737; border-right-color:#FFF; border-bottom-color:#FFF; display:flex; align-items:center; justify-content:center; }
+  .big-slot canvas { width:96px; height:96px; image-rendering:pixelated; }
+  .controls { flex:1; min-width:280px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .ctrl { display:flex; flex-direction:column; gap:4px; }
+  label { font-size:12px; color:#c8d0de; }
+  select { background:#141820; color:#e6e8ec; border:1px solid #3c4657; border-radius:6px; padding:6px 8px; font-size:12px; }
+  .layers-row { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .layer-chip { background:#161a22; border:1px solid #2f3745; border-radius:6px; padding:6px 10px; display:flex; align-items:center; gap:8px; font-size:11px; }
+  .layer-chip img { width:32px; height:32px; image-rendering:pixelated; background:#555; border-radius:3px; }
+  .equip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .equip-card { background:#1f242d; border:1px solid #323946; border-radius:10px; padding:14px; }
+  .equip-row { display:flex; gap:14px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .iso-box { width:120px; height:120px; background:#14171d; border:1px solid #2f3745; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .faces-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .face { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:#9aa3b2; }
+  .face img { width:44px; height:44px; image-rendering:pixelated; border:1px solid #3a4252; }
+  .badge { display:inline-block; background:#2b3b52; color:#9ec8ff; font-size:10px; padding:2px 6px; border-radius:4px; margin-left:6px; }
+  .badge.gold { background:#4a371c; color:#f4c56c; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 食物与烹饪设备预览</h1>
+<div class="hint">
+  包含：<strong>花茶</strong>、<strong>种子粥 / 苹果粥 / 蔬菜粥</strong>、<strong>4 层解耦通用粥（任意食材组合自动着色）</strong>，以及 <strong>烹饪台 / 石锅 / 铁锅</strong>。<br>
+  石锅与铁锅在世界内为精巧非完整 3D 方块，在背包内采用专属 <strong>2D 物品图标</strong>（不显示方块缩略图）。
+</div>
+
+<h2>一、成品食物与花茶（16×16 物品图标）</h2>
+<div class="grid">
+  <div class="card hl"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0klEQVR4nGNgoAf4+vVDHsWavpJqyNevHyZiY1MdMKILeOkp/celeNulexjqWdA1T8jhYZD+UMXw22ABw6sHzxhU/ZwYbm/aB1EwRek/uiFM6CY+evCF4fiHKgb+P01g9t5Jmxj6RGTAbJglyK5kQjdASC8FjDdfmsPwjc8FjNV2MDBceqMBlo/xs8LtBRCQ0jMB02xiEgww8E/gHoRx4gYDOmBBF3h26QyYfvLgAVzs3r0ncPaSTcdQApMR3QCQ/8y05DBsOnXtEeFYYEBSPIIAALWBWf3WFh1DAAAAAElFTkSuQmCC"/></div><div class="name">花茶</div><div class="id">flower_tea</div><div class="sub">陶杯琥珀茶汤 + 漂浮花瓣与热气</div></div>
+  <div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5UlEQVR4nGNgGAUUA0Zsgvba3P+xiR+8+hVDPSM2jRa6GgxPXn9hCHBTY7h4+zXD7y+/GcKSUxmKCooxDGJC1izC94/B1lIXrPn7958MejYhDPqqogy3H71lWDV3NlgOpEZelOk/hgEg8PzdXwZlXTuwzd//MDBUltYzbNh1iyHSXxdsCEgOpAYZMCK7wEiFheHRq18Mjn6pDC/ungLbziRqAjH85VuG/Ztmg9ln7vxkePj6HyNGGBgocv531GNjwAVAhiNrxjAABGD+M1FhZ5ATY0PRCALImnFGIwOSQTCArnEYAQDhP2E2rIbfZwAAAABJRU5ErkJggg=="/></div><div class="name">种子粥</div><div class="id">seed_porridge</div><div class="sub">原版木碗 + 稠米糊 + 烘焙种子粒</div></div>
+  <div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA60lEQVR4nGNgGAUUA0Zsgvba3P+xiR+8+hWrehSNIPzCxe7/HDXl/y/vrf6/amENmH/n9GqwHLrhTMiaRfj+MWSXFTJsefSUge3Pf4b/PzkZ7G31GabdusfAUzkZLAdSIy/K9B/DABB4/u4vA8NfDgbfHR0Md/78YngcVcWw06WcIftAP9hQkBxYDRJgRHaBkQoLw6NXvxh8oooYuPkYwbZfPPcULP/0+WuGLcv6wOwzd34yPHz9D6yXEdk0A0XO/456bAy4AMhwZM0YBoAAzH8mKuwMcmJsKBpBAFkzCDAic5ABckBh0ziMAAArnGqgpTLD4gAAAABJRU5ErkJggg=="/></div><div class="name">苹果粥</div><div class="id">apple_porridge</div><div class="sub">暖白奶糊 + 红皮白肉苹果丁</div></div>
+  <div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA60lEQVR4nGNgGAUUA0Zsgvba3P+xiR+8+hVDPSM2jfP9JBnOPv7BMFlPgOH7o18MK3n/MbwIaWWojEvCMIgJWbMI3z+Gb47SYM1eFhIMk/3bGDjl2BjWXPrEoH+8GywHUiMvyvQfwwAQeP7uL0OKcSzY5qnbHzHwLihiyL30gWG/pxzDthMvwHIgNciAEdkFRiosDI9e/WKwiS5kWHZjDYOIBh9DnGQUWP7F8zcMR5b2g9ln7vxkePj6HyNGGBgocv531GNjwAVAhiNrxjAABGD+M1FhZ5ATY0PRCALImnFGIwOSQTCArnEYAQC7EWDF59yvEAAAAABJRU5ErkJggg=="/></div><div class="name">蔬菜粥</div><div class="id">vegetable_porridge</div><div class="sub">清甜菜汤 + 胡萝卜橙丁 + 青菜叶</div></div>
+</div>
+
+<h2>二、解耦粥系统（<code>porridge</code> · 任意食材自由混搭，一眼看出配料）</h2>
+<div class="builder">
+  <div class="builder-left">
+    <div class="big-slot"><canvas id="porridgeCanvas" width="16" height="16"></canvas></div>
+    <div class="name" id="porridgeTitle">胡萝卜 + 青菜 粥</div>
+    <div class="id">grittycraft:porridge</div>
+  </div>
+  <div style="flex:1;min-width:280px;">
+    <div class="controls">
+      <div class="ctrl">
+        <label>layer1 · 粥底汤色 (tintIndex=1)</label>
+        <select id="selBase">
+          <option value="#E2CEA8">原味米粥（暖米白）</option>
+          <option value="#DAE2BA" selected>清甜菜汤（淡青绿）</option>
+          <option value="#F2E0BC">果香奶粥（暖奶黄）</option>
+          <option value="#D4A46A">菌菇浓汤（浅菌棕）</option>
+          <option value="#D98A82">甜菜红汤（粉红汤）</option>
+          <option value="#E8C268">南瓜金粥（金黄色）</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label>layer2 · 主料浮块 (tintIndex=2)</label>
+        <select id="selA">
+          <option value="#E87E26" selected>胡萝卜丁（亮橙）</option>
+          <option value="#D43430">苹果丁（鲜红）</option>
+          <option value="#7C5C36">小麦/瓜子（烘褐）</option>
+          <option value="#E8CE78">土豆块（浅黄）</option>
+          <option value="#9E2A48">甜菜块（紫红）</option>
+          <option value="#9E6244">熟肉丁（焦棕）</option>
+          <option value="#C94A38">红蘑菇（赤红）</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label>layer3 · 辅料点缀 (tintIndex=3)</label>
+        <select id="selB">
+          <option value="#4E9E38" selected>青菜/海带（翠绿）</option>
+          <option value="#F8ECB6">苹果肉/米粒（浅黄）</option>
+          <option value="#B69252">杂粮种子（浅褐）</option>
+          <option value="#D44868">甜浆果（玫红）</option>
+          <option value="#E8C882">玉米/土豆碎（淡金）</option>
+          <option value="none">（无辅料 / 隐藏）</option>
+        </select>
+      </div>
+    </div>
+    <div class="layers-row">
+      <div class="layer-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR4nGNgGAUUA0Zsgvba3P+xiR+8+hVDPSM2jSJ8/xjkxNjg4o9e/QLTbz4xYRjEiKwZpPHDd4giEBDg/Adnw8RBYmfu/GR4+PofWC8Lsguev/vLwMDwl4GTkxVFEwx8//6b4ft3VC+wIHPMNTjBzn3+7je2IGCQFGIG00/f/cEeBgaKnP8d9RB+Rwcgw5Gdj2EACMiLMoED0kSFHR6QMI0ggKwZZzQyIBkEA+gahxEAANBoR7ANVyFjAAAAAElFTkSuQmCC"/><span>layer0 固定木碗</span></div>
+      <div class="layer-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAS0lEQVR4nGNgGAWDFLx48eI/MgDxQZgozVu2bIFr/Pr1KwoGyaGrZ8FmyN27d4l2LSM2wRUrVvyXkZFBEXvy5AlDREQEVvWjYKABAFqfPlyDAaWcAAAAAElFTkSuQmCC"/><span>layer1 灰度粥底</span></div>
+      <div class="layer-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANElEQVR4nGNgGAWDFHz9+vX/nj17/iPzSTJgz549/5E1zZgxA4VPFJgB1QRzCbKLRsGwAwDnciWxnnqlHQAAAABJRU5ErkJggg=="/><span>layer2 灰度主料</span></div>
+      <div class="layer-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMElEQVR4nGNgGAWDHHz48OH/+vXr/5OkaT2aBpAhuOTw2syAh0+0Sz6Qo3EUDAAAAOKXHzy9V3n4AAAAAElFTkSuQmCC"/><span>layer3 灰度辅料</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>三、烹饪设备：烹饪台 / 石锅 / 铁锅</h2>
+<div class="equip-grid">
+  <div class="equip-card">
+    <div class="name">烹饪台 <code>cooking_table</code> <span class="badge">背包显示 3D 方块</span></div>
+    <div class="sub" style="text-align:left;margin-top:4px;">四脚木架 + 底层置物板 + 带铁拉手抽屉 + 出挑实木台面 + 立体砧板与菜刀</div>
+    <div class="equip-row">
+      <div class="iso-box"><canvas id="isoTable" width="110" height="110"></canvas></div>
+      <div class="faces-row">
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB5ElEQVR4nHVSy27TUBScmEvzDolJW+ehijqUdlG6AFFRBCsQOzbwESzYwr8gvgexYEEllEVUNYhFiwu4aZImdtxSguYkxzKIjmTd6zNzru+MT+rli3vTppND2mSQXrDwL6Kz35fWP37uwrSaNrbWHITngRDeoY9suYByPoPs1VzcoLzWvH4PLXcRVvRrEhN8ao0qamU7FunTH0/igwrbb0QTjUKYY3+AD586Qjr27PSjXoDvvbHsl+28rHznvrr9CouA9HQPBzB1Zxn3txroej/RqpECNufXTtaIILzA3ny/6i6hUCzD0AIJXul4eCpXpX+uYX+ELiDvSf8E9QfeV1ijyZl4pDcKVKwrhZoPNe12G29fP5ce9qaePVyd1qv52CtzSGagUJ74sn8C92YFu3s/YB7dvSUZqEd+pdYArpeKuAzv9t/jwZ0NRCkLhgV6V3+6ah4KzYXr46frYkF+Y3rBiv0RyaZkFslDNJtOwf87g//NgfrXbHQmiG/+GObJzgZK14ycmMteEcINL+JJTM5Bdj4XzIra3Y4HMwwCrNSX4hDZlLw6h0lHmzUNOjwH2Csh0lcfs4AopkAHyb2xIs1ao04hc7Bz25muNStSODmdkZViBnYpHQt7w0g41lVD+IMQfwCikgymk8mdOQAAAABJRU5ErkJggg=="/><span>台面</span></div>
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABL0lEQVR4nKVTsWrDMBR8FZLtNAZ18Jwx0E4lP9TP6Wf0bzKaTi1kzFbwYjCNLRlaTuVU2Y3TQg8MyulO6E4vV0+PDx/yD+jV9UrubzdSFIW0bSt5nsdNcH3fh/UwDGEv5Z5fj6IoBkkBDRSC48HgsEedogAkBYC1Nt4EN6MOwGHU6dP7SZqmCT+899HUdV1cHw5H2W43Ew6AV9kbK8YYKcsyfjBwjb3d7m7C8YNXOed+ZIehrl8m2cGl2QF4lXf+bHYY9vt6MTs5PY7jJFu6Zu55durQgcYcIM/SuyMKbpOCOnhVlmUX3z3tI50ZAF6FIn57dxwyz84SNXKcy4mZWMqezkHooKqqizM/z06EDvCMf5n5NHs6+npdrsO/KlzbeTGZCeWwG5G3WNg39wVwn8+c3N1EQJtSAAAAAElFTkSuQmCC"/><span>砧板</span></div>
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB1klEQVR4nKVSQU/UQBT+hp1229ldWxcDAiYiF2KMJkYOhsSLBw/eORNvJv4Lf4MHf4Q/wLuJCdzUGwdCMMhKgHSVnbbT7pa8N51aTDjxku7s+9733sz3zYjPH7artNAIPQUVdvB/6HR6Lb5/cAhJCTXTkLQAjo9OEcZ9xL2AcUemuuNSHCfnzJNud1dYWrnTDCRSO2io4y/FQz6BeL2xWuEGIZ8/XoYvK+ydaizEgyvFk+TvFcyYGczU2EZjMIz6kFlOgI9Y9fBwbYixzhCpgNdhWCGIFOcUgRfyuvPjJ+LIB/VKnRnQV/q+JVgr8GmH/I3qvUu8ezVAVqScJXqCWWqVy6PRmP/kcx3szs2wGIf4naRY7WqsvXjLtf0vH7H7vZ4MoNA5TqYlCl1AvH+zWZEHSdnB0/WVZpfbg/61xn39dgiFGc7HF/Yd/JkUMEKwtsaw6S/ovGhy1fU4d+stUWGcA+Llk3s3u8b5vn2mnvLQ7Vqdea5ZnwtXI9x68K8mnz1axuhswndKXvDxS6ufNN6d7zXk0Rk4N6VouJL0q8CvGwU3seYac8MdRhy6/yyvT0A/7i0QgchEoJxMerBgmx1GXzvE1ub9ijS2tbX9aHtCeFs/1S4BgnjwYrw03YoAAAAASUVORK5CYII="/><span>正面抽屉</span></div>
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB3klEQVR4nKVSy07bUBA9bq4fMc4DQkseitpIPCIhbwCpKOILuu+GTVWpX9Jv4GNY9gsqJDZQIdSGRAQIKHYSxy9INWOu6yCx6kjW3Jk5M3fO8VWOj77MZ5GHvGrCzOfw0rzZ46v5y99dCAqomYbMIuC6P0S+bKG8ZHBegqkusWTXowfGCXm7LNQaq+lAAmWNhkp8rbzCGyif9j7M8R8m9u06NDHHj5MeypaxUBxN/IVc/AREUcznVrWAlZIF4QchAA2WaaBSNHCVs9MGbRlImP+z9dw5urcuN1PvG88P8eBMeLKuaWg+nvJ3uBNDH/3kBvr2OwecD8IQE8/nHuoV/YHDk+9cH1CeoOl5hMGMc1NnjDNnzOeDj0Bv6PKZ/tat6yHyIgh7q8Ea5C6GqK8W+QYUVAbaG2vsS3vf2LebFfZ/bsZoN9/yFsr3r505cfnVTzaRRpSCZ8HIdFVwLH27uQwnAATdTiJuNkoMJF5ZMw1tIZZ1EhG0wefOe34HqqlC15PHFAQJP2myRnneLlMTu9t1DO6nPDHZBghjiz1xrFaWUvDgHhyHsZJihTuN0jWpQE3Z1eVwmSMMaeYHzxtIXvQRQD4Qikmk1rukWeZeasQaEMcst6weWU0on+VPtb9vLAJksg8uwQAAAABJRU5ErkJggg=="/><span>侧面挂架</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="equip-card">
+    <div class="name">石锅 <code>stone_pot</code> <span class="badge gold">背包显示 2D 图标</span></div>
+    <div class="sub" style="text-align:left;margin-top:4px;">世界内为 10×10×7 厚壁手凿石锅带双石耳；背包内采用独立 2D 石锅物品图标</div>
+    <div class="equip-row">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBElEQVR4nO1SS2rDMBCdGGGMMV4br5MsUvAJmq7bniTJIslp0pyk7TkK7QGMI4wxxhgvjDcJb4KErHy23eTBIEaj9/RGI6IHRvYTzJ6S471n+fv9GXCETR5PppTn+VVyFEVYjqaIMG9db7YUx7EmSCkHAlmWUZIkLKLcCFVcLFdUVRVHGIa8VxSFJjdNo0Ve397p++uTc0cp7T921Pc9eZ6nw3VdKsuSV9RUHWTVhjAtOo7DtrECIPq+T2mach4EATsccMhA27ZaBKjrmrquYyG0AzfITYzsKTzPX/gm9AyiEkZgTx6ywSiFPSpYRK8AxinE+QicqdZuOlAuLk4ZsD/S/+MERyF8D84olPcAAAAASUVORK5CYII="/></div>
+        <span style="font-size:11px;color:#f4c56c;">背包物品图标</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div class="iso-box"><canvas id="isoStonePot" width="110" height="110"></canvas></div>
+        <span style="font-size:11px;color:#9aa3b2;">世界内方块示意</span>
+      </div>
+      <div class="faces-row">
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABHUlEQVR4nH1TS4uGMAzsQg4+ERF8/HH/nFdB8SKCr5vL9NvppsXdgWKTZmaSql993z9GYV1Xs++73WdZZvdY2DOnISAALNLFJDCe59mds1ZI1k7sIBRr29Zzx5kMw+C1Nk2TJ/I8nwkZA/d9/46Q57lJksQG53kaxEDTNDbGWVEUnjNMyBEWbNvmkgRjEMJ7ArquMwIXQjuBhAJ2xjEhSmGYCguguiyL9ybYKhZFOJa7g+7HhYocJ+zoDRCTsPiN/J+goO26rl27bBV5Pbe+K70XkPWN69dGZ32OM46Jp4zj6H0YURTZ/+E4DpdHDuBnH8exua7LPiVNU4NFghYjkINIWZbuHOSqqoy8OeluQoDkXeJfhVoUHQIwoyE53zCr14e0b8KwAAAAAElFTkSuQmCC"/><span>锅身</span></div>
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA90lEQVR4nH1TQQ6DMAxjUqROHJj6O6T9/4zGoaKnTQ51MREsl2ZtYjsOe8zz+ztIlFKGWqvnKSXPa92GlJ79TsPQgEAhG7QIOX+v66eDsdbYjAc+UoEyI6bpdWIHiDHJOfcRxnH0E/fIec8ggY9Qm2SdXcdBAIRA+u4AqbGQMUpELMtyGgknAqpN5SgLmjjWsZXdPAKD1NREuEwGnABhQxyve5AbSzQwKroKX2MJxVfN/wANsrFfyqVU3Ovc6tVpjVP7ODjX3e75zpVyXIuI6rD+J6hKjXYPFHHfxgGmkgECtbpS/w6umKIaDd2ae3BXqKDqCQnZ8wMKedpci0KdIAAAAABJRU5ErkJggg=="/><span>内壁</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="equip-card">
+    <div class="name">铁锅 <code>iron_pot</code> <span class="badge gold">背包显示 2D 图标</span></div>
+    <div class="sub" style="text-align:left;margin-top:4px;">世界内为 12×12×8 铸铁深锅带卷边、铁脚与提环；背包内采用独立 2D 铸铁提梁锅图标</div>
+    <div class="equip-row">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyElEQVR4nGNgGGjAiE1Qz8jiv4WVHZx/4tghMH3p3Ams6lFASFTSfwYcQEvP5D/ZmnEZwoTMuXblEgNFYMaCNf8lpOTwYpAaZD2MMAZIMiImiUFJRQ0uee/OLQh97w6KRaeOHWJ48ewRWC8LssSTx48YRMQkGF48e8Lw4vkzsNib16/g8u/evcFwNRNlnqaCAXAvgPx05OAecABJSErh1PDqxTO4/1EMYICCDx8+gDEyHxsbBjCSJig28DkZ2XasLsClkJDBZAMA1nRayEenvpQAAAAASUVORK5CYII="/></div>
+        <span style="font-size:11px;color:#f4c56c;">背包物品图标</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div class="iso-box"><canvas id="isoIronPot" width="110" height="110"></canvas></div>
+        <span style="font-size:11px;color:#9aa3b2;">世界内方块示意</span>
+      </div>
+      <div class="faces-row">
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmklEQVR4nGOMikn8z8TExICMf/78iZePIsbOzs7w798/FIwuhk8No7au0X+CtuBxCYuIiAhxTsWl5h/USZa2Lnidisy3c/KE8xld3Lz/kxRo6Px/JAYaOp8FRIAASABkKgyg83GpYYEZQK4hLMgGkGMIE6UJiQlb1BAyxMrOFS7GaO/oBs8L5CQkllevXpGfBrBlJlLDhOKEBABZS13gtAxtdAAAAABJRU5ErkJggg=="/><span>铁壁</span></div>
+        <div class="face"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR4nGNUVdf+z8rKyvDv3z8wRmaj87HJMTExMTH8/v0bxGBAZxMjxwJigACIAzIRnU1IjgVmALmGMJHqZCxsJpL9TTAMSPEOEyUxgNULv0ejkWEERiMA7yfuhHRTrPkAAAAASUVORK5CYII="/><span>内腔</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SRC = {
+  bowl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR4nGNgGAUUA0Zsgvba3P+xiR+8+hVDPSM2jSJ8/xjkxNjg4o9e/QLTbz4xYRjEiKwZpPHDd4giEBDg/Adnw8RBYmfu/GR4+PofWC8Lsguev/vLwMDwl4GTkxVFEwx8//6b4ft3VC+wIHPMNTjBzn3+7je2IGCQFGIG00/f/cEeBgaKnP8d9RB+Rwcgw5Gdj2EACMiLMoED0kSFHR6QMI0ggKwZZzQyIBkEA+gahxEAANBoR7ANVyFjAAAAAElFTkSuQmCC",
+  base: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAS0lEQVR4nGNgGAWDFLx48eI/MgDxQZgozVu2bIFr/Pr1KwoGyaGrZ8FmyN27d4l2LSM2wRUrVvyXkZFBEXvy5AlDREQEVvWjYKABAFqfPlyDAaWcAAAAAElFTkSuQmCC",
+  a: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANElEQVR4nGNgGAWDFHz9+vX/nj17/iPzSTJgz549/5E1zZgxA4VPFJgB1QRzCbKLRsGwAwDnciWxnnqlHQAAAABJRU5ErkJggg==",
+  b: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMElEQVR4nGNgGAWDHHz48OH/+vXr/5OkaT2aBpAhuOTw2syAh0+0Sz6Qo3EUDAAAAOKXHzy9V3n4AAAAAElFTkSuQmCC"
+};
+
+function loadImg(url) {
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = url; });
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+
+function tintLayer(img, hex) {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+  const id = ctx.getImageData(0, 0, 16, 16);
+  const [r, g, b] = hexToRgb(hex);
+  for (let i = 0; i < id.data.length; i += 4) {
+    if (id.data[i+3] > 0) {
+      id.data[i]   = Math.round(id.data[i]   * r / 255);
+      id.data[i+1] = Math.round(id.data[i+1] * g / 255);
+      id.data[i+2] = Math.round(id.data[i+2] * b / 255);
+    }
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
+function drawIsoBox(ctx, ox, oy, sx, sy, sz, x0, y0, z0, x1, y1, z1, cTop, cLeft, cRight) {
+  const p = (x, y, z) => [ox + (x - z) * sx, oy + (x + z) * sy - y * sz];
+  const poly = (pts, col) => {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.8; ctx.stroke();
+  };
+  poly([p(x0,y0,z1), p(x1,y0,z1), p(x1,y1,z1), p(x0,y1,z1)], cLeft);
+  poly([p(x1,y0,z0), p(x1,y0,z1), p(x1,y1,z1), p(x1,y1,z0)], cRight);
+  poly([p(x0,y1,z0), p(x1,y1,z0), p(x1,y1,z1), p(x0,y1,z1)], cTop);
+}
+
+(async () => {
+  const bowl = await loadImg(SRC.bowl);
+  const base = await loadImg(SRC.base);
+  const a = await loadImg(SRC.a);
+  const b = await loadImg(SRC.b);
+
+  const selBase = document.getElementById('selBase');
+  const selA = document.getElementById('selA');
+  const selB = document.getElementById('selB');
+  const canvas = document.getElementById('porridgeCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  function renderPorridge() {
+    ctx.clearRect(0, 0, 16, 16);
+    ctx.drawImage(bowl, 0, 0);
+    ctx.drawImage(tintLayer(base, selBase.value), 0, 0);
+    ctx.drawImage(tintLayer(a, selA.value), 0, 0);
+    if (selB.value !== 'none') ctx.drawImage(tintLayer(b, selB.value), 0, 0);
+    const nameA = selA.options[selA.selectedIndex].text.split('（')[0];
+    const nameB = selB.value === 'none' ? '' : ' + ' + selB.options[selB.selectedIndex].text.split('（')[0];
+    document.getElementById('porridgeTitle').textContent = nameA + nameB + ' 粥';
+  }
+  selBase.onchange = selA.onchange = selB.onchange = renderPorridge;
+  renderPorridge();
+
+  const cT = document.getElementById('isoTable').getContext('2d');
+  const ox=55, oy=62, sx=2.6, sy=1.35, sz=2.7;
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 1,0,1, 3,5,3, '#7a5838','#5d4128','#4c341f');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 13,0,1, 15,5,3, '#7a5838','#5d4128','#4c341f');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 1,0,13, 3,5,15, '#7a5838','#5d4128','#4c341f');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 13,0,13, 15,5,15, '#7a5838','#5d4128','#4c341f');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 2,2,2, 14,3.5,14, '#86623f','#65482c','#533a22');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 1,5,1, 15,13,15, '#86623f','#785738','#5e432a');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 0,13,0, 16,16,16, '#b8945e','#967546','#7d6038');
+  drawIsoBox(cT, ox, oy, sx, sy, sz, 2,16,3, 10,16.8,13, '#dcc08a','#b79a66','#9a7f50');
+
+  const cS = document.getElementById('isoStonePot').getContext('2d');
+  drawIsoBox(cS, 55, 58, 3.0, 1.5, 3.2, 1.5,4.5,6.5, 3,6.2,9.5, '#a2a5aa','#808388','#686b70');
+  drawIsoBox(cS, 55, 58, 3.0, 1.5, 3.2, 3,0,3, 13,7,13, '#9a9da2','#7e8186','#65686d');
+  drawIsoBox(cS, 55, 58, 3.0, 1.5, 3.2, 5,2.2,5, 11,7.02,11, '#4b4d52','#4b4d52','#4b4d52');
+  drawIsoBox(cS, 55, 58, 3.0, 1.5, 3.2, 13,4.5,6.5, 14.5,6.2,9.5, '#a2a5aa','#808388','#686b70');
+
+  const cI = document.getElementById('isoIronPot').getContext('2d');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 3,0,3, 4.5,1,4.5, '#3b3f47','#2b2e35','#21242a');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 11.5,0,11.5, 13,1,13, '#3b3f47','#2b2e35','#21242a');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 1,5.5,6, 2.5,6.5,10, '#6c7380','#525864','#414650');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 2.5,1,2.5, 13.5,8,13.5, '#666c78','#4b505a','#393d46');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 2,7,2, 14,8,14, '#767d8a','#585e6a','#454a54');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 4,2.6,4, 12,8.02,12, '#282b31','#282b31','#282b31');
+  drawIsoBox(cI, 55, 62, 2.8, 1.4, 3.1, 13.5,5.5,6, 15,6.5,10, '#6c7380','#525864','#414650');
+})();
+</script>
+</body>
+</html>

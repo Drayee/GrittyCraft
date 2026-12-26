@@ -3,16 +3,25 @@ package com.grittycraft.menu;
 import com.grittycraft.block.DirtWorkbenchBlockEntity;
 import com.grittycraft.registry.GrittyBlocks;
 import com.grittycraft.registry.GrittyMenus;
+import com.grittycraft.station.TableClusterHelper;
 import com.grittycraft.workbench.WorkbenchConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
+
+import java.util.List;
 
 public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int GRID_SIZE = WorkbenchConfig.GRID_SIZE;
@@ -43,6 +52,9 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     private final int outputMenuSlotIndex;
     private final int playerInvStart;
     private final int playerInvEnd;
+    private final int linkedStorageStart;
+    private final int linkedStorageEnd;
+    private final List<BlockPos> clusterStations;
     private final int toolStartX;
 
     public WorkbenchMenu(int containerId, Inventory inventory, DirtWorkbenchBlockEntity workbench) {
@@ -94,6 +106,16 @@ public class WorkbenchMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y));
         }
         this.playerInvEnd = this.playerInvStart + 36;
+
+        // 6. Real interactive slots for all active storage slots in connected tables/work tables
+        TableClusterHelper.ClusterInfo cluster = TableClusterHelper.collectCluster(
+                workbench.getLevel(), workbench.getBlockPos());
+        this.clusterStations = cluster.stations();
+        this.linkedStorageStart = this.playerInvEnd;
+        for (TableClusterHelper.LinkedSlotRef ref : cluster.linkedSlots()) {
+            this.addSlot(new LinkedStorageSlot(ref.storage().getItems(), ref.slotIndex()));
+        }
+        this.linkedStorageEnd = this.slots.size();
 
         this.addDataSlots(workbench.getData());
     }
@@ -169,6 +191,64 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         return this.workbench.getMaxEnergyForSync();
     }
 
+    public int getLinkedStorageStart() {
+        return this.linkedStorageStart;
+    }
+
+    public int getLinkedStorageEnd() {
+        return this.linkedStorageEnd;
+    }
+
+    public int getLinkedStorageCount() {
+        return Math.max(0, this.linkedStorageEnd - this.linkedStorageStart);
+    }
+
+    public List<BlockPos> getClusterStations() {
+        return this.clusterStations;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (this.isActive()) {
+            return false;
+        }
+        if (id >= 0 && id < this.clusterStations.size() && player instanceof ServerPlayer serverPlayer) {
+            BlockPos targetPos = this.clusterStations.get(id);
+            if (!targetPos.equals(this.workbench.getBlockPos()) && player.level().isLoaded(targetPos)) {
+                BlockState targetState = player.level().getBlockState(targetPos);
+                BlockEntity be = player.level().getBlockEntity(targetPos);
+                MenuProvider provider = be instanceof MenuProvider mp ? mp : targetState.getMenuProvider(player.level(), targetPos);
+                if (provider != null) {
+                    if (be instanceof com.grittycraft.station.TableStorageBlockEntity storage && !storage.canOpenGui()) {
+                        return false;
+                    }
+                    serverPlayer.openMenu(provider, targetPos);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void clicked(int slotId, int button, ClickType clickType, Player player) {
+        if (slotId == this.outputMenuSlotIndex && this.workbench.isActive()) {
+            if (!player.level().isClientSide) {
+                this.workbench.cancelCrafting();
+            }
+            return;
+        }
+        if (slotId == this.outputMenuSlotIndex
+                && !this.workbench.isActive()
+                && this.workbench.getItem(DirtWorkbenchBlockEntity.OUTPUT_SLOT).isEmpty()) {
+            if (!player.level().isClientSide && (clickType == ClickType.PICKUP || clickType == ClickType.QUICK_MOVE)) {
+                this.workbench.requestCraft(player, clickType == ClickType.QUICK_MOVE);
+            }
+            return;
+        }
+        super.clicked(slotId, button, clickType, player);
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = this.slots.get(index);
@@ -182,10 +262,17 @@ public class WorkbenchMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(stack, this.playerInvStart, this.playerInvEnd, true)) {
                 return ItemStack.EMPTY;
             }
-        } else {
-            // Try 3x3 crafting grid first, then aux materials, then tools
-            if (!this.moveItemStackTo(stack, 0, this.outputMenuSlotIndex, false)) {
+        } else if (index >= this.linkedStorageStart) {
+            if (!this.moveItemStackTo(stack, this.playerInvStart, this.playerInvEnd, false)) {
                 return ItemStack.EMPTY;
+            }
+        } else {
+            // Try crafting grid / aux / tools first, then linked tables
+            if (!this.moveItemStackTo(stack, 0, this.outputMenuSlotIndex, false)) {
+                if (this.linkedStorageEnd <= this.linkedStorageStart
+                        || !this.moveItemStackTo(stack, this.linkedStorageStart, this.linkedStorageEnd, false)) {
+                    return ItemStack.EMPTY;
+                }
             }
         }
 
@@ -236,6 +323,22 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         @Override
         public boolean mayPickup(Player player) {
             return !WorkbenchMenu.this.workbench.isActive();
+        }
+    }
+
+    /**
+     * Real server-synced slot backed by an adjacent table/work table. Marked inactive
+     * so vanilla {@code AbstractContainerScreen} skips drawing/hit-testing it at (-9999,-9999);
+     * {@link WorkbenchLinkedPanels} renders it in the scrollable viewport and forwards clicks.
+     */
+    private static final class LinkedStorageSlot extends SlotItemHandler {
+        private LinkedStorageSlot(IItemHandler itemHandler, int index) {
+            super(itemHandler, index, -9999, -9999);
+        }
+
+        @Override
+        public boolean isActive() {
+            return false;
         }
     }
 }

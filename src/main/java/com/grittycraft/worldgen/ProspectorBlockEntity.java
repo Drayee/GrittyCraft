@@ -10,9 +10,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.UUID;
 
-/** Stores the 10-second prospecting animation state and syncs it to the client renderer. */
+/** Stores the 3-second (3-plunge) prospecting animation state and syncs it to the client renderer. */
 public class ProspectorBlockEntity extends BlockEntity {
-    public static final int SCAN_DURATION_TICKS = 200; // 10 seconds
+    public static final int SCAN_DURATION_TICKS = 60; // 3 seconds (3 downward probes)
 
     private boolean active;
     private long startTick;

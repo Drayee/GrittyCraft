@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 
 import java.util.ArrayList;
@@ -40,11 +41,19 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
                         : DataResult.success(NonNullList.of(Ingredient.EMPTY, ingredients));
             }, DataResult::success).forGetter(WorkbenchShapelessRecipe::ingredientsList),
             Codec.INT.optionalFieldOf("time", 100).forGetter(WorkbenchShapelessRecipe::time),
-            ResourceLocation.CODEC.optionalFieldOf("tool").forGetter(WorkbenchShapelessRecipe::toolTagId),
+            ResourceLocation.CODEC.optionalFieldOf("tool").forGetter(r -> Optional.empty()),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("tools", List.of()).forGetter(WorkbenchShapelessRecipe::toolTagIds),
             Codec.DOUBLE.optionalFieldOf("hunger", 0.0).forGetter(WorkbenchShapelessRecipe::hunger),
             Codec.intRange(1, 5).optionalFieldOf("tier", 1).forGetter(WorkbenchShapelessRecipe::tier),
             WorkbenchExtra.CODEC.codec().listOf().optionalFieldOf("extras", List.of()).forGetter(WorkbenchShapelessRecipe::extras)
-    ).apply(instance, WorkbenchShapelessRecipe::new));
+    ).apply(instance, (group, cat, res, ings, time, singleTool, tools, hunger, tier, extras) -> {
+        List<ResourceLocation> merged = new ArrayList<>();
+        singleTool.ifPresent(merged::add);
+        for (ResourceLocation t : tools) {
+            if (!merged.contains(t)) merged.add(t);
+        }
+        return new WorkbenchShapelessRecipe(group, cat, res, ings, time, merged, hunger, tier, extras);
+    }));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, WorkbenchShapelessRecipe> STREAM_CODEC = StreamCodec.of(
             (buffer, recipe) -> {
@@ -56,7 +65,10 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
                     Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient);
                 }
                 buffer.writeVarInt(recipe.time());
-                buffer.writeOptional(recipe.toolTagId(), ResourceLocation.STREAM_CODEC);
+                buffer.writeVarInt(recipe.toolTagIds().size());
+                for (ResourceLocation t : recipe.toolTagIds()) {
+                    ResourceLocation.STREAM_CODEC.encode(buffer, t);
+                }
                 buffer.writeDouble(recipe.hunger());
                 buffer.writeVarInt(recipe.tier());
                 buffer.writeVarInt(recipe.extras().size());
@@ -74,7 +86,11 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
                     ingredients.set(i, Ingredient.CONTENTS_STREAM_CODEC.decode(buffer));
                 }
                 int time = buffer.readVarInt();
-                Optional<ResourceLocation> tool = buffer.readOptional(ResourceLocation.STREAM_CODEC);
+                int toolCount = buffer.readVarInt();
+                List<ResourceLocation> tools = new ArrayList<>(toolCount);
+                for (int i = 0; i < toolCount; i++) {
+                    tools.add(ResourceLocation.STREAM_CODEC.decode(buffer));
+                }
                 double hunger = buffer.readDouble();
                 int tier = buffer.readVarInt();
                 int extraCount = buffer.readVarInt();
@@ -82,25 +98,30 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
                 for (int i = 0; i < extraCount; i++) {
                     extras.add(WorkbenchExtra.STREAM_CODEC.decode(buffer));
                 }
-                return new WorkbenchShapelessRecipe(group, category, result, ingredients, time, tool, hunger, tier, extras);
+                return new WorkbenchShapelessRecipe(group, category, result, ingredients, time, tools, hunger, tier, extras);
             }
     );
 
     private final ItemStack resultStack;
     private final NonNullList<Ingredient> ingredients;
     private final int time;
-    private final Optional<ResourceLocation> tool;
+    private final List<ResourceLocation> tools;
     private final double hunger;
     private final int tier;
     private final List<WorkbenchExtra> extras;
 
     public WorkbenchShapelessRecipe(String group, CraftingBookCategory category, ItemStack result, NonNullList<Ingredient> ingredients,
                                     int time, Optional<ResourceLocation> tool, double hunger, int tier, List<WorkbenchExtra> extras) {
+        this(group, category, result, ingredients, time, tool.map(List::of).orElse(List.of()), hunger, tier, extras);
+    }
+
+    public WorkbenchShapelessRecipe(String group, CraftingBookCategory category, ItemStack result, NonNullList<Ingredient> ingredients,
+                                    int time, List<ResourceLocation> tools, double hunger, int tier, List<WorkbenchExtra> extras) {
         super(group, category, result, ingredients);
         this.resultStack = result;
         this.ingredients = ingredients;
         this.time = time;
-        this.tool = tool;
+        this.tools = List.copyOf(tools);
         this.hunger = hunger;
         this.tier = tier;
         this.extras = List.copyOf(extras);
@@ -125,8 +146,8 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
     }
 
     @Override
-    public Optional<ResourceLocation> toolTagId() {
-        return this.tool;
+    public List<ResourceLocation> toolTagIds() {
+        return this.tools;
     }
 
     @Override
@@ -142,6 +163,11 @@ public class WorkbenchShapelessRecipe extends ShapelessRecipe implements Workben
     @Override
     public List<WorkbenchExtra> extras() {
         return this.extras;
+    }
+
+    @Override
+    public RecipeType<?> getType() {
+        return GrittyRecipes.WORKBENCH_TYPE.get();
     }
 
     @Override

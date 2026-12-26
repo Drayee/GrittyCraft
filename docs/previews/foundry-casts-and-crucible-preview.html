@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 锅架 / 坩埚 / 瓷土 / 重绘黄铜模具预览</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,-apple-system,sans-serif; padding:24px; max-width:1100px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  h2 { font-size:15px; color:#e2b87d; margin:24px 0 10px; border-bottom:1px solid #2b313d; padding-bottom:6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:12px; }
+  .card { background:#1f242d; border:1px solid #323946; border-radius:8px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .slot { width:72px; height:72px; background:#8B8B8B; border:2px solid #373737; border-right-color:#FFF; border-bottom-color:#FFF; display:flex; align-items:center; justify-content:center; }
+  .slot img { width:64px; height:64px; image-rendering:pixelated; }
+  .name { font-size:13px; font-weight:600; }
+  .id { font-size:11px; color:#8f98a8; font-family:Consolas,monospace; }
+  .equip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .equip-card { background:#1f242d; border:1px solid #323946; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .row { display:flex; gap:14px; align-items:center; }
+  .iso-box { width:120px; height:120px; background:#14171d; border:1px solid #2f3745; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .sub { font-size:11px; color:#a9b3c4; line-height:1.5; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 锅架 · 坩埚 · 瓷土 · 重绘铸造模具预览</h1>
+<div class="hint">
+  11 款黄铜模具全部重绘为<strong>立体凹槽 + 金属斜向反光 + 精准部件轮廓</strong>；新增 <strong>锅架</strong>、<strong>未烧制坩埚 / 烧制坩埚</strong>（非完整 3D 方块）与 <strong>瓷土</strong>。
+</div>
+
+<h2>一、重绘 11 款黄铜铸造模具（立体凹槽 + 精准轮廓）</h2>
+<div class="grid">
+  <div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsklEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4LsiRM8/I5EBvQgYuTHMOXDx9QxFjQFYE0GxkIYTVA3iGF4eiiLhQxJgYKARMyB5ufSTKAHMA04AawoCcSUFSBQhsbQI8BFAMYoIkEFM/YFMLAuUvvUPgoSRmUwogBsFQISsoUZyaKAQDDsEDcDjCybgAAAABJRU5ErkJggg=="/></div><div class="name">空白黄铜模具坯</div><div class="id">blank_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA00lEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3WFIqToD5+8+NoPh7YU1DB5mfAw7Tn0CizEh24BNs5wYG4OeEhcYu1plMAgbhKC4igmbU5E1C/BAHPnhyx+wIeiAiVjNMDZeA14T0Ny7pI/h6KIuwl4QIFIzTgOI1YzTgA9EakYx4C00kYDi+tGrX0RpBgEWZA6PgADDwwNzwIaAADbN5y69Q+GjJGVQCiMGwFIhKClTnJkoBgC5z3YYtfYJtQAAAABJRU5ErkJggg=="/></div><div class="name">金属锭模具</div><div class="id">ingot_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsklEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4LsiRIs3/ECryu2H1sBgPDkjNwPgs2RXpKXGD6w5c/DAI8LBhsZMCEyyZiNGMY8BrqZ1yaQWyiXCCAQzPtvQADZHnhLTSRkOoFFmQOKJGA4xkPmFxSgcJHScqgFEYMgKVCUFKmODNRDAA4YWRXzid10gAAAABJRU5ErkJggg=="/></div><div class="name">金属板模具</div><div class="id">plate_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7klEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4LsiSyZv+IFSgadx+bwfDwwByGLx8+oIgzYXMqSLOeEheDnBgbmAZhV6sMBnmHFIYnj97hN+A11NkfvvxhEOBhgbNBhmADTNg0gwCyZhiboAHoAN0VRBuw+9gMhkv3vhHlCiZsgqDQhhkC09y7pI/h6KIuDLUs6IkEBkCKQYYg87EBFmQOKJGA4hkWVdg0nbuEGo0oSRmUwogBsFQISsoUZyaKAQD62XJnYUAM9wAAAABJRU5ErkJggg=="/></div><div class="name">金属粒模具</div><div class="id">nugget_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+ElEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSptnVrgyr5t3HZjB8+fCBgUdAgMHDjI9hx6lPYHEWZEXfnp0D03JibAwCPBCpD1/+gNmuVhlwgxiWnIHrYcJmG7pmmKF6Slxwg3AasPvYDIZL976haEY3CBmwIHNe37vDwHDvDsSZoPCwysDqHbwuAIGHB+aAMcigR69+4dSM0wAYABkCAujeIdqAJ4/eYbhi7oZJKGpY0BMJsmYQOLqoCx4mMD5WAxgYGMCJBJRYYJqxaTp3CVUOJSmDUhgxAJYKQUmZ4sxEMQAAjtB/Fk2wfZ4AAAAASUVORK5CYII="/></div><div class="name">斧刃模具</div><div class="id">axe_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/UlEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4LsiSyZv+IFSgadx+bwfDwwByGLx8+oIgzYXMqSLOeEheDnBgbmAZhV6sMBnmHFIYnj97hN8AfqvnDlz8MczdMYuhd0sdw6d43uCHWcWW4DfBH0wxyMgiDnA8yBOQikCF4XfABSTMMHF3UBTbk0atfYAvwGjAXTTPMzzBDQC7BacBuaEija0Z3CTJgQU4kyFGErhnZEJwu4BEQwKsZBM5dQpVDScqgFEYMgKVCUFKmODNRDABnR4mo66u3FAAAAABJRU5ErkJggg=="/></div><div class="name">镐头模具</div><div class="id">pickaxe_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDf4RK8D07mMzGB4emANm8wgIMHiY8THsOPUJzGdBtgGmGaZRT4mL4cOXPwyuVhkYBsEACy7nwjQL8LCAMYgNAk8evUNRx4Su8fW9O2AaphmdjQ6YsGkGAWI0Y3UBMkB3BdEG7D42g+HSvW8omudumMRwdFEXcQY8PDAHbgg+zSDAgp5IYACkAWQIjI0LsCBzQInky4cP8KjCpvHcJdRoREnKoBRGDIClQlBSpjgzUQwATqF8RXgl4UUAAAAASUVORK5CYII="/></div><div class="name">铲头模具</div><div class="id">shovel_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4LsiRMs3/ECpyu2H1sBgPDkjNwPgu6ApBmPSUuMPvDlz8MAjwsGGxkwEJIc++SPjDf1SqDsAEwANI8d8MkMPvhgTkIpzMwMBxd1MWA14APUM0wjSDw5NE7hidoGmGACV0Am2Z8gAmZA3ImKZpRvPD2yi6GLx8+kKQZwwU8AgIENZ+7hCqHkpRBKYwYAEuFoKRMcWaiGAAAeklsSD7h9LMAAAAASUVORK5CYII="/></div><div class="name">锄头模具</div><div class="id">hoe_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA00lEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3UExIKXqDMPuYzMYPMzOMOw49QksxoKsAJdmkEYQkBNjw3AVCzanomvWU+Ji+PDlD4MAD6ZyJlI09y7pYzi6qAu3Aa9J1IzTCylImudumAQWw6YZpwEgANOMSyPOMEipOgMObWI0o7jg7ZVd8HgGAWI0oxjAwMAA1vzwwByGJ4/e4dRw7hKqHEpS9jDjI8pWWCoEJWWKMxPFAAAk8XRfKT4WbwAAAABJRU5ErkJggg=="/></div><div class="name">矛头模具</div><div class="id">spear_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA20lEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3YGzU6rOgOndx2YweJidYdhx6hOYz4JsAz7NekpcDB++/MFwFRM2p+LSPHfDJIaji7rwG/CaBM0YBrwmUTNGGCAHFkyzAA+GEvxe2H1sBpiGae5d0ofTdqwGuFplMMiJsYGdfeneNwZCgAU5kYCcD3MByFYQG5/tKAYwQJ3/8MAchieP3sENQQfnLkHkYAAlKXuY8RF0MgjAUiEoKVOcmSgGAFXXf2EOOKsIAAAAAElFTkSuQmCC"/></div><div class="name">匕首刃模具</div><div class="id">dagger_blade_cast</div></div>
+<div class="card"><div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGNgoBAwwhheBjz/SdG47cIXsF5GZM1b93Xg1fT2yi4wHZe3D24IC0wSpvnbs3NwDa/v3cEwhEdAgMHDjI9hx6lPYD4TsiQhzSDw5cMHFD4LMsc/YgUDMcDPSgC7ASCgp8QFpj98+cMgwMOClY0MmBiwAHyaYWycBnwgQTOGAbuPzWB49OoXXMPcDZMYepf0MVy69w2uGcRHBizInIcH5oANgYGji7rgBqOLYRjwFppIQIaAwJNH73BqwukFHgFI9CBrRgfnLqHKoSRlUAojBsBSISgpU5yZKAYAMrpx28mZXIIAAAAASUVORK5CYII="/></div><div class="name">锤头模具</div><div class="id">hammer_head_cast</div></div>
+</div>
+
+<h2>二、锅架 / 坩埚（未烧制 & 烧制） / 瓷土</h2>
+<div class="equip-grid">
+  <div class="equip-card">
+    <div class="name">锅架 <code>pot_stand</code></div>
+    <div class="row">
+      <div class="iso-box"><canvas id="isoStand" width="110" height="110"></canvas></div>
+      <div class="sub">四脚锻铁支架 + 顶部承重格栅 + 中层加固横梁，高度贴合上方石锅/铁锅底部。</div>
+    </div>
+  </div>
+  <div class="equip-card">
+    <div class="name">未烧制坩埚 <code>unfired_crucible</code></div>
+    <div class="row">
+      <div class="iso-box"><canvas id="isoUnfired" width="110" height="110"></canvas></div>
+      <div class="sub">哑光灰白生瓷土泥胎，厚壁深腔四足结构，待入窑烧制。</div>
+    </div>
+  </div>
+  <div class="equip-card">
+    <div class="name">坩埚（烧制）<code>crucible</code></div>
+    <div class="row">
+      <div class="iso-box"><canvas id="isoFired" width="110" height="110"></canvas></div>
+      <div class="sub">高温烧结瓷白釉面，带窑变微暗底足与加强瓷环，可用于高温熔炼。</div>
+    </div>
+  </div>
+  <div class="equip-card">
+    <div class="name">瓷土 <code>porcelain_clay</code></div>
+    <div class="row">
+      <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+ElEQVR4nGNgGPKAEZdERUnef2R+R88krGoZcWk2MTFmUNdQY7h54xZY7MyZs1gNYcSm2c/Pl4GXj4fh86cvYBpmyJEjRxkmTJmFoocJXXN0TCSDvIIcmC8qJsogJCQEdsmHDx8YbGysGQpy0v7jNAAG3r17B7adi4sTzMYHWNBtB2mE2QwCIP6zZ88YBAQE4K5gYGD4D/MKE7JpMD//+PEdbPPDB4/AfJAXcAEmZA7IJhgAuQDkEhA4eeIUmIa5AhkwInNA3lBRUWYwtzCDi8FiAARAmq9cuYoSE4zoToKFMtSvYE0gm0FRCALo0YgzJaJHF7rGwQMAtOJwOZaZeWIAAAAASUVORK5CYII="/></div>
+      <div class="sub">沿用原版黏土球轮廓，重绘为细腻乳白高岭瓷土质感，用于捏制未烧制坩埚。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function drawIsoBox(ctx, ox, oy, sx, sy, sz, x0, y0, z0, x1, y1, z1, cTop, cLeft, cRight) {
+  const p = (x, y, z) => [ox + (x - z) * sx, oy + (x + z) * sy - y * sz];
+  const poly = (pts, col) => {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.7; ctx.stroke();
+  };
+  poly([p(x0,y0,z1), p(x1,y0,z1), p(x1,y1,z1), p(x0,y1,z1)], cLeft);
+  poly([p(x1,y0,z0), p(x1,y0,z1), p(x1,y1,z1), p(x1,y1,z0)], cRight);
+  poly([p(x0,y1,z0), p(x1,y1,z0), p(x1,y1,z1), p(x0,y1,z1)], cTop);
+}
+
+// Pot Stand 3D preview
+const c1 = document.getElementById('isoStand').getContext('2d');
+const ox=55, oy=66, sx=2.6, sy=1.35, sz=2.7;
+const iT='#666d7a', iL='#494f5a', iR='#353a44';
+drawIsoBox(c1,ox,oy,sx,sy,sz, 1.5,0,1.5, 3,16,3, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 13,0,1.5, 14.5,16,3, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 1.5,0,13, 3,16,14.5, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 13,0,13, 14.5,16,14.5, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 3,5,13.3, 13,6.2,14.2, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 13.3,5,3, 14.2,6.2,13, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 3,14.5,1.5, 13,16,3, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 1.5,14.5,3, 3,16,13, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 3,15,7.25, 13,16,8.75, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 7.25,15,3, 8.75,16,13, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 3,14.5,13, 13,16,14.5, iT,iL,iR);
+drawIsoBox(c1,ox,oy,sx,sy,sz, 13,14.5,3, 14.5,16,13, iT,iL,iR);
+
+function drawCrucible(canvasId, topC, leftC, rightC, innerC, footC) {
+  const ctx = document.getElementById(canvasId).getContext('2d');
+  const ox=55, oy=64, sx=2.7, sy=1.4, sz=2.8;
+  drawIsoBox(ctx,ox,oy,sx,sy,sz, 2,0,11, 5,2,14, footC,footC,footC);
+  drawIsoBox(ctx,ox,oy,sx,sy,sz, 11,0,2, 14,2,5, footC,footC,footC);
+  drawIsoBox(ctx,ox,oy,sx,sy,sz, 11,0,11, 14,2,14, footC,footC,footC);
+  drawIsoBox(ctx,ox,oy,sx,sy,sz, 2,2,2, 14,14,14, topC,leftC,rightC);
+  drawIsoBox(ctx,ox,oy,sx,sy,sz, 4,4.2,4, 12,14.04,12, innerC,innerC,innerC);
+}
+drawCrucible('isoUnfired', '#dcd7ca', '#c5bfb0', '#a9a394', '#8e897c', '#9d9788');
+drawCrucible('isoFired',   '#f5f2ea', '#e3ded2', '#c8c2b4', '#9e978d', '#a99f93');
+</script>
+</body>
+</html>

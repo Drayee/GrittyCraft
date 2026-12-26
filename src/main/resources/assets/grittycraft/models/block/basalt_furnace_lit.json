@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/basalt_furnace",
+  "textures": {
+    "front": "grittycraft:block/basalt_furnace_front_lit"
+  }
+}

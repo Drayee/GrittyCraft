@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "grittycraft:block/furniture/furniture_wood",
+    "wood": "grittycraft:block/furniture/furniture_wood",
+    "dark": "grittycraft:block/furniture/furniture_wood_dark",
+    "iron": "grittycraft:block/furniture/furniture_iron",
+    "brass": "grittycraft:block/furniture/furniture_brass",
+    "top": "grittycraft:block/furniture/work_table_top"
+  },
+  "elements": [
+    {
+      "name": "backstop_s",
+      "from": [
+        0.0,
+        15.0,
+        14.5
+      ],
+      "to": [
+        16.0,
+        15.8,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.2,
+            16,
+            1.0
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            0,
+            0.2,
+            16,
+            1.0
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            0.2,
+            16,
+            1.0
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            0.2,
+            16,
+            1.0
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            0,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            0,
+            14.5,
+            16,
+            16
+          ],
+          "texture": "#dark"
+        }
+      }
+    }
+  ]
+}

@@ -15,9 +15,9 @@ public record WorkbenchConfig(int materialSlots, int toolSlots, int gridSize) {
 
     public static final WorkbenchConfig DEFAULT = new WorkbenchConfig(2, 1, 3);
     public static final WorkbenchConfig MOUND = new WorkbenchConfig(2, 1, 2);
-    public static final WorkbenchConfig TABLE = new WorkbenchConfig(3, 2, 2);
+    public static final WorkbenchConfig TABLE = new WorkbenchConfig(3, 2, 3);
     public static final WorkbenchConfig SMITH_STATION = new WorkbenchConfig(4, 3, 3);
-    public static final WorkbenchConfig BASIC_MACHINE = new WorkbenchConfig(4, 3, 3);
+    public static final WorkbenchConfig BASIC_MACHINE = new WorkbenchConfig(4, 4, 3);
     public static final WorkbenchConfig ALLOY_MACHINE = new WorkbenchConfig(4, 4, 3);
 
     public WorkbenchConfig {

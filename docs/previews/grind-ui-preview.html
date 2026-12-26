@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 石块打磨 UI 重做预览</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,sans-serif; padding:28px; display:flex; flex-direction:column; align-items:center; }
+  h1 { font-size:18px; margin:0 0 6px; }
+  .sub { font-size:12px; color:#9aa3b2; margin-bottom:20px; }
+  .stage { position:relative; width:528px; height:408px; image-rendering:pixelated; background:url("data:image/png;base64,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") 0 0 / 100% 100% no-repeat; box-shadow:0 16px 40px rgba(0,0,0,0.55); user-select:none; }
+  .title { position:absolute; left:24px; top:16px; font-size:18px; font-weight:700; color:#3a3834; font-family:"Microsoft YaHei",sans-serif; }
+  .dur { position:absolute; left:332px; top:86px; font-size:13px; font-weight:700; color:#524e48; }
+  .top-icon { position:absolute; width:48px; height:48px; image-rendering:pixelated; }
+  .slot-btn { position:absolute; width:231px; height:66px; background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAAWCAYAAACFQBGEAAACpElEQVR4nO2ZwU7bQBCGB+M4tkwoL0FPFeoZ3of2Odoe8h4F3qDtkZ7LDfEgNIllx3Hc6lt7lk1XPUR2pVXhP7De2OP5Pf/M7NocvD1780tesBdi/tzcXO1n9Uwxn8/l/v6hCxr4fnsrn6+uB9/44uJcXp+e2nld12ZMkkQmk4lsNhvzWxRFkmWZFEVhjkEcxzJNp7Ku1kHaK2zQ2ra1Dz0E799dypev3+R4NjMEZ8czKVaFIQzBPM89m/wol+Viaa5h3LZtkPZe0NxIDsVhFElZllYIRub4YEThxXJpr0dZzvFQIdsrurwU2YnkUOS9mqR90zRmTuorARQ8OXllUh+yjOqfecj2O0FzIzkUZX8vCOJMFYSAkqQMlJxmAHN6Sqj2f+1pYyHLMuscxVASQu32yU90GElddGprCaiiIdr/054GVB2coayuUpDT5lovOsKaAaHbe0HTpXUsJD0ZdeauWo+PP2USx7ZU3BGS+hCh2tugEf2xEMexJQEoC4C6nNPlXFO+rCrTmDkP0VDtvYXA3dANReOku0ntVWF6ifZN1OMaegojhPG/aRpzTaj2XtCI9lho29aog0MyWFcgtwzMb6su9SGkamvfCdHeCxoburGQsFFcdY0XBSkDjt2+wbGuVJQK/tkGsGqFau8FjVeHMZEfPW0IUYlj7ZuqOmpSEpDCv0ssRHsvaDTHsTDtX3oZlRBASRRmJdINJn4hxQgx9kah2ntB+3PXOwTram1I0StI/SxNu8YbRUZtfQ9kznl979OSCdXeC9rY2PY7bHcnTYOlV1ASqKhLu+4RyQAlF6K9whaqW89jIEvTnQx2v2cpeZquftsCnKOXoHSI9l7QuBHf0vgeNhRlVT2P72k/7u7M+OHjp8FB+99x8PKPFdkbvwG+GO08tSdwFgAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat; cursor:pointer; display:flex; align-items:center; }
+  .slot-btn:hover { background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAAAWCAYAAACFQBGEAAACw0lEQVR4nO2ZP47TQBTGn/9hrxNyAjo6JDoKGoQELSfgAnAKJLZa0dIgSkrECRCCCAokCpA4AEegWOIkXicO+j37mdHGFMEuRux+xU4c++V9876Zb2a8wYPb13ZyiYMQ8+f1m5eHRV1QnByfyNfvP5qigfn8mzx/8WrwD9+/d1du3rjeXVdVpW2SJJLEsVSbjX4XBoFkWSbL1Uo/gyiOJb2SSnlWehlv6IpW73Zdp4fg8aOH8v7dR5lOJkpwOpnKclkoYQjmR0d7MXk+kUWxkCyOta3r2sv4vaK5lRyKMAxlvV53QtByTQ5aFF4URfc8ynKPTvkaf2v2QebWv65oTiWHIm/VZNhvNxu9ZugbARScXZ3p0Iestu19rn2Md9EVjcqOhXX7WxCErCkIASPJNDAyNgK4xlN8jf+rp42FLMu65CiGkhCq6233TBhGUlUrJW1TyEaEb/G9RRvT04Cpg7mirK1SkDNzXbTTw0aAz/G9RTt/YyiSlowld33h9NepxFH0x0+clhFhnfApvrdoVH8sRK06JI5EdFoA1OWeLedmvmVZqjFzH6K+xu8tBO6Gbii2znDXqbEs1EvMN1GPZ/AUWgiTf7NtnvExvr9o5XhFq3c7VYeEjGBbgdxpoN+1ZOiQqW2+41t8b9HY0I2FhI3islACunGMY/3s+gafjQxThfy6K88yL+N7i8bRYUzk+aQjhcqNlzS+aaqjJlMCUuR3l3bf4nuLhjmOhbQ99NIaIYCSKMxKZhtM8kKKFpLsjXyN3yta39L6ryjPSiWFVzD00zRtjDcIVG07B+qUaU2X/DZlfIzvLdrYqOu6Ief4AQaLVzAlUNGWdtsjMgLonK/x+wvBuaPCUKRpQ8pV0A7OmK77uoXcpjpe4mP85593+s+evEvjfdhQlGV5Md6nffn0VttnT58MLtr/juDyHytyMH4DkU/Ldq5SyAcAAAAASUVORK5CYII="); }
+  .slot-btn .icon { width:48px; height:48px; margin-left:12px; image-rendering:pixelated; }
+  .slot-btn .lbl { margin-left:12px; font-size:16px; font-weight:700; color:#2d2b28; font-family:"Microsoft YaHei",sans-serif; }
+  .slot-btn:hover .lbl { color:#3b260c; }
+  .hint { margin-top:16px; font-size:12px; color:#9aa3b2; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 石块打磨 UI（<code>grind_panel.png</code>）</h1>
+<div class="sub">原版凿石风格：顶部展示「手持燧石 + 目标石块 ➔ 预览成品」，下方 2×3 石板器型卡，悬停实时高亮并预览成品。</div>
+<div class="stage">
+  <div class="title">石块打磨</div>
+  <img class="top-icon" style="left:57px;top:72px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAElEQVR4nMWRPQ6CQBCFB2KpkBAblURCR284gDbUXIxGr6HtNnoHaegMJv7UoD3mbRyywqIWJr6E7LCZ781jIPq3jE8NvudVXB/yvNVvfoInrkv9wUC+W5ZVfW3gP2HItm2ahaG2r9cF89TReCzPIAjkKYSoyrI0OhP4TxhTGY7jmLIso+vl8j6Br8RmAV4tl7I+n07kTaeUH491CrMJF0UhH0xHbIZxp5OpvqhNgHfbbX1/v91kjTOKovqPmDpXfP9mvW7BEFLyQiGDCzgOHUc2qEkY5sXOFwtKkoR4B4Y6GSZYki4RhL0IIWq4ZaAmUaey9mn6AmsN2ER334R/ogcTYmx34LPgmwAAAABJRU5ErkJggg==" alt="燧石">
+  <img class="top-icon" style="left:171px;top:72px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABX0lEQVR4nGWTMW7CQBBFx9aWRO7tiHShIl1QOIBv4Av4AORYrtxaIvIBSB0q6EAKvRV6R2+lb02ckbB2/86fnf93SN53u/HnfreyLI1o29ayLItrMNbDMNj1crXT+WSr55WtX9YTlopMIsDmdRMPq6r6QyZYU+T4dbTPwyFiafyaRXD5tLTb7XsigkGe4xTJ8yJiSV3XIwVoDYCO/F6J4GAUkxyKBT6PRfFPX9/3cQ9OIAmcoAjBWdJ13fix39vbdhtbpG1Ct0LCF8Kbp+5SABbcKB8IsIfFIhblJgieTHEKBjlMMgcKr9vLIo/ieo2gRGnU83iyZMkTGQg3eLK6kfO+I0jcrkJIpaPABhNFUnsaHC6AyE+myicuDnPNuolCXrsK8iIa9cmD3CXjgRyWLEZd3ogoXvTAJ0uCfzLvi+RpUpOmaeIo++GQHEnxEulGo0yE+cjOi8z/H+iXiZz9Avg6iQScjY4BAAAAAElFTkSuQmCC" alt="圆石">
+  <div class="dur">2.0s</div>
+  <img class="top-icon" id="prevIcon" style="left:417px;top:72px;opacity:0" src="" alt="预览">
+  
+      <div class="slot-btn" style="left:27px;top:162px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGNgoBdISUn5D8Jka4YBdEOYiNE8e/ZshnPnzjG8fPkSQ56JWM0g8PTpU9IMePToEZiWlpYG0zdu3GDIzMwEG0yUAbt27WJ0d3fHajNJwM3N7f/Zs2fBmKKYSCFX8ygY7AAAUyhAmTtc/VMAAAAASUVORK5CYII=" data-name="燧石斧刃">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaElEQVR4nGNgoBdISUn5D8Jka4YBdEOYiNE8e/ZshnPnzjG8fPkSQ56JWM0g8PTpU9IMePToEZiWlpYG0zdu3GDIzMwEG0yUAbt27WJ0d3fHajNJwM3N7f/Zs2fBmKKYSCFX8ygY7AAAUyhAmTtc/VMAAAAASUVORK5CYII=" alt="燧石斧刃">
+        <span class="lbl">燧石斧刃</span>
+      </div>
+      <div class="slot-btn" style="left:270px;top:162px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR4nGNgGGjASIrilJSU/yD60aNHDLt27SJJLwNIMwycPXv2v5ub23+SNb948QKsGQSINiAFTTOIJskAmCFka0Z3CbpmFgYiwZw5c0ChTrrNo2AoAADAdFoaWFdL3gAAAABJRU5ErkJggg==" data-name="燧石铲头">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR4nGNgGGjASIrilJSU/yD60aNHDLt27SJJLwNIMwycPXv2v5ub23+SNb948QKsGQSINiAFTTOIJskAmCFka0Z3CbpmFgYiwZw5c0ChTrrNo2AoAADAdFoaWFdL3gAAAABJRU5ErkJggg==" alt="燧石铲头">
+        <span class="lbl">燧石铲头</span>
+      </div>
+      <div class="slot-btn" style="left:27px;top:237px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4nGNgGGjAiEsiJSXlP7rYnDlzcKrH0AwCL168+H/27FkwBrGxGcrCgAVAbfr/6NEjFPH29nYQ9Z9ol6ADNzc3sGuwuYQkQ5C9w8RABnj69CkDzHtMDBQCJnI0SUtLU2aAuLg4A0XAzc2N/FhgGH4AALltO06duqpCAAAAAElFTkSuQmCC" data-name="燧石镐头">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4nGNgGGjAiEsiJSXlP7rYnDlzcKrH0AwCL168+H/27FkwBrGxGcrCgAVAbfr/6NEjFPH29nYQ9Z9ol6ADNzc3sGuwuYQkQ5C9w8RABnj69CkDzHtMDBQCJnI0SUtLU2aAuLg4A0XAzc2N/FhgGH4AALltO06duqpCAAAAAElFTkSuQmCC" alt="燧石镐头">
+        <span class="lbl">燧石镐头</span>
+      </div>
+      <div class="slot-btn" style="left:270px;top:237px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWklEQVR4nGNgoBAw4pNMSUn5D2PPmTMHr1qsmkHgxYsXYIxsGNHAzc3tPwifPXsWbgi6QSz4DNi1axfM2WBN7e3tMKn/MC+xEOMSZIOQDGEg20sMo2AUUBsAANkLMtvlovIeAAAAAElFTkSuQmCC" data-name="燧石锄刃">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWklEQVR4nGNgoBAw4pNMSUn5D2PPmTMHr1qsmkHgxYsXYIxsGNHAzc3tPwifPXsWbgi6QSz4DNi1axfM2WBN7e3tMKn/MC+xEOMSZIOQDGEg20sMo2AUUBsAANkLMtvlovIeAAAAAElFTkSuQmCC" alt="燧石锄刃">
+        <span class="lbl">燧石锄刃</span>
+      </div>
+      <div class="slot-btn" style="left:27px;top:312px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR4nO2OwQnAMAhFbeio7uRBV3IMwUyRYmi9a2+lDwQVnn6ABoi4oqI/OzIzw5wzxlWWA3fPBKPz2cxyP0oRALZMRCAiRzm6qmb0EngfaMkPr+Sfz3MB5k8+At87B9QAAAAASUVORK5CYII=" data-name="燧石矛头">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWUlEQVR4nO2OwQnAMAhFbeio7uRBV3IMwUyRYmi9a2+lDwQVnn6ABoi4oqI/OzIzw5wzxlWWA3fPBKPz2cxyP0oRALZMRCAiRzm6qmb0EngfaMkPr+Sfz3MB5k8+At87B9QAAAAASUVORK5CYII=" alt="燧石矛头">
+        <span class="lbl">燧石矛头</span>
+      </div>
+      <div class="slot-btn" style="left:270px;top:312px" data-icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARElEQVR4nGNgGAiQkpLyH4RBbBZyNM+ePZvh5cuXIO5/kjWDwNmzZ+EuGAaaGfFpxCY+Z84cFD1MuAxAV4hLbBQMCwAAPZ5CnsjRfcwAAAAASUVORK5CYII=" data-name="燧石匕首刃">
+        <img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAARElEQVR4nGNgGAiQkpLyH4RBbBZyNM+ePZvh5cuXIO5/kjWDwNmzZ+EuGAaaGfFpxCY+Z84cFD1MuAxAV4hLbBQMCwAAPZ5CnsjRfcwAAAAASUVORK5CYII=" alt="燧石匕首刃">
+        <span class="lbl">燧石匕首刃</span>
+      </div>
+</div>
+<div class="hint" id="status">将鼠标悬停在下方石板器型上可预览成品效果</div>
+<script>
+  const prev = document.getElementById('prevIcon');
+  const st = document.getElementById('status');
+  document.querySelectorAll('.slot-btn').forEach(b => {
+    b.addEventListener('mouseenter', () => {
+      prev.src = b.dataset.icon; prev.style.opacity = '1';
+      st.textContent = '悬停预览：' + b.dataset.name + '（左键消耗 1 个燧石打磨 2.0s）';
+    });
+    b.addEventListener('mouseleave', () => {
+      prev.style.opacity = '0';
+      st.textContent = '将鼠标悬停在下方石板器型上可预览成品效果';
+    });
+  });
+</script>
+</body>
+</html>

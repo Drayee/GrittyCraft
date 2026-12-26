@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/multiblock/template_coke_oven_3x3x3",
+  "textures": {
+    "door": "grittycraft:block/multiblock/coke_oven_door_off"
+  }
+}

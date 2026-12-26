@@ -1,0 +1,17 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 60,
+  "hunger": 0.25,
+  "tool": "grittycraft:tools/axe",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_planks"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:rough_mangrove_plank",
+    "count": 2
+  }
+}

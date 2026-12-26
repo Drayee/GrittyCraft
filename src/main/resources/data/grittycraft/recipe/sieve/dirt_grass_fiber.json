@@ -1,7 +1,16 @@
 {
-  "type": "grittycraft:sieve",
-  "ingredient": { "item": "minecraft:dirt" },
-  "result": { "id": "grittycraft:grass_fiber", "count": 1 },
-  "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.15 },
-  "min_mesh_level": 1
+    "type":  "grittycraft:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:dirt"
+                   },
+    "result":  {
+                   "id":  "grittycraft:grass_fiber",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.1,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      },
+    "min_mesh_level":  1
 }

@@ -1,0 +1,24 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 4,
+  "time": 160,
+  "hunger": 1,
+  "tools": [
+    "grittycraft:tools/portable_smelter",
+    "grittycraft:tools/pouring_ladle"
+  ],
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "grittycraft:carbon_steel_plate"
+    }
+  },
+  "result": {
+    "id": "grittycraft:steel_blank_cast",
+    "count": 2
+  }
+}

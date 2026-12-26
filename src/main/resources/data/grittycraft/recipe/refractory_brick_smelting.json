@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "grittycraft:porcelain_clay" },
+  "result": { "id": "grittycraft:refractory_brick" },
+  "experience": 0.5,
+  "cookingtime": 1600
+}

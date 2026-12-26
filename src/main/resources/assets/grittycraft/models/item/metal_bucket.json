@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "grittycraft:item/metal_bucket_empty"
+  },
+  "overrides": [
+    { "predicate": { "grittycraft:content": 0.1 }, "model": "grittycraft:item/metal_bucket_liquid" },
+    { "predicate": { "grittycraft:content": 0.2 }, "model": "grittycraft:item/metal_bucket_molten" },
+    { "predicate": { "grittycraft:content": 0.3 }, "model": "grittycraft:item/metal_bucket_cod" },
+    { "predicate": { "grittycraft:content": 0.4 }, "model": "grittycraft:item/metal_bucket_salmon" },
+    { "predicate": { "grittycraft:content": 0.5 }, "model": "grittycraft:item/metal_bucket_pufferfish" },
+    { "predicate": { "grittycraft:content": 0.6 }, "model": "grittycraft:item/metal_bucket_tropical_fish" },
+    { "predicate": { "grittycraft:content": 0.7 }, "model": "grittycraft:item/metal_bucket_axolotl" },
+    { "predicate": { "grittycraft:content": 0.8 }, "model": "grittycraft:item/metal_bucket_tadpole" }
+  ]
+}

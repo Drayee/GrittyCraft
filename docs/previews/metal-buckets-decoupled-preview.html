@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 解耦金属桶 × 溶液 / 水生生物交互预览</title>
+<style>
+  body { background:#14171d; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:1080px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { font-size:12px; color:#9aa3b2; margin-bottom:18px; line-height:1.6; }
+  .sec { font-size:12px; color:#9aa3b2; margin:12px 0 6px; font-weight:700; }
+  .bar { display:flex; flex-wrap:wrap; gap:7px; }
+  .btn { background:#1e232d; border:1px solid #343d4d; color:#e6e8ec; border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:6px; }
+  .btn.active { border-color:#e5a93c; background:#2c281f; font-weight:700; }
+  .sw { width:11px; height:11px; border-radius:2px; border:1px solid rgba(255,255,255,0.28); display:inline-block; }
+  .stage { margin-top:18px; background:#1c212b; border:1px solid #2e3645; border-radius:10px; padding:18px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; }
+  .big { display:flex; flex-direction:column; align-items:center; gap:8px; background:#12161e; border:1px solid #2b3242; border-radius:8px; padding:16px 24px; }
+  .big canvas { width:128px; height:128px; image-rendering:pixelated; }
+  .layers { display:flex; gap:14px; align-items:center; }
+  .lbox { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:#9aa3b2; }
+  .lbox canvas { width:64px; height:64px; image-rendering:pixelated; background:#12161e; border:1px solid #303848; border-radius:4px; }
+  code { background:#11151d; padding:1px 5px; border-radius:4px; color:#d4c0a8; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 全金属桶 × 溶液 / 水生生物 双层解耦体系</h1>
+<div class="sub">
+  <code>layer0 (tintIndex=0)</code>：白亮归一化金属桶身 <code>metal_bucket_empty.png</code><br>
+  <code>layer1 (tintIndex=1)</code>：解耦内部层（液体染色层、熔融染色层，或 6 种原版水生生物不染色全彩叠加层 <code>metal_bucket_mob_*.png</code>）
+</div>
+
+<div class="sec">① 选择桶身金属（layer0 · tintIndex = 0）</div>
+<div class="bar" id="mBar"></div>
+
+<div class="sec">② 选择内部溶液 / 水生生物（layer1 · 液体着色 / 鱼类原色）</div>
+<div class="bar" id="fBar"></div>
+
+<div class="stage">
+  <div class="big">
+    <canvas id="cOut" width="16" height="16"></canvas>
+    <div id="lbl" style="font-size:14px;font-weight:700;"></div>
+  </div>
+  <div class="layers">
+    <div class="lbox"><canvas id="cL0" width="16" height="16"></canvas><span>layer0 桶身</span></div>
+    <div style="font-size:18px;color:#687488;">+</div>
+    <div class="lbox"><canvas id="cL1" width="16" height="16"></canvas><span>layer1 内容物</span></div>
+  </div>
+</div>
+
+<script>
+const METALS = [["copper", "铜桶", "#E07E56"], ["bronze", "青铜桶", "#C88A46"], ["brass", "黄铜桶", "#E8BE56"], ["tin", "锡桶", "#CFD8DE"], ["lead", "铅桶", "#737C8C"], ["iron", "铁桶", "#D8DCE2"], ["gold", "金桶", "#F5C942"], ["steel", "钢桶", "#8894A6"], ["stainless_steel", "不锈钢桶", "#D2DCE6"], ["aluminum", "铝桶", "#DCE4EC"], ["nickel", "镍桶", "#CFC296"], ["titanium", "钛桶", "#B6A8C8"], ["tungsten", "钨钢桶", "#687080"]];
+const CONTENTS = [["empty", "空桶", null, "none"], ["water", "水", "#3F76E4", "liquid"], ["creosote", "杂酚油", "#543218", "liquid"], ["lava", "熔岩", "#FF6A1A", "molten"], ["molten_iron", "熔融铁", "#D94A2B", "molten"], ["molten_gold", "熔融金", "#FFD84D", "molten"], ["molten_titanium", "熔融钛", "#B9A8CC", "molten"], ["cod", "鳕鱼", "#9E8B6E", "mob"], ["salmon", "鲑鱼", "#C45B4B", "mob"], ["pufferfish", "河豚", "#E0B94E", "mob"], ["tropical_fish", "热带鱼", "#F07838", "mob"], ["axolotl", "美西螈", "#E8A2BE", "mob"], ["tadpole", "蝌蚪", "#5C4E3C", "mob"]];
+const SRC = {"body": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA3UlEQVR4nKWTMQ6EIBBFwdjRyQFsSGxtLD2iZ6DgKHbSUJmYeAXtrHfzyUIQx91s/A3OhP9mBpCxh+JUsuu6F5W31l72c8rY9z1TSsV8VVV+HYbhAuKpGUZo27ZollLGb0DXdWXjOEZImXYA43EcMRZCnNqFOYVfAPM8+7Wu6xM0dIHKuco0MMYw51ycNVc4G601DYDatvUgCDBo33ffPqWCSjZNw+4UboQEuE/Ff1SkwTRNPw0YhwRYa3k45WVZSHM4wPQhFfmmfIy84tcRQMYV5hDcAFUdevwzPdYbcH1pyPgIyJ8AAAAASUVORK5CYII=", "liquid": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeklEQVR4nGNgGGjAiE3w9OnT/0G0iYkJqmJGRgz1jOga9+/fz8DPz8+gqqrK8OzZM7D4169fwfTHjx8ZHB0dGUxNTeH6WJANAGkG2SovLw8XAxni4uLCcPz4cbChIDUEvdDV1fVfSkqKAYRhhoBwWVkZVvWjYBQMPAAAfRMpvZJzancAAAAASUVORK5CYII=", "molten": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR4nGNgGGjAiE3w7t27/798+cLAwcEB5r98+RJM29nZYahnROZcvHjx/8ePHxmMjIxQNIqLi4PZT58+BbPV1dXh+liQDQBplpaWhmsGKUZngwxBBkzIHAUFBYbr168znDt3Di4GYiNrhrHxhsGWLVv+I/P5+PjALlNWVsaqnihw6NAhsKGPHj1CMZx+4BDUBaNgMAIA2oo+/iGJb9QAAAAASUVORK5CYII=", "cod": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1klEQVR4nGNgoBAwogtku2j/19VUhvMzJm9iJNqAbBft/26uGgyiknIMVnH9DMcWFTJcOn0XLDf3xHOG06dPYxjGhMtkkGYY0DNVZki2kGS4dnTtf1NT0/94DXj+5DeYfv38Edh2kGYQkJRhZfhw9wjDwgkVKOpZkDk7uBcyMFyPh9sqKsnAIKBsw3D7yDKwt0CGxq6Vxx0GplDn8VttYfjw4SODgAA/WBzEfv/hE4PQs0wwH1tYYAUm8bf+K/ufQfEzycAk/hZeA5gYBj0wIeAFhlHAAACzFEigqdqd1gAAAABJRU5ErkJggg==", "salmon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5UlEQVR4nGNgoBAwogvY+Tn/R+Yf2rSXkSQDQMAnIfD/6e3HGNwSfBkeXr8PFvv+/BPD6dOnMdSzIHNmFuf+n3PoBIOOhDoDgydCXF5TkYHzxU4GZQeb/3e//kQxiAndxBQ7C4YHJ46A2SDbQZpBwPW/GIOjsSGDMjc7inomZE7XnXiG/WfPMzzjY2cQFBcGa+aQ5Wcw3gQxUOjQMYbT/BNQDGBE5piamoIDkN9qC8OHDx8ZBAT4weIg9vsPnxiEnmWC+djCAiswib/1X9n/DEqskAxM4m/hNYCJYdADEwJeYBgFDADZtUrZYFp/KQAAAABJRU5ErkJggg==", "pufferfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABN0lEQVR4nGNgoAaoW7H3Pwhvq1D7D+IvLhT//3s5z38QjcwGye1vkQbTMMAIIpxm7/pvw8sMFlA9GcUgI8zC4OD6Fq7o5hkhhufvGRm+f+Fm8Oq4BdYDA0wgYl+qG+P2R6/Bmqt28zNYl91n+HOPBawARCsLfQJr5uT5CnYdhgEgkPc8n8FUhZnh/s5pDF+uLmQ4cpef4bfhJwalVimGu+/4GJRkv4DV3TZfBvYyyNUgPiMDEvjzdM9/RfcsMBtk0J0NcXA5kBfK2HoZPOVEGY58/gt2NYYBpqam//mttjB8+PCRYZ5rMcPbB+fA4imnN4JpoWeZDO+kpjPc3WiCog8FuOS/hPvRJP7Wf2X/M/9BNEwMxMcaBjAAsh0ZKCrIMpxZqAa3Ea/t2ACy7QMDTAbcBQyDHgAAmT6EZdR3iNAAAAAASUVORK5CYII=", "tropical_fish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nGNgoBAwogtk6nH+D1JShvNdN1zBUIMTZOpx/r8fyfX/S77CfwYGhv+/bxz6vztAB4xNTU1BYhiACZdhX/IV4GxL+S8MbdLfGbAZxIKu8c53JQYex2QGFl4hht9P74M1g4BJbikDj7QiQ1tFFoPraRwG7FI8zMBwz5bBgIGBgXVTPViMUVqD4f/TG2DNP6fHMWT8XwMyDq6HEdkAmPP4rbYwfPjwkUFAgB8sDmK///CJQehZJph/+vRp4gLWJP7Wf2X/M1gDj2hgEn8LrwFMDIMemBDwAsMoYAAAmIBMD4e8EKMAAAAASUVORK5CYII=", "axolotl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7UlEQVR4nGNgQAMPEqb8RxfDJ8cEY3wqmAyWFBL4z3DNrxNDIUgMJIesFgRYYIx3HxjBElwRIQyaUjwM/6dkYRjy99kXhk8MDP9BarGCa36d/60Ycv7/f/QZjP+ceA7GMD5IDt11jOheALmAWYoHqwUgF3xbsQbM5puQC9bLiKxA2f/M/2P2nAz4gNXB7wx3N5owYoQBCAgK8DH4LI9mqFHKZGjmsGGAgfcfPjH0cVxiaLk3nUGIgYHhLgMB8LLv6n+Yi1zyX/5HFiMILpqVgAMORIP4JvG3/qOLEWUIAxFiRAGT+FvkaRwFDEQDAMXig9Tj2e14AAAAAElFTkSuQmCC", "tadpole": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApklEQVR4nGNgGGjAiE3Q1NT0Pzbx06dPY6hnwabR2dkZzFdQUEBX/x/dIBZkWZDG/b/eMxz895mBlYeb4fCj62BxZg52hr8/fjIw2RoxOLIJggyA62FCNgCkmV2An4GJhYXhRkcXQzbre4bbEyYyHDpxguHm3btgOZAanGFgCvUCi6MZQ9Tn2wxvntxlEJFRZmh8x8agrqzM8Gv3MZxhMQpGAQMlAABpQjbqLTdC1wAAAABJRU5ErkJggg=="};
+const load = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; });
+const rgb = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+
+function drawTinted(ctx, img, hex, clear=true) {
+  ctx.imageSmoothingEnabled = false;
+  if (clear) ctx.clearRect(0, 0, 16, 16);
+  if (!img) return;
+  if (!hex) { ctx.drawImage(img, 0, 0); return; }
+  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+  const cx = c.getContext('2d'); cx.drawImage(img, 0, 0);
+  const id = cx.getImageData(0, 0, 16, 16);
+  const col = rgb(hex);
+  for (let i = 0; i < id.data.length; i += 4) {
+    if (id.data[i+3] > 0) {
+      id.data[i] = Math.round(id.data[i] * col[0] / 255);
+      id.data[i+1] = Math.round(id.data[i+1] * col[1] / 255);
+      id.data[i+2] = Math.round(id.data[i+2] * col[2] / 255);
+    }
+  }
+  cx.putImageData(id, 0, 0);
+  ctx.drawImage(c, 0, 0);
+}
+
+(async () => {
+  const imgs = {};
+  for (const [k, v] of Object.entries(SRC)) imgs[k] = await load(v);
+  let curM = METALS[0], curC = CONTENTS[8];
+
+  const cOut = document.getElementById('cOut').getContext('2d');
+  const cL0 = document.getElementById('cL0').getContext('2d');
+  const cL1 = document.getElementById('cL1').getContext('2d');
+
+  function render() {
+    drawTinted(cL0, imgs.body, curM[2], true);
+    let fImg = null, fHex = null;
+    if (curC[3] === 'liquid') { fImg = imgs.liquid; fHex = curC[2]; }
+    else if (curC[3] === 'molten') { fImg = imgs.molten; fHex = curC[2]; }
+    else if (curC[3] === 'mob') { fImg = imgs[curC[0]]; fHex = null; }
+
+    drawTinted(cL1, fImg, fHex, true);
+    drawTinted(cOut, imgs.body, curM[2], true);
+    if (fImg) drawTinted(cOut, fImg, fHex, false);
+    document.getElementById('lbl').textContent = curC[3] === 'none' ? curM[1] : `${curM[1]}（装${curC[1]}）`;
+  }
+
+  const mBar = document.getElementById('mBar');
+  METALS.forEach((m, idx) => {
+    const b = document.createElement('button');
+    b.className = 'btn' + (idx === 0 ? ' active' : '');
+    b.innerHTML = `<span class="sw" style="background:${m[2]}"></span>${m[1]}`;
+    b.onclick = () => { curM = m; mBar.querySelectorAll('.btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); };
+    mBar.appendChild(b);
+  });
+
+  const fBar = document.getElementById('fBar');
+  CONTENTS.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.className = 'btn' + (idx === 8 ? ' active' : '');
+    b.innerHTML = `<span class="sw" style="background:${c[2] || '#2a303c'}"></span>${c[1]}`;
+    b.onclick = () => { curC = c; fBar.querySelectorAll('.btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); };
+    fBar.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

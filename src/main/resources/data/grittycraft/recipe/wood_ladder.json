@@ -1,0 +1,30 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 100,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/drill",
+  "pattern": [
+    "S S",
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:ladder",
+    "count": 3
+  }
+}

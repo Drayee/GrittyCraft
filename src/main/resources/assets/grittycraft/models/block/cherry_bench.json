@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/wooden_bench",
+  "textures": {
+    "particle": "grittycraft:block/furniture/cherry/wood",
+    "wood": "grittycraft:block/furniture/cherry/wood",
+    "dark": "grittycraft:block/furniture/cherry/dark",
+    "top": "grittycraft:block/furniture/cherry/table_top"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 120,
+  "hunger": 0.5,
+  "pattern": [
+    "NN",
+    "NN"
+  ],
+  "key": {
+    "N": {
+      "item": "grittycraft:rope_net"
+    }
+  },
+  "result": {
+    "id": "grittycraft:simple_mesh",
+    "count": 1
+  }
+}

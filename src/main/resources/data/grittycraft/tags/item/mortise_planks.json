@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "grittycraft:mortise_oak_plank",
+    "grittycraft:mortise_spruce_plank",
+    "grittycraft:mortise_birch_plank",
+    "grittycraft:mortise_jungle_plank",
+    "grittycraft:mortise_acacia_plank",
+    "grittycraft:mortise_dark_oak_plank",
+    "grittycraft:mortise_mangrove_plank",
+    "grittycraft:mortise_cherry_plank",
+    "grittycraft:mortise_bamboo_plank",
+    "grittycraft:mortise_crimson_plank",
+    "grittycraft:mortise_warped_plank",
+    "grittycraft:modded_mortise_plank"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 1440,
+  "hunger": 8.0,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PBP",
+    "PIP",
+    "SRS"
+  ],
+  "key": {
+    "P": {
+      "tag": "grittycraft:mortise_planks"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "R": {
+      "item": "grittycraft:simple_mesh"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "grittycraft:seed_extractor",
+    "count": 1
+  }
+}

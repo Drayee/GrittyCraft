@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "grittycraft:item/foundry/cast_plate_brass",
+    "layer1": "grittycraft:item/foundry/cavity/claw_hammer_head"
+  }
+}

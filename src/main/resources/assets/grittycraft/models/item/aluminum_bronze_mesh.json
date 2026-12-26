@@ -1,4 +1,25 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": { "layer0": "grittycraft:item/mesh/aluminum_bronze_mesh" }
+  "textures": {
+    "layer0": "grittycraft:item/mesh/aluminum_bronze_mesh"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
 }

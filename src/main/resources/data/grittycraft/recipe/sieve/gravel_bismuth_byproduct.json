@@ -1,0 +1,16 @@
+{
+    "type":  "grittycraft:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:gravel"
+                   },
+    "result":  {
+                   "id":  "grittycraft:bismuth_byproduct",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.006,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      },
+    "min_mesh_level":  3
+}

@@ -1,0 +1,32 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  100,
+    "hunger":  0.8,
+    "tool":  "grittycraft:tools/saw",
+    "pattern":  [
+                    "WWW",
+                    "MMM"
+                ],
+    "key":  {
+                "W":  {
+                          "tag":  "minecraft:wool"
+                      },
+                "M":  {
+                          "tag":  "grittycraft:planed_planks"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:buffing_block",
+                   "count":  1
+               }
+}

@@ -1,0 +1,146 @@
+{
+    "textures":  {
+                     "top":  "grittycraft:block/cooking/stone_pot_top",
+                     "particle":  "grittycraft:block/cooking/stone_pot_side",
+                     "side":  "grittycraft:block/cooking/stone_pot_side",
+                     "inner":  "grittycraft:block/cooking/stone_pot_inner"
+                 },
+    "elements":  [
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#inner"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "down":  {
+                                                    "texture":  "#side"
+                                                }
+                                   },
+                         "from":  [
+                                      2,
+                                      0,
+                                      2
+                                  ],
+                         "to":  [
+                                    14,
+                                    2,
+                                    14
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#side"
+                                                },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#inner"
+                                                }
+                                   },
+                         "from":  [
+                                      2,
+                                      2,
+                                      2
+                                  ],
+                         "to":  [
+                                    4,
+                                    10,
+                                    14
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "west":  {
+                                                    "texture":  "#inner"
+                                                },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              },
+                                       "east":  {
+                                                    "texture":  "#side"
+                                                }
+                                   },
+                         "from":  [
+                                      12,
+                                      2,
+                                      2
+                                  ],
+                         "to":  [
+                                    14,
+                                    10,
+                                    14
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "south":  {
+                                                     "texture":  "#inner"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              }
+                                   },
+                         "from":  [
+                                      4,
+                                      2,
+                                      2
+                                  ],
+                         "to":  [
+                                    12,
+                                    10,
+                                    4
+                                ]
+                     },
+                     {
+                         "faces":  {
+                                       "north":  {
+                                                     "texture":  "#inner"
+                                                 },
+                                       "south":  {
+                                                     "texture":  "#side"
+                                                 },
+                                       "up":  {
+                                                  "texture":  "#top"
+                                              }
+                                   },
+                         "from":  [
+                                      4,
+                                      2,
+                                      12
+                                  ],
+                         "to":  [
+                                    12,
+                                    10,
+                                    14
+                                ]
+                     }
+                 ]
+}

@@ -18,6 +18,11 @@ public final class GrittyTags {
             ResourceLocation.fromNamespaceAndPath(GrittyCraft.MODID, "grinding_materials")
     );
 
+    public static final TagKey<Item> FLINT_LIKE = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(GrittyCraft.MODID, "flint_like")
+    );
+
     private GrittyTags() {
     }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 140,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "P": {
+      "tag": "grittycraft:mortise_planks"
+    }
+  },
+  "result": {
+    "id": "minecraft:white_bed",
+    "count": 1
+  }
+}

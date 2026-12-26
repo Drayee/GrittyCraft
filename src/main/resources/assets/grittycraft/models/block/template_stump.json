@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#side",
+    "roots": "grittycraft:block/stump_roots_overlay"
+  },
+  "elements": [
+    {
+      "name": "stump_cube",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down":  { "texture": "#top",  "cullface": "down" },
+        "up":    { "texture": "#top",  "cullface": "up" },
+        "north": { "texture": "#side", "cullface": "north" },
+        "south": { "texture": "#side", "cullface": "south" },
+        "west":  { "texture": "#side", "cullface": "west" },
+        "east":  { "texture": "#side", "cullface": "east" }
+      }
+    },
+    {
+      "name": "stump_roots_overlay",
+      "from": [-0.005, -0.005, -0.005],
+      "to": [16.005, 16.005, 16.005],
+      "faces": {
+        "north": { "texture": "#roots", "cullface": "north" },
+        "south": { "texture": "#roots", "cullface": "south" },
+        "west":  { "texture": "#roots", "cullface": "west" },
+        "east":  { "texture": "#roots", "cullface": "east" }
+      }
+    }
+  ]
+}

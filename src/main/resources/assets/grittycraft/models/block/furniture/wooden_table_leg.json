@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "grittycraft:block/furniture/furniture_wood",
+    "wood": "grittycraft:block/furniture/furniture_wood",
+    "dark": "grittycraft:block/furniture/furniture_wood_dark",
+    "iron": "grittycraft:block/furniture/furniture_iron",
+    "brass": "grittycraft:block/furniture/furniture_brass",
+    "top": "grittycraft:block/furniture/furniture_wood"
+  },
+  "elements": [
+    {
+      "name": "leg_nw",
+      "from": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "to": [
+        3.0,
+        12.5,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            3.5,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            3.5,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            3.5,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            3.5,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#dark"
+        }
+      }
+    }
+  ]
+}

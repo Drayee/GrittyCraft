@@ -1,0 +1,13 @@
+{
+    "type":  "minecraft:smelting",
+    "category":  "misc",
+    "ingredient":  {
+                       "item":  "grittycraft:unfired_crucible"
+                   },
+    "result":  {
+                   "id":  "grittycraft:crucible",
+                   "count":  1
+               },
+    "experience":  0.35,
+    "cookingtime":  200
+}

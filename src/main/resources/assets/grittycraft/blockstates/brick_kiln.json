@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
       "model": "grittycraft:block/brick_kiln"
+    },
+    "lit=true": {
+      "model": "grittycraft:block/brick_kiln_lit"
     }
   }
 }

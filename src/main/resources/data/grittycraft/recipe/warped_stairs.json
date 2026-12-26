@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "building",
+  "tier": 3,
+  "time": 100,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:warped_planks"
+    }
+  },
+  "result": {
+    "id": "minecraft:warped_stairs",
+    "count": 4
+  }
+}

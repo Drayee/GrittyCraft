@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "grittycraft:stone_file",
     "grittycraft:metal_file"
   ]
 }

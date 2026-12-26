@@ -1,0 +1,38 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 1200,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/drill",
+  "pattern": [
+    "MM",
+    "SS"
+  ],
+  "key": {
+    "M": {
+      "item": "grittycraft:mortise_spruce_plank"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "grittycraft:spruce_workbench",
+    "count": 1
+  }
+}

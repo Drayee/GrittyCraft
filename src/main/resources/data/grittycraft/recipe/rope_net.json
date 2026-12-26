@@ -1,0 +1,20 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 80,
+  "hunger": 0.5,
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "tag": "grittycraft:ropes"
+    }
+  },
+  "result": {
+    "id": "grittycraft:rope_net",
+    "count": 1
+  }
+}

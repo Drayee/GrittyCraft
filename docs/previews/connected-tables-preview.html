@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 木桌 &amp; 工作桌 × 工作台 拼接效果交互预览</title>
+<style>
+  body { background:#14171d; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:980px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .wrap { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; }
+  .panel { background:#1c212b; border:1px solid #2e3645; border-radius:10px; padding:16px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 54px); gap:6px; margin:10px 0; }
+  .cell { width:54px; height:54px; background:#12161e; border:1px solid #303848; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; text-align:center; user-select:none; }
+  .cell.t1 { background:#4b3826; border-color:#c8985c; color:#f4dec0; font-weight:700; }
+  .cell.t2 { background:#3a2f24; border-color:#d4a254; color:#ffe6b8; font-weight:700; }
+  .cell.wb { background:#2b3a34; border-color:#68b88c; color:#d2f6e2; font-weight:700; }
+  .cell.dirt { background:#2c2420; border-color:#6b5548; color:#9e887a; }
+  .palette { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .pbtn { background:#1e2430; border:1px solid #384256; color:#e6e8ec; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px; }
+  .pbtn.active { border-color:#e5a93c; background:#2e281d; font-weight:700; }
+  canvas { background:#11151d; border:1px solid #2a3140; border-radius:8px; display:block; }
+  code { background:#11151d; padding:1px 5px; border-radius:4px; color:#d4c0a8; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 木桌 &amp; 工作桌 × 木及以上工作台 无缝拼接预览</h1>
+<div class="sub">
+  桌面统一对齐 <code>y = 15.0</code>（与 <code>template_workbench_table</code> 像素级齐平）；使用 <code>multipart</code> 自动隐藏连接侧的桌腿与围裙，工作桌下层隔板同步自动延展桥接。点击左侧 4×4 网格放置方块查看实时拼接！
+</div>
+<div class="wrap">
+  <div class="panel">
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px;">选择画笔并点击下方 4×4 网格</div>
+    <div class="palette" id="pal"></div>
+    <div class="grid" id="grid"></div>
+    <div style="font-size:11px;color:#8e98aa;">注：泥土/沙子工作台不会与桌子拼接，木/石/金属工作台可无缝拼接。</div>
+  </div>
+  <div class="panel">
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px;">实时 3D 等轴测拼接视图</div>
+    <canvas id="cv" width="460" height="360"></canvas>
+  </div>
+</div>
+<script>
+const TOOLS = [
+  ['t1', '木桌'],
+  ['t2', '工作桌'],
+  ['wb', '木工作台+'],
+  ['dirt', '泥土台(不连)'],
+  ['', '清除'],
+];
+let brush = 't1';
+// Default showcase: [木桌] [工作桌] [木工作台+] in a row + L-branch!
+const board = [
+  ['',   '',   '',   ''],
+  ['t1', 't2', 'wb', 't1'],
+  ['',   't2', '',   ''],
+  ['',   'dirt','',  ''],
+];
+const connects = v => v === 't1' || v === 't2' || v === 'wb';
+
+const pal = document.getElementById('pal');
+TOOLS.forEach(([k, lbl]) => {
+  const b = document.createElement('button');
+  b.className = 'pbtn' + (k === brush ? ' active' : '');
+  b.textContent = lbl;
+  b.onclick = () => { brush = k; pal.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
+  pal.appendChild(b);
+});
+
+const grid = document.getElementById('grid');
+function buildGrid() {
+  grid.innerHTML = '';
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const v = board[r][c];
+      const d = document.createElement('div');
+      d.className = 'cell ' + v;
+      d.textContent = TOOLS.find(t => t[0] === v)?.[1] || '';
+      d.onclick = () => { board[r][c] = brush; buildGrid(); drawIso(); };
+      grid.appendChild(d);
+    }
+  }
+}
+
+const ctx = document.getElementById('cv').getContext('2d');
+function drawBox(ox, oy, sx, sy, sz, x0, y0, z0, x1, y1, z1, base) {
+  const p = (x, y, z) => [ox + (x - z) * sx, oy + (x + z) * sy - y * sz];
+  const sc = f => `rgb(${Math.min(255,Math.round(base[0]*f))},${Math.min(255,Math.round(base[1]*f))},${Math.min(255,Math.round(base[2]*f))})`;
+  const poly = (pts, col) => {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = 'rgba(18,16,14,0.65)'; ctx.lineWidth = 0.8; ctx.stroke();
+  };
+  poly([p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)], sc(0.86));
+  poly([p(x1,y0,z0),p(x1,y0,z1),p(x1,y1,z1),p(x1,y1,z0)], sc(0.68));
+  poly([p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1)], sc(1.06));
+}
+
+function drawIso() {
+  ctx.clearRect(0, 0, 460, 360);
+  const ox = 230, oy = 115, sx = 3.2, sy = 1.6, sz = 3.4;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const v = board[r][c];
+      if (!v) continue;
+      const bx = c * 16, bz = r * 16;
+      const n = r > 0 && connects(board[r-1][c]);
+      const s = r < 3 && connects(board[r+1][c]);
+      const w = c > 0 && connects(board[r][c-1]);
+      const e = c < 3 && connects(board[r][c+1]);
+      if (v === 'dirt') {
+        drawBox(ox,oy,sx,sy,sz, bx+1,0,bz+1, bx+15,10,bz+15, [132,96,68]);
+        continue;
+      }
+      const topCol = v === 'wb' ? [156,178,142] : (v === 't2' ? [174,132,82] : [192,154,102]);
+      const legCol = v === 'wb' ? [104,84,62] : [124,88,54];
+      // Legs (hidden on connected corners for t1/t2!)
+      const hide = v !== 'wb';
+      if (!hide || (!n && !w)) drawBox(ox,oy,sx,sy,sz, bx+1,0,bz+1, bx+3,12,bz+3, legCol);
+      if (!hide || (!n && !e)) drawBox(ox,oy,sx,sy,sz, bx+13,0,bz+1, bx+15,12,bz+3, legCol);
+      if (!hide || (!s && !w)) drawBox(ox,oy,sx,sy,sz, bx+1,0,bz+13, bx+3,12,bz+15, legCol);
+      if (!hide || (!s && !e)) drawBox(ox,oy,sx,sy,sz, bx+13,0,bz+13, bx+15,12,bz+15, legCol);
+      if (v === 't2' || v === 'wb') {
+        drawBox(ox,oy,sx,sy,sz, bx+(w?0:2.5),4.5,bz+(n?0:2.5), bx+(e?16:13.5),5.5,bz+(s?16:13.5), [164,126,78]);
+      }
+      // Flush tabletop at y=12..15!
+      drawBox(ox,oy,sx,sy,sz, bx,12,bz, bx+16,15,bz+16, topCol);
+      if (v === 't2' && !n) drawBox(ox,oy,sx,sy,sz, bx,15,bz, bx+16,15.8,bz+1.5, [112,78,46]);
+    }
+  }
+}
+buildGrid(); drawIso();
+</script>
+</body>
+</html>

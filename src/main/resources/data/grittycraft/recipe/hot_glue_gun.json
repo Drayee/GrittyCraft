@@ -1,0 +1,39 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  220,
+    "hunger":  1.5,
+    "tool":  "grittycraft:tools/screwdriver",
+    "pattern":  [
+                    "IIC",
+                    " PI",
+                    " S "
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:copper_ingot"
+                      },
+                "S":  {
+                          "tag":  "grittycraft:mortise_planks"
+                      },
+                "P":  {
+                          "item":  "grittycraft:glue"
+                      },
+                "I":  {
+                          "item":  "grittycraft:iron_plate"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  2,
+                       "ingredient":  {
+                                          "item":  "grittycraft:copper_nugget"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:hot_glue_gun",
+                   "count":  1
+               }
+}

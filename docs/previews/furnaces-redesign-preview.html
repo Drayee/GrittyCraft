@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 全系列炉子重绘预览（T1 泥砖 → T3.5 黑曜石 + 焦炉/高炉控制器）</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,-apple-system,sans-serif; padding:24px; max-width:1100px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  h2 { font-size:15px; color:#e2b87d; margin:22px 0 10px; border-bottom:1px solid #2b313d; padding-bottom:6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
+  .card { background:#1f242d; border:1px solid #323946; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .title { font-size:14px; font-weight:700; }
+  .title code { font-size:11px; color:#9aa3b2; font-weight:400; margin-left:6px; }
+  .sub { font-size:11px; color:#b2bccb; }
+  .faces { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+  .f { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; color:#9aa3b2; }
+  .f img { width:64px; height:64px; image-rendering:pixelated; border:1px solid #3c4454; background:#2b303a; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 全系列炉子重绘预览（真实原版砖石肌理 + 工艺演进）</h1>
+<div class="hint">
+  全部基于《我的世界》1.21.1 原版真实砖石/玄武岩/黑曜石纹理重绘，彻底淘汰旧版单调换色假砖，呈现从 <strong>原始粘土窑 → 石砌铁栅 → 铆钉铁带红砖窑 → 装甲格栅高温炉 → 工业焦炉/高炉</strong> 的清晰科技演进。
+</div>
+
+<h2>一、6 阶单体炉子（T1 泥砖 → T3.5 黑曜石）</h2>
+<div class="grid">
+  
+  <div class="card">
+    <div class="title">T1 · 泥砖炉 <code>mud_brick_furnace</code></div>
+    <div class="sub">原版泥砖 + 压实夯土拱口 + 木炭余烬（早期原始烤炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACHElEQVR4nIWTT2sTURTFfzN9mUmmMSQ1jf1HhNKi4kYiiNCNiG5E0I1rv4/fwp0LcevGhWApLqSLUiRSQWxLTWuatjGZmTeZdOS+OGNTit7NvPvuPe+d+84Z6/nDleTutRIFd5LSpRxpdH8NCHSfj1+6/KuuivmcKUoCk5z0Q8LIzxptKyGKJ+j6HU76Ho4aZrXAT7Cni7YBX6mWzaaAwwDyjmfyy5P22IFyWQoueBbqPCU/stHDgKCj0Tqhr2NULjFr19U4ajQOCGOwMzq6b07VUWByAZwN17UyBp2jXsZCpQtT9Cw2N9roeIirJsw3GCSUCyOi+XyOq7WS6RNMN4hQP3unQGQa3q5vE8ZDtvaOuCiW5yq8Wd1i5UY921O9cEAv/DPGIOHrj4vBEnJwfbrCt7ZG1BOserJSzx7x8KjN/8JR9pgvVPr65kH++oTVe4rZO0X83ZDmRsSzTRkVCjkrk3K/fYwtYNmYqhQz8MtFWLhfxnvcoPqozvKi4sXM6IBUMbldcHZmDN0nHowaZss27kIRZq5DbQqv5lB1xkcR5iKnSumLNBIPSvD54JTS6z1mtl9x3PRZ/xSy2rO55ZySGtkwT52Y6iq6v+tCZ6nBezVHda1FN1/jYMGnpVo0O02WBknmGxlb7R/qMWpPb06h4m3c3R3Ekzm+Mw/Me3C7Mc2HndgYyIwRdLDkd5ZEdJUQbc+u0zi/l/rgN+csGNqzt2D2AAAAAElFTkSuQmCC"/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABTElEQVR4nH1SPU/DQAx1IheaNkRQgdhgZOEHIHVm5ifwd1mRujAhxFRRCjpSrkkkit4ZX9wr4OU+3vP57Pey2+vp5uqiomJ/TNXBgDTcR0e+WdHdg6P/cC6HgwDiQDQOoOwlUtxi/nND+UmZh8vT48OYDABJCMU19D5wRhlx+iUhrOJDthru+0dkn0fCT4JWs8khaZTF5OVbHTlsySBh73xLVbEX1pf6i6pC8MlRKb80PAaBqJU2fF9Rk+t1R87LR51fUhoMQr3uJ44zVgT2iMdFs3OnXL6ZnsUhorf7544uz4s/dZ890RbOCqgsv/nCBmRVKeeLd8pVOgwo1d2uOnk9ozry8mgMo3v4gZERJtMCtiU8yvb7tgLO2opvdjqJnOADq6vI2gQfBEeax7FPfcHz1+3nRSZMv42+sP5IfcHQWHW1oSbSsLj6Avg3/XAaWO+k9WsAAAAASUVORK5CYII="/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABa0lEQVR4nF1T0UrDQBCcJleSeoLBgFj6ICL4HX6GX+PHCrVQCETpmYRaKrOXvWxyL7m9292ZnZusPt7frgAQ+gG+LLhF8/2Hl6cK53OHEC5y5n0uX42Z3w85XFXdygFapAv2aduTxLutR+hWEvNu91hLY4BgA5zfXNH+9Kl4SohoLJ4YFDNWzHVazPX6fI/QAev1JjVRJjrCsfkV6mVxEdZOUMb5iWYROJ5lI43KAr4k21jnlJpF04bLYl1Rl6idU9VJiUV6uWRiATi2jpkxiU9GQbj2h5CQlQ2XNBz3KQ4XZDZBkSgULzkeWckTMh59wv3nV6xzD/WNmb0ZRSpSM+8j0nKM+s7JmbOX/pzPkpXmLB69Ev3TRRFnxuFIxpV88912MpsujR2TQh/f14pE1AoReX84iR6qgxU540FE8UJNX0OTll6wIDyTn4niqedZoGjAZKxo81XSSVk6KRifyv6yVjg6VW1uncr9P4qkQRfatBP+AAAAAElFTkSuQmCC"/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACBklEQVR4nHVSzYoTQRD+JtuTySTZoGxkEQUREWHxsB4ED3sVn8KrV9/Bk/g84sUncA+6N8VVEmSd3ZjJJJm/npmeZKSq070RYkHT1VVffVVdVc6b16+aBzdrdNo++j0XRtJMoagkzkYpju/3d/q/XVxByPkMSjiIy0skXo+dsswsMI8k1HBt/du+YDxD66DnsPFweMMGy7yBvyG71W/9E2TshPE6DoRxxInCxy/ncEUbqq6AMaBUg0KtsD8RrLuuw9jnTx4CyIAFrgkoC4FOjoY2AxPLCocHnq3g0/cQ0TyF33VQFo0mMGDKQPq792fYJW9fnkDVAQcTLi9riFnWwFMVA5K85owk6/UajuNASsm37/sYBxFjJrPSkoq8VAgibUjLBqNQ66vVigM9z+ObZJquEWU1Y/odF5fLCuLF0zso0h438cNpYpkNgTmtVguP7/n4erGHZ48GPI3bwz2IJKsRhQv+E/WAmEkosymfjutqe99z7CijZQpRlDkbfGr0WM+dhIK63e7OZpq98dwORMfrQpalHaPpthkVkQ/2Xf7i9kLRO06krsCAST6PJjifzPRYeamC/1ZhN9HM9ejukDtN3xj4bWs35KT/nBZ2b/gL03mJdHE917RQlBtAhVhuyt3cxh9L3aerMIE4/TFFFE7ht/VWy6pm/dcfrRvZ9v8O9TuIlvgLEI0zQk466qIAAAAASUVORK5CYII="/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="title">T1.5 · 砂岩砖炉 <code>sandstone_brick_furnace</code></div>
+    <div class="sub">原版砂岩砌砖 + 精凿石框 + 明火灰口（沙漠耐热炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACVElEQVR4nH1TS29SQRT+IAN4L0/xcrkgKqVo1DbVNNqNiTE+NurCTXf+kP4GExO3Ll3pwsSFS7UxTVsXPtugRdJafIQC3l7pBYbHpdScueVajPZLJmfOzHfOnPnmjGuzNLuDv9DtbMHrCwu7H3otDsZrG2i1GmLBqjegG/UhEvPLNrnJxTymhB2u2P+eWxjOavmF5c2f9oIOyP6YmJp6Ea4tO+EAro31Jzvrr5/BH4gjms4iVygNEX4VV3EwnXX8pJej2agIvnpqAqxuVIUjxTWY1TK4aaDHWwhph0VwKJHCdqeNToeLBNJY2rZxDRTLyKFM1ZVlsbHwakXY9twHWBZHUKmg17PAmEfYqXPj0BsVEUMJXIW3951XuHf3IWpmC7OLn/+p+pWLYwjLHty+dVr4yugZuPcS5EOx/wYTXsx9FJyR89fEtfW1JbhblbIt9toS+Oau8vug37NE6XQFAhsEiyfxeB3i/CWGxFQA/Ecb+eUupnN9sU46ECjJkfELcJOaNKExwIMMkLocgXxzEsr1ozieYbij2QlIzAGM4qqtAXUijS6viY1ExA1fKgBoJwE1Cln1Qtktrq6XIEkBp2pGGlAVZMPaMVwNFfCp2kfocQnat0eo5TnevWljvuHGWW8fUiQG6t6wOoqQqoFR91EpJEr/6Xs8NwEjO4mXLAllsQzzgIpqiqPMysgbeWSaTfF8wagK4+sXsMFHop9FmJmegNWpgbE2fMkwEts6RlgDvVAXN05kUGhyUS3BEwz8aaTBIoGqYpLsdOden8kB+0BuH/wbkw8NqmB6pFYAAAAASUVORK5CYII="/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABkElEQVR4nH2TTUvDQBCGt2VVUlMLRdJcxI96EURPnnr2R/or/AGCN0/iQREEsVQQbBu0WFsT1ELlmXTWTQQXwu688/3OpPL6fD43pfP1OTbLKw25/zuzLDU2feubLJsK8D3Jb/8s1UOn07dva59uLwoOq2FL7o/pMAeSX2ycdP8kqPR7p/Pe5ZkYNbd2jQ1qBYPk7sZEewcFmeDYg9vJKBEhaMXmPRlImZTX3NwRY4LSq7aJnd74VhGIlA0HZpZOTRCEZi2KXSYOzuDiGISC15tR3sL91YmbAkEK/S840axURhLVr7cPjfX7pRL42NjvOC6oRB19jsBfutemqlkRAHGmZPrjEw4WzuDwAa7EWnUWoRY6sugRQx1zkMWFPUFHsgocKEFMAfZRKieaSSeipKre+gCLoiTpnAlGZt46GTJTGTaWKLDMvX107MqjLXVmN3hjx4dzI2rLuKtCzqJUCJKl8YL5/wKtomN8tErLVsvHUXmgTF1h8NHjg2Dlf4HgbpF0nBydN0HKMpOShGme+AchYzTWctGDPgAAAABJRU5ErkJggg=="/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJUlEQVR4nH1TwUoDMRCNIZbVpYKH6kl68Oyv+yFePRS8SCkIdostrbtdqqK8iW95zq6dy2Qmk5f3JpOTp8f77+DscNiG0ejC/DH7bPchNdvX0La1JT522audjstuj2utTbtqaYuvff8w801d5WDV30/Xt3e9JKivF/NweTM9Sv9l9hASAsiAQUpRlOZB932zMqrjyZXtgy3ylHNeTjIAD//XA/ZIe4CL3uoqRNDVAmyoAdQDK1CEFi0GTYAQiMWM6dn8mIqz7gYUK+UhGV5O1NvVPIiXwnUcao4Wak90qLoerBdzK1IQPptq1RxqGUcdFt6m9AnsJTFOeAXfoCFT2nxuDJL1gLrbZX5C5vxM4F/4WUmYZyDxwzSz7JGzmB/p15rnv/EP2M6/GuXF/94AAAAASUVORK5CYII="/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACIklEQVR4nH1TS2sTURT+JplJOmkSJcVJWyxaBaGg7lwJdWMX4s59/4kg/ge3LnXhooIFC9pVwSJtFbRKpU1iSElMJo9OknlmmoycM94xacUDl3vOPc/vOzOS0dwLgpGPcfEHfSiJDN//k0973yFbJxVY/WaY2DfPBSmZdOQTurD1Sgly7ccOfLcXOabTeb4tsxE+6H/funpxorhl1CA1KhtB8eM6B61vlxFXEhNBpv4LaW1uwn547zLHl/oyZNNosaHmZ+GZ+1hdXeHxcleuQT/4itzVZU50nBDey1dbUbxdPYJMj9rSbQ4e+QOoahrLD578k7StjaeQlQTDoxzgCDFy9Ds6VyTplAt8j0YjBEEA27bhOE5EnHPSZv3n7nu+Y+MdCKsgbzgc8kkmk3xIstosxyzeWWEY3VoBMbeps7NV/MIELdy8O1FAHMHD0B/wxCGEPxNQMhtKIiKLup4tQBBO/QHrXGTxFuSpSxqycyF+bL9GJqexKkkSUqnUBIkEgUgU0qtXwy2Irq7Z5m2sPXvEGGlM6jS+1m69DFW9j+NvHzhHJg6Ui2k4jTpyCzfwdrcGzzZhtQ8wPXOIoechziR+Dr/UmXlOvqBdR9Y1IFUP14JWYZ+7nTp2tErRXQhNQRDIRysnqO/ebEJ2XYsDRHJPr/MqaVxRlJLo7ey/IKdUSC+ePw4cu4eB0Ykcmfw84okpGMelc3Y8qYZr9hwUyg38BmLJOV9/5T+wAAAAAElFTkSuQmCC"/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="title">T2 · 石砖炉 <code>stone_brick_furnace</code></div>
+    <div class="sub">原版石砖 + 安山岩石框 + 早期双铁条挡火栅（进阶石炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlklEQVR4nJVSwUoCURQ9yWt0HCGxzSwsQ0JICLKgctsiSPAf+oD+IoI+IFq3CBetI2pTtI8yFwZRKmL0wpomG2dykoz3xjdNaWQHhnvfvffcO+/dM7SxvtkJj4QxKPQX3fUvC3kQRq7d1xAKhmCYBvDR6SE1rabrK0qIW1bPQMSBkZl9qNO+kxVZ4dZ+a0EK+J1hooFhGjzBQm27zRNWy8J7y8awX4Lsl0FfKT+PxWK8VoCIrkcnp1BV9c83oFoBlFJkV5adBnr3UdKLKVzkr1C5LvLzZHIGN8V8jz+RSHKy+AtSuSvjv3h8rn9dwbZs586mNXADwZGDMsj83IKbKOVyWIs4yUMA9S3nTdLbcOP7ALwcX6l8y8XhFcjqrNQz1RsT9Uw/vkhklK9R7PUbeSnjfH2auDowugL6DwSZ8XwiIII7585dOY4PnK8Lb46tUdOeQMQ+G1aD271AHGeGioZOkd2NolSliI8TZIpRxBMqoJm8jsmZcYkg8q62DSIFUKX6r5ahrw4YUtNTrv9TF2zn7iAP5xOXjNdOweZfbAAAAABJRU5ErkJggg=="/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJklEQVR4nI1SQU7DMBBc0ApIVYXSwjcKEhI8ECHxPOAO5VDEgTbEVVRDLqBxOu7GGNQ5ZNfrmbXjnb3bm7vv0fFIdkXt6pg/PN6LQjx/m8twMJRm3YSYAvUU5CkXFOfIVlBVSzk4Oow85Qnt55c0hsgayGzMNSKh+KCw8isppZTKijYknApQDO7pyVnXoDaPAgIbopGtoyEaUcxb6MvrLBIXH+/5p/f9PZtr69uOs/YhFoOit7a1FKjr1eV1dhO/hjmfTy/kP5/o8+xJxuNJr2hHCTGa5TyC2j7ESChitKPiCO1Eog8a09mK8doE55+aCDpNr0wyPOHERe/nTIVRK68WjFSU3cleQk6k/sCaplJ71VxufRKxnfDWB784Gx+4pQvxLy/8AHdH60De3AlIAAAAAElFTkSuQmCC"/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABf0lEQVR4nH1TXU/CQBAcpNo21KLFYNMXH/y7+uC/UxQ1PkBBi1IgLfiBmVv2eiHRSZpeb3d2Zz/aur652h53YixWJfj+C65dz8PnEh4Pd/dPqOoNgLFxCIMjS3yfz3DaTcy5qseYfyzRPYkQBgUGg1t46uiSFAwa+BGyrIdJsULkB9ZPEgIHlEPk+QxtPzDOfKsDCcPHMb7XtXlocxN6UleBNE2Mw2hUW9neYQ/bgxVCJyOcwEYBdkbrABjZ/F4sJDMDkuCWSXsc96UHrsFIrDfmTuWe9TO0fjqSGYUh1+slynIqAdx6l3PpibnbOa4rwA9FmSoJg8Tce0rUemtnbGJL0O6LkvOeqOBECKuAYL0MRLKriFBV7AfBZF+fhZyxg1vz5W7uSiSibmyDKNkGyPOZHSPBUe4HVZt+v01HTYA0TayBYMeZRRtJ2BUGzLIBGV4nTg80g9TfSNc+RBcySvaKm2k3sSE1cOt1E1S1BHb3xnt4kT+MI/kP3Dpi3+8XM7/qcVyS2gAAAAAASUVORK5CYII="/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAByklEQVR4nI1S3W7TMBg9bd26iaZpk+AFuBqTgAkkuELsPSbejD/xEhMSl4wbEHC1mw06FujKRtMkbWzHWTr0fZlNWHbBkZLPsc93HPuczqsXry96PYH/xXye+fHe+3cQF0tg/2AfK+EKFmrB9Spo/iqINx6PwVs3m68jOw4hjqcYDKXnCbeDNQX2vnyGHEheKGyB6vwcPSF4rvl9e2PTCwt6UXOmMybc2tjkHZp/Q+sEmv/08QNzb6zfrAWyeerVSJ1IL58/u/YYOztPYUrDzU5URJOIFQm5XuD37IzHy+USnU4HWmuuQRB4nuOwQGksrLbQSsPkhseEqqq4UUrJlY+iLaqy8hw5lBBbd+5DKVX72u3i4YNHeLO76wXc071cK03BlXB4eABxHB1BiAFPaGOQpEmtLqX/fXr6/T6vNTmn0zOItbV1TE5/tUJDTWEYti5Sqfwfnsi18iEhr91t04Wl0xRPHm/j2+gru0MhIqdcczgM/gbJgXwmEmUiSRK8tdbv6kLls5OlEGVR+CBRwpxVq8Eqoh8R7t3dagXKhYqPMDcL3+Rqc3z0c9ROlK5LbhXE8eg74jhucYqi9vpkcnLpSu1UE7PZDH8AMPwc+JiMSMIAAAAASUVORK5CYII="/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="title">T2.5 · 红砖炉 <code>brick_furnace</code></div>
+    <div class="sub">原版红砖 + 顶部铆钉铁带 + 铸铁拱门与灰渣槽（锻造窑炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0klEQVR4nJVTTU8TURQ9xWeHAZxpajsxFAJJh6ZJo7JwIwts0srKDQsIGxZu/A3+FhfEhSHAgg0rCAt04dKoiQYTF0VttZ1CHNp5hbYIue8xr51WNJw0uR/vfvTceye0vpQ7BwDHa8C1JvGweQgfTqvd0b0GtMwDJItfAn5GDwSvdQYrHsPm6w+I6BqG2A10g7fPEPE4tg9+YdwcVv5QNv/kfDabx5u9XeXstf/m8+3Q8uNZQcE0TdzUdRRLP1Gve4HkkRHZkWmDiA4NwnXdDoWnd/RLvhxocWxN3EcUVyPtvEP8tq5mxro5vXTC+Lb/6h/pwH56GgutOo74CexMDAP+AK8DSm405SaYPfMIFacKwcop4bn1RwUuToeF3HjfVL5VAMZUBnY8Bu2WAWYUPsG43DMQDiQnlkaljlKgCN2KUyj330Ffcv6ZsBN4ESjy+XdNxbLvrlyZ5CQ38j90N2PEhy6Q8Hbvo5DUiTpSZ0JxLUihnUh2CpiVAgxP8iHspOak5ABWfG9K/ASqVdheWX0bioJEGJxz/Ch8FdbYpC1kr03JlEcWI+6dIrJA1JLTJ53Qa1M85Yk13s3mxB0Q5rv+C82FAk5rx8L2Y+TbPfFG+gWmCN0Dd2qglgAAAABJRU5ErkJggg=="/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABcklEQVR4nIWTsU7CUBSG/8arFSvFNEBijImJ3Yibi5sJL2Fc3Z19AZ/CJ/AReAEXFhcGB5Ma00SpEkBKhWIw/6W33JaKZ+nt+U/O7fefU+P+ojkHgCCMMKgf4Wz6CRVBPFuewwhm4xTH/lMmLygwwvgH9VoVrYcOnJ1tWJsbaZHSTQCtlzccVqxlg9dBiGi66LhftuXZn45wsLcrc73xd6o7gDyzGfMM4/bqUiLwdrNsY/I1RDf4yNxOjVGkC8UceO/yOQwjuFYpy5xoeZ2eiTwTw+uP5Ce6CTM9yfih9EYVQhlE0+iHCrKamielLZE20n0x7m6u5/8xM4pqqAvb68DOzRl+4ks8k8w1q4SJrmueCX0POOd20F/ZAdYQzy3QheImk5Pw9ThzjVf3RL5rphrcg3VzzjOv7EGl68EO/54z90TuflKT35MUIc+s/o324/NaTwTZipowz3/D7y92oEiXYzw5bxYyu4kv1Bl6jfKD51/5vxqOA3uEGwAAAABJRU5ErkJggg=="/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2ElEQVR4nGO00lL5z0ABYAERfloKZGnedO0BxAAQEPHLYNg3rYnh379/DOzs7GAahtH5Tll1DAdmtID1MYK8AHLBjVcfUBQRMggE7n34gnDB79+/MRShiyHz//z5gwgDEGBhYcGqCZdBjIyMEH0MUIDPNmwG/f37lzgX/MZhEBMTE6YL2In0P3JAsiC7gJSAZGZmxu2C30QY9P//f8Iu+I3HIJB6rIH4jwT/gwAkKBkYGGxSKsAKQQbBMIiPLAbjO2TUwA2AJ+Urz97ABYkFoKQMNoBknUgAABpHWms1+p1GAAAAAElFTkSuQmCC"/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACBElEQVR4nI1TO2/TUBT+nN7WrVPHJn1AlLRq1VQZKqoikKASEwMT/AN+ARILOyMLGzv8Bwa6IcTQBToUIVqJqglunaDGwYnd+FXHjtG9xlESl8c32MfnfT6fw7179iS6ODegOx6suRJu9DpI0A7CgUzt/Pp1LDdrA/2xboKcnihwOjrsXoj8XAFv9vaRF6aRnZzAMIbtS1KW6b7r5yA/ug60lskUBTEH1w/Q8C0U5dm4C8djOoo8wGSajOo12wX38unjyDINLC7M4/XuIf4HDyuL7K2caSA3ex34fhstpQmAQ6m08tfgel1B2W6iZbsABJAPdQ1yQD8oBPbcff/20uC79x7ElQ2LjSAvFZBJCBpHv99HFEVwHAeumxRAiheyemsbSq0GRmNHGziFYYhXayFOHeC5xo8kyK1voLwwD0U3kJlVv7GZJE0ZcaIJDtoB7m9OM3kY276OnHKAyepXZOiCUELGx+B5Hi+0DO7sXKQSHBpdFmN4frwHXdOOZyLiwInjOAhCTOo4kmJeEIKIqxVcrWwwxaffe5Cw/ScExbV4zAkNRPypIus7SV32n/+FZA9kuRCPkOzBoyujbea3bqP9+WPqLlo2oJo2kAOI54dQu3aqCuWE3kbDsDAzRS61i0IWhCuu4Owk3aZ8TcKXoyq45TI8AIYZHxyzSRKmZgRU1QZ+AULAD6sY4jJ1AAAAAElFTkSuQmCC"/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="title">T3 · 玄武岩炉 <code>basalt_furnace</code></div>
+    <div class="sub">原版玄武岩 + 铆接锻铁钢框 + 铸铁格栅门与排渣口（高温火山炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/0lEQVR4nGPU0DH6z0ABYAERWXklDFeuXCFJo46ODsO0ST0MjCAXSMkoMLD9+82gpK7C8PjhQwZhURGGt6/fYKVfPH7OwCPAy/Du0w+GZ08eoBrw4NlT4mzX0oAbwIQuCTIMhPGxv3z4DFfPhM2GZSJH4DQyG2cg4gLiGXoQRsY7nGpYGPABnSAoYw5OJUwMFAIWvLJX1hFvAI8ALwPDM1TJlzMuQVkyxLvg2ZMHDA5PIBocLiA0QtgP8Bvg5GjP8IeRE6+TH924jN8Fh/btYPjw6gVWzQJiEuBUiJyQwAYEBIUwHNqzBSwAS3EBHw6haN4gYIfCB+mBZya8biYAADWHXrWsZrMwAAAAAElFTkSuQmCC"/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4ElEQVR4nIVTQQrCQAyMuVS0oiC0dxG86QP8/yMEEXpsUVCsYk/KLEZiNu3OYbtbmsxMZjva7vbvbDyl5Tyj1WZNTV0T0F7v0RnIF7PwrKozda8HcdM+yaIoy+gshdIIADFTD6RAA4osuMgnQb5l91R4jRnL5daFg/i1ewvYEFKGD42hQg+MSdru1sLpcIyaQ3VIgYjCRhdr2FlEChoVo56yZtMR2oac8jiUAMjZsnj5/xV9lYltxj2QJFIJePNgLJKp/sAO1P4TIAV5dA9SEIu/i5QqSNlyG/QVyXtRAfUfGUNo/ApN22sAAAAASUVORK5CYII="/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNU0zL4z0ABYAERTm4+ZGnet2sLxAAQ0NHRYVi1YhnDv3//GNjZ2cE0DKPzwyKiGNasWoFwAQhsWLeGgYWFBazg9+/fKBrR+TDNKAb8RlNEyKA/f/6gGsCCw3ZcBjEyMuJ3wW8CBv39+5c4F/zGYRATExOmC9iJ9D9MDYYLfpMQkMzMzLhd8JsIg/7//0/YBb/xGARSjzUQ/5HgfxCABCUDA0NAUAhYIcggGAbxkcVg/JCwCLgBjKDcCMpMN65dgQsSC549eQAxgGSdSAAAEoZQadtitskAAAAASUVORK5CYII="/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABgElEQVR4nI2SzUrDQBDH/4mhSWNsC4UWpFopgicFe/LgqYIn8Q169UW8+QQ+iF49+QSCB6GohdC0pfloku4m0SayCZHWNLW/QzYzOzM7X1y3exO5xEdFKWCv1YQ+0cEgtpuRGXJJic/BwIBpjCG89D5QCDnQsohiScF4NEKtXoemDZdkh87gWg6gAUplB6o6gWOb4JEDM/pL6+gwo+M6F9dRYSuKBYtQbEJjt4Z+P8lAYAp96qNaFpPLxsFaZ1X9jEth9o4NCKIkw3G9JaPnp4eVzuedq4yO9z2y0jgMQ0RRBEIIKM2WxrIOApo00fdmGYP5fI77po/bfUAUk/JWwes5jWMBXo1vXJ5I8X9uAOTAXr0b8zh79HMDWNRPppDOfXGMHMdBluXcl9OyhapchBNy/3Y7D4F90h1gsDlvgihto1IUkz2IvpJ02qfHv7v//tZbWt1Uz850kfTJmiYuOq4twZ4a8MgULnXgeRSWaWKoDUBnFIIkxPKiPoXdB0GAH5uGx6X2Cr0EAAAAAElFTkSuQmCC"/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="title">T3.5 · 黑曜石炉 <code>obsidian_furnace</code></div>
+    <div class="sub">原版黑曜石 + 铜铆装甲钢框 + 白热格栅熔心（极高温耐火炉）</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABaElEQVR4nGOUU9L6z0ABYAERO8qUGKbdsyFJY5bSEQaPrnsQA1JWMDCwPL8Glnjx9QHD7adHGFiZuBgUJI3AYi8/3AfTn74+ZeDnlmWQFFJlOKfEgXABCLz+/ozhK8szBgY2BgZZRQ2w2A+GN2CaX4wXQjNAxJ+/us0gqKQLZjOBSZDgu9tgWkZOCYzxsb99fwvTxgA3ABmskzkFp5HZ2AALjAEylY+BG0VSPEMPwjj2DEX819+vmAZwcQpjGm/WCWXEogjbqccy/GF4h+oFPWl7BmLBpacHMV1w6OZiBjklTVSVp8oJGsYCY7Axo/ofBF7OuARliaCII8cCC7qmJ4/uMZg9gmgwO4bQCGHfwwgvFhjDQiUI7LeYrEy8Tl4ybTo4vGCBCDcApBnktE1rFjH8+vIBq2Y2HgGwGlB4WUl6IwyYE8HAYHAY4i9Yaov4cQJF8woOCzD94uEjMA3S49HFwMBIaXYGAB3Hc5oyjhg2AAAAAElFTkSuQmCC"/><span>正面炉口</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXElEQVR4nG1TPU8CQRB9myOXIFdcMBRKchRKCI01FRbwC+zln1rQUdtYEBoStCAaC5XExJx5s7xz2DjJZXfn882buZBnRf398wkvedbBWfscX4dX0DYd3WN/eMZmtzL7VX+CXvvSdGACINQ8y2Jgd57ST0eL5s1vXM1PdC1Vn1zf2cmsT9sHQzGuZrEKYIjeP7Z4eVsDXdidPiFWiRDNCOCiOzS4akPB/7UXmICVFEyRcyoMljDYEJTW92lgWVRWwQtb9ESq9ZYcGMBAwifD4oMBdPbcKNgQ5Ue2iUTs+mnwTD/6cRq8h6hEM2vPBdFQhIKS8hWYiYq0fy4LhTYxLpumYAnKYlDrIWYl3lEIlIRvogmx1z/WNXM/b79kHr5NIc86uOnf2uNxt7RgJpSoFdoEn/56Gwe+V78oPlFqI/zjTnAT583Pop8k1WmkGrvuDYmq6PvnGDUhT66XX5k5J5KPBQhJAAAAAElFTkSuQmCC"/><span>炉壁材质</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2ElEQVR4nGOUkVH7z0ABYAERTl4hZGnet20NxAAQqDG7wBA27RvDv3//GNjZ2cE0DKPzV2VxMUTM+IFwAQjEzPnDwMLCAlbw+/dvFI3ofJhmFAN+oykiZNCfP39QDWDBYTsugxgZGfG74DcBg/7+/UucC37jMIiJiQnTBexE+h+mBsMFv0kISGZmZtwu+E2EQf///yfsgt94DAKpxxqI/0jwPwhAgpKBgWFJCsQFIINgGMRHFoPxV2RwYKZEUPIEBQwshYFNZ2ICY1icgxIPSA1yUmakNDsDABpbU21Y3OkGAAAAAElFTkSuQmCC"/><span>基座/边框</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB5ElEQVR4nI1TzU4TURT+5vbSzkwbaGwoQsu0ERrCQkJYGKKICRJXLox7fBl3PoF7X0GXmkB4AEJiwAwJpmn5maZYscy0wPSac+jAndaoX3Jzz/858507xtMna+ropAodIwkblplF0GnhKvTx6MErNDseqqc77HcmFpEz86j/dAGnOKsAQyUTGZXNlFimm3SSV+fe3Op05p31W5sUlpLUgbA8+5rvRnCEvepnJBNpzDvPWSfYVg6tdhXHZy5wDyxLYcKYnJxSldF1Dhxz8F/Y33HhB01chm3IqCtVHnMqKBbLf02u1b73ky8ghQU5mi7g+MSNBW1/+fjH5JW1lzH9uhdARApV1dHr9aCUgu/7CIIg5qPuBJpABJ0fTAiRpCMMQ7wvdfHWAVKpVMy3OrfBBPMEV/0tLBSeDRX4enaNFwsmyzp265vMWcaagKgUVpDNONj69iEWRF3feQLLn7pDBaJP7nTPIU9bh6zQ3nUYhgHbtoeZ7CcTD6X8EuT5RZ2/XydxkO1BULyNHJq/ajDoKZfTj9lxOX7z6v6FZGOKeWj7HmT5/hIa3s1D8g/upqARiRt9bN1HW3B9D8Ktb8cConVSANl0e7R/Av0vjJnyQyWFqQCotJnnm3SSp8cXY7bBkzCS6jfv5foiAeekywAAAABJRU5ErkJggg=="/><span>顶部烟口</span></div>
+    </div>
+  </div>
+
+</div>
+
+<h2>二、焦炉控制器 & 高炉控制器</h2>
+<div class="grid">
+  <div class="card">
+    <div class="title">焦炉控制器 <code>coke_oven_controller</code></div>
+    <div class="sub">深烤窑红砖 + 带铰链/锁扣/窥火孔与顶部排烟阀的重型铸铁焦炉门</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABsElEQVR4nJVTz0sCURD+zFeRLEZS0i9CKiUkrEy6deji0e7SLToE3epP6RidokuQZHTrJBHhISoypJWCDhpSmxvhqu1WzFt31x9k9sHCm3kz82a+b9a2HQ59A4CklPHuGkLwU4YBSdWss1JG18QUxvJPdX5GF4SiqqG/rxeJ6wec29zwTwdQi7vbG0QBJHKvGBZ6rALZDwWlasUBh4Ofg8hhUCxwX6FUqfoII/xMj5GfYNtaDvMR4mIe/0HE69Y7CFZnjgOYDS60lXx1mYRTynHOmDFTdGUNLpcLJ8exlsmyrD9Io3smesHIoJkO93Z5B5pmMdwKBm/MMzOHlzcZkHUO2i0wNR9Cp8OBDiH7CI8imReMsV+/1bV1M47yujMpaw8Au9lB5v6u6cVJnx/pdNq0jTxGZFRrmh2cBgrwRgfNYHH/GRsqQ/LizPQRbzxeGBvnGxj1LXIVjmIHqFS+kNrJ1nWg2eu5Ud2jegGnlIOgSNhNilwF6mCTLTWNwOWqAeXRv1Ezgs6BofNf4HtAhUlPvYjAN6xdUB7JyEhP2oNIQwDxQgGfxSK3+a403JH5AwtExI9Gi1F0AAAAAElFTkSuQmCC"/><span>正面炉门</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABa0lEQVR4nH2TzU7CQBSFT8NQoGkEG03UhWnChp1ReQa2voyP4hPxBrJzo4khxRAtCNjhpwRzJjPttFbupjP33Nz2O/fWeRr0DwAQyw0WwSXudt8wEaf7/Cw3cLs9XE/fC3lBgZGke5ydtjF8fkWn6cITtazI6C6A4eQLV34rbxCtJNa647nnqfPHSuJCF83X20zvAOrMZswznMeHgULg2+ueh12S4HOWYxiNUaULwxxHsXr+yA3CVqPIrLWyTs9EmYkxXibqE0PNTE8Kfhi924YwBtE0+mGCrHXLk6aoZY1sX0R4c6uYFgD8oMjM6N331ZM1qc75AELtmfCjN5WwmTHVvqR7xRy0GtjauuWZsPeAHziaLf/sAGuIF1bownCTqaP55py5xWt7ou6WqQ734Nic7V2o3IOTeAJf/j9n7onafV1T3pMMocxs/o3Ry/ioJ4JsVU2Y579hdqBKV2PknKuYOWeGvQdlP3j/Bdj8GDQt8MqqAAAAAElFTkSuQmCC"/><span>窑砖侧面</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="title">高炉控制器 <code>blast_furnace_controller</code></div>
+    <div class="sub">原版深板岩砖 + 铆接钢梁边框 + 高温白热视窗 + 压力表与鼓风栅格</div>
+    <div class="faces">
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABcUlEQVR4nGNUUtP7z0ABYAERXn4hZGnetmkNxAAQMDAyYtiyZgmY/fXrdzDNzc2JoQkkFx6fyrBo3iwwnwkmsXLhbLiCb98+gTGyJpihIHGYWrgXYLa9fv2S4eXr9wwwgMyGAUV5eYZ3b14wcAuKoxrw+OF9uKJzPq8YsAGjLWIMs+fOZAj294eLsWBVycDAwFtVhcL/3NYGpr+EeDB8+/6XgVsQzYB3796CaWZ2HgZ8wPflFxQ+C4yhb2gCpq9cu4FiIzpwcfMC0zfvPkA14OvX7/BoA/kVF3j9+hU8RlAMgAEdLQ14VD578hhsI0gTDIBiSlRUnOHnp2+o6QAEQBpPnDjGwM7Ny3D37l0GbUMLhs2bNzD8YWABi4NoLi4+sCEwwARjwBLPPLVvDO/evcNJg7wJMgTDgMTMYjDd+leXgfHvd4baz8oMzx/eYpgl5ALniwnxwZMyDDCCciMoM126cAYuSCx48ugBxACSdSIBAKBtrtZYE75XAAAAAElFTkSuQmCC"/><span>正面视窗</span></div>
+      <div class="f"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nI1Sy2oCQRDsLHPIjuBBYshfhIBHPfgH4smPDohfIGFDcLO6B2FnvCXUuDW2zQZSsPZ09WN67HpYrTc/0+mz/BdN893bWr4+K3EoJjmErosyGpWmSS2XENK5+KsIH2CLyT96f2vQNHUOwIZwTt9QQ/Dej3OswA/GwU1o1B4PKYAk3RiF8MEzB3B4/+TpRaqPfR6N7yNQDA4xTtaejtcGVV9IsNjaEG9Ncfall0uM4hiAkyYoyztfc8glDwvezRfLfjXXVVIT8Hfbd3l9m2VuCI6F3Dd8vechnWhtFCQ08E9zzxZorrVR2M4AEuwmGON68xO6Lqa96hv1DRif4gJvlekoCr1nrUKAOuAkjMM6nWjHBrRO9Jm5WQcW3HfbnpKlFix+ARsB8nqfCZ7HAAAAAElFTkSuQmCC"/><span>深板岩侧</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

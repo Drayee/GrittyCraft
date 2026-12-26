@@ -1,0 +1,31 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 60,
+  "hunger": 0.5,
+  "pattern": [
+    "F",
+    "S"
+  ],
+  "key": {
+    "F": {
+      "tag": "grittycraft:flint_like"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:flint_knife",
+    "count": 1
+  }
+}

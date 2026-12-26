@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 600,
+  "hunger": 1,
+  "tool": "grittycraft:tools/chisel",
+  "pattern": [
+    "R R",
+    "R R",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "grittycraft:refractory_brick"
+    }
+  },
+  "result": {
+    "id": "grittycraft:casting_basin",
+    "count": 1
+  }
+}

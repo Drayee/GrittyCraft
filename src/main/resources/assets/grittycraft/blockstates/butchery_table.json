@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "grittycraft:block/butchery_table" },
+    "facing=east":  { "model": "grittycraft:block/butchery_table", "y": 90 },
+    "facing=south": { "model": "grittycraft:block/butchery_table", "y": 180 },
+    "facing=west":  { "model": "grittycraft:block/butchery_table", "y": 270 }
+  }
+}

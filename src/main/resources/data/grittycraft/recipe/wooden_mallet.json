@@ -1,0 +1,32 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  1,
+    "time":  90,
+    "hunger":  0.8,
+    "tool":  "grittycraft:tools/knife",
+    "pattern":  [
+                    "MM",
+                    " S"
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "M":  {
+                          "tag":  "grittycraft:rough_planks"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:ropes"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:wooden_mallet",
+                   "count":  1
+               }
+}

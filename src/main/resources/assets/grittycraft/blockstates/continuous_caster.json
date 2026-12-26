@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "grittycraft:block/foundry/continuous_caster"
+    }
+  }
+}

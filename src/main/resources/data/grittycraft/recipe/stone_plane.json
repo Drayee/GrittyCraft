@@ -1,0 +1,32 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 110,
+  "hunger": 1,
+  "tool": "grittycraft:tools/knife",
+  "pattern": [
+    "PF",
+    "PP"
+  ],
+  "key": {
+    "F": {
+      "tag": "grittycraft:flint_like"
+    },
+    "P": {
+      "tag": "grittycraft:rough_planks"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:stone_plane",
+    "count": 1
+  }
+}

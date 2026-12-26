@@ -1,3 +1,7 @@
 {
-  "parent": "grittycraft:block/multiblock/template_brick_kiln_3x3x3"
+  "parent": "grittycraft:block/multiblock/template_brick_kiln_3x3x3",
+  "textures": {
+    "ember": "grittycraft:block/multiblock/fire_ember_off",
+    "tap": "grittycraft:block/multiblock/tap_hole_off"
+  }
 }

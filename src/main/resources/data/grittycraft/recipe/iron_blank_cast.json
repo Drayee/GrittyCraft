@@ -1,0 +1,21 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  120,
+    "hunger":  0.8,
+    "tool":  "grittycraft:tools/artisan_tool_kit",
+    "pattern":  [
+                    "II",
+                    "II"
+                ],
+    "key":  {
+                "I":  {
+                          "item":  "grittycraft:iron_plate"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:iron_blank_cast",
+                   "count":  2
+               }
+}

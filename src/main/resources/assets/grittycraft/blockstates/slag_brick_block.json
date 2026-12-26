@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "grittycraft:block/foundry/slag_brick_block"
+    }
+  }
+}

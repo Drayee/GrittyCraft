@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/wooden_table",
+  "textures": {
+    "particle": "grittycraft:block/furniture/mangrove/wood",
+    "wood": "grittycraft:block/furniture/mangrove/wood",
+    "dark": "grittycraft:block/furniture/mangrove/dark",
+    "top": "grittycraft:block/furniture/mangrove/table_top"
+  }
+}

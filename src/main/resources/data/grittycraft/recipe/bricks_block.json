@@ -1,0 +1,15 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "building",
+  "tier": 1,
+  "time": 40,
+  "hunger": 0,
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": { "item": "minecraft:brick" }
+  },
+  "result": { "id": "minecraft:bricks", "count": 1 }
+}

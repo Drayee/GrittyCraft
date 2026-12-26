@@ -7,11 +7,19 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     private static final int HEADER_H = 12;
 
     private final WorkbenchTheme theme;
+    private final WorkbenchLinkedPanels linkedPanels = new WorkbenchLinkedPanels();
+    private boolean consumedLinkedClick;
 
     public WorkbenchScreen(WorkbenchMenu menu, Inventory inventory, Component title) {
         this(menu, inventory, title, WorkbenchTheme.DIRT);
@@ -36,6 +44,12 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
 
     public static MenuScreens.ScreenConstructor<WorkbenchMenu, WorkbenchScreen> constructor(WorkbenchTheme theme) {
         return (menu, inventory, title) -> new WorkbenchScreen(menu, inventory, title, theme);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        this.linkedPanels.refreshCluster(this.menu);
     }
 
     @Override
@@ -76,8 +90,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         int traySize = this.menu.getGridSize() * 18 + 6;
         drawInsetTray(g, x + WorkbenchMenu.GRID_X - 3, y + WorkbenchMenu.GRID_Y - 3, traySize, traySize, this.theme);
 
-        // Render all slots
-        for (int i = 0; i < this.menu.slots.size(); i++) {
+        // Render only native workbench & player inventory slots (skip off-screen linked slots)
+        int linkedStart = this.menu.getLinkedStorageStart();
+        for (int i = 0; i < this.menu.slots.size() && i < linkedStart; i++) {
             if (i == outIndex) {
                 continue;
             }
@@ -118,6 +133,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         if (this.menu.isPoweredMachine()) {
             this.drawPowerPortTab(g, x + w + 2, y + 12, this.theme);
         }
+
+        // Render linked tabletop storage panel & top station tabs beneath carried cursor stack
+        this.linkedPanels.render(g, this.menu, x, y, w, h, this.height, mouseX, mouseY);
     }
 
     private void drawPowerPortTab(GuiGraphics g, int px, int py, WorkbenchTheme t) {
@@ -153,9 +171,32 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
     }
 
+    private ItemStack currentPreview() {
+        int outIndex = this.menu.getOutputMenuSlotIndex();
+        if (!this.menu.getSlot(outIndex).getItem().isEmpty() || this.menu.isActive()) {
+            return ItemStack.EMPTY;
+        }
+        if (this.minecraft == null || this.minecraft.level == null) {
+            return ItemStack.EMPTY;
+        }
+        return this.menu.getWorkbench().getPreviewResult(this.minecraft.level);
+    }
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
+
+        ItemStack preview = this.currentPreview();
+        if (!preview.isEmpty()) {
+            Slot outSlot = this.menu.getSlot(this.menu.getOutputMenuSlotIndex());
+            int ox = this.leftPos + outSlot.x;
+            int oy = this.topPos + outSlot.y;
+            // Draw subtle highlight behind the preview item, then render item without count overlay
+            g.fill(ox, oy, ox + 16, oy + 16, 0x3338E0B0);
+            g.renderFakeItem(preview, ox, oy);
+            g.flush();
+        }
+
         if (this.menu.isPoweredMachine()) {
             int px = this.leftPos + this.imageWidth + 2;
             int py = this.topPos + 12;
@@ -173,7 +214,102 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 return;
             }
         }
-        this.renderTooltip(g, mouseX, mouseY);
+
+        if (!preview.isEmpty()) {
+            Slot outSlot = this.menu.getSlot(this.menu.getOutputMenuSlotIndex());
+            int ox = this.leftPos + outSlot.x;
+            int oy = this.topPos + outSlot.y;
+            if (mouseX >= ox && mouseX < ox + 16 && mouseY >= oy && mouseY < oy + 16) {
+                List<Component> lines = new ArrayList<>(preview.getTooltipLines(
+                        Item.TooltipContext.of(this.minecraft.level),
+                        this.minecraft.player,
+                        TooltipFlag.NORMAL
+                ));
+                g.renderComponentTooltip(this.font, lines, mouseX, mouseY);
+                return;
+            }
+        }
+
+        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(false);
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        if (!this.linkedPanels.renderTooltips(g, this.font, this.menu, mouseX, mouseY)) {
+            this.renderTooltip(g, mouseX, mouseY);
+        }
+        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(true);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (this.linkedPanels.mouseClickedScrollbar(mouseX, mouseY, button)) {
+            return true;
+        }
+        Slot linkedSlot = this.linkedPanels.findLinkedSlotAt(this.menu, mouseX, mouseY);
+        if (linkedSlot != null) {
+            net.minecraft.world.inventory.ClickType clickType = hasShiftDown()
+                    ? net.minecraft.world.inventory.ClickType.QUICK_MOVE
+                    : net.minecraft.world.inventory.ClickType.PICKUP;
+            this.slotClicked(linkedSlot, linkedSlot.index, button, clickType);
+            this.consumedLinkedClick = true;
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
+        if (this.linkedPanels.isInsideLeftPanel(mouseX, mouseY)) {
+            return false;
+        }
+        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (this.linkedPanels.mouseDragged(mouseX, mouseY, button)) {
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        this.linkedPanels.mouseReleased(button);
+        if (this.consumedLinkedClick) {
+            this.consumedLinkedClick = false;
+            return true;
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        return this.linkedPanels.mouseScrolled(mouseX, mouseY, scrollY) || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return !this.menu.isActive();
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.menu.isActive()
+                && this.minecraft != null
+                && this.minecraft.options.keyInventory.matches(keyCode, scanCode)) {
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public void onClose() {
+        if (this.menu.isActive()) {
+            return;
+        }
+        super.onClose();
     }
 
     @Override

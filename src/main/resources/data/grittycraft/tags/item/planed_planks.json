@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "grittycraft:planed_oak_plank",
+    "grittycraft:planed_spruce_plank",
+    "grittycraft:planed_birch_plank",
+    "grittycraft:planed_jungle_plank",
+    "grittycraft:planed_acacia_plank",
+    "grittycraft:planed_dark_oak_plank",
+    "grittycraft:planed_mangrove_plank",
+    "grittycraft:planed_cherry_plank",
+    "grittycraft:planed_bamboo_plank",
+    "grittycraft:planed_crimson_plank",
+    "grittycraft:planed_warped_plank",
+    "grittycraft:modded_planed_plank"
+  ]
+}

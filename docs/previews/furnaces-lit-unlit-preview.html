@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 全 18 款单方块炉 闲置 / 燃烧双状态预览</title>
+<style>
+  body { background:#14171d; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { font-size:12px; color:#9aa3b2; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px; }
+  .card { background:#1c212b; border:1px solid #2e3645; border-radius:10px; padding:12px; }
+  .name { font-size:13px; font-weight:700; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+  code { font-size:10px; font-weight:400; color:#8d97a8; background:#12161e; padding:1px 4px; border-radius:3px; }
+  .pair { display:flex; gap:12px; justify-content:center; }
+  .box { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:#9aa3b2; }
+  .box img { width:80px; height:80px; image-rendering:pixelated; border:1px solid #3a4252; border-radius:4px; background:#0f1218; }
+  .box.lit img { border-color:#e08638; box-shadow:0 0 12px rgba(255,140,40,0.35); }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 全 18 款单方块炉 · 闲置 / 燃烧双状态（<code>lit=false</code> / <code>lit=true</code>）</h1>
+<div class="sub">左侧为默认未点燃态（冷灰暗炉膛，光照 0），右侧为工作燃烧态（炽热炉火，光照 13 + 火星烟雾粒子）。</div>
+<div class="grid">
+    <div class="card">
+      <div class="name">泥砖炉 <code>mud_brick_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB70lEQVR4nIVTO28TQRicu9vz3iuWndhBSpApSBQhutAguYUa/gH/MG0aOiioEEI0UZAQSQQOOHZy+B57e4/o28tu7BDBNN++Zm/2mznrzctx83yvC5+H6K650Ij/SGQiwYejGP/aZ5Hnqk2aACGukhx5kZqDttWgKB3E6QxXSYAOq8xeljawh5GtyA8GPbVI5DwDvE6g5huhvXIhfUyT/cACuyspLWyIKkM2ExCiQSJKMLdRY84FOqx9DkCKAdvIEYm6VRSZmhNhGZxbRsFsvjAqmB6ozcDCl89TiLICZ46qmWzQ81uhnufi0WZXnSNOnBVgvxc1gEIdOPx4gryscPxjjvuwu9XHwftjjJ+MzBpb5BKL/OYZssHXn/eTCXTxaNjHt6kAuUdc9mo8Mk28mE/xP3SYvZILpruvGnKbE1QOh5QSjuOoGtz45buWsfJ8eglGZFrw+VLH13otKfBVjaJQ1TpvrbvNTQhmgiESlLK9gL5a1/VfldqtQcrJTqblkzWEF13gaGMAIQQ45yt1S15CB1kp10nUvpLvb2NgfyfE6OEuBvkEsfcYv+IUk8kEn85s7MjG5Ga9H4GdX4iVLr9+ug5WnoCfnYIy6eI7tgFsB8Cz/SHenZYqQOoZ2QwW/c40IV8J5O3yWOPums7BNXDGJTKy0JkTAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACHElEQVR4nIWTT2sTURTFfzN9mUmmMSQ1jf1HhNKi4kYiiNCNiG5E0I1rv4/fwp0LcevGhWApLqSLUiRSQWxLTWuatjGZmTeZdOS+OGNTit7NvPvuPe+d+84Z6/nDleTutRIFd5LSpRxpdH8NCHSfj1+6/KuuivmcKUoCk5z0Q8LIzxptKyGKJ+j6HU76Ho4aZrXAT7Cni7YBX6mWzaaAwwDyjmfyy5P22IFyWQoueBbqPCU/stHDgKCj0Tqhr2NULjFr19U4ajQOCGOwMzq6b07VUWByAZwN17UyBp2jXsZCpQtT9Cw2N9roeIirJsw3GCSUCyOi+XyOq7WS6RNMN4hQP3unQGQa3q5vE8ZDtvaOuCiW5yq8Wd1i5UY921O9cEAv/DPGIOHrj4vBEnJwfbrCt7ZG1BOserJSzx7x8KjN/8JR9pgvVPr65kH++oTVe4rZO0X83ZDmRsSzTRkVCjkrk3K/fYwtYNmYqhQz8MtFWLhfxnvcoPqozvKi4sXM6IBUMbldcHZmDN0nHowaZss27kIRZq5DbQqv5lB1xkcR5iKnSumLNBIPSvD54JTS6z1mtl9x3PRZ/xSy2rO55ZySGtkwT52Y6iq6v+tCZ6nBezVHda1FN1/jYMGnpVo0O02WBknmGxlb7R/qMWpPb06h4m3c3R3Ekzm+Mw/Me3C7Mc2HndgYyIwRdLDkd5ZEdJUQbc+u0zi/l/rgN+csGNqzt2D2AAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">砂岩砖炉 <code>sandstone_brick_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACN0lEQVR4nH1TS2sTURT+MrnJOI8kNc1bSx8pgqZEKLhRqIJKQddF7NKFe3f9G65E8D+4EFdqFwXdiNBKRRpSGijk5TSmSeYmk5mkcs84YxOkH1y+c+8973tu4KS6fYYpDK1ThOUY8UVw+hyMt2vo93t0YHd7MFrdCSWmqa6yyUlOJmK+Lt0f73+e9GprxNz85R4YgKolSewYFQROXYceArWjt2dHXz9A09OILyxjv1SdUPhdKePywrK/z4U5zF6D9FPXi2DdVpM2SjqDTrMO3mnB4X1EM1fIOJq9ipE1gGVxcqAUFlxOZyBsmdgIT82f33F38yWePV0jhcHOLmybI5JowHFsMBYifv7iDd692iAb30G31SSPm4+KqB/XsP3l4FwRJV+6v1bAk/UCyaLsRP4mpPP1qrPJKeNJfNr5QTqLtx5S2cbhHqR+o+42+3AP/ORv5y/A2LEpY1GCgOQZ05OEwr7iKChjMJZgB0Lgzj8Hog9e2XMrd8BE7eL5CO/LRHJkBrZtQ1UVYl3XiMcDk5rpoVUpuxmISRRryNt0EQwG/7soslGFouh+1kz0QGQhOJaZx4NoCQezCViWBVmWJzhnt6HMJCGmN5bKI5rKQBLpC2PRFNGgjx0gGdNwe3UF6/kI7q3eQH4ui7h+CbtDCY5p0vPF55do8Jj3kcTPEtjaKMK22mBsADkXQ3ZkYJH14ESHeHxtCSWTU0CBUERHoPTtNX1n71BAZMUUlaZzes9U3Q3I3cB/ANEAC/v1FO7QAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACVElEQVR4nH1TS29SQRT+IAN4L0/xcrkgKqVo1DbVNNqNiTE+NurCTXf+kP4GExO3Ll3pwsSFS7UxTVsXPtugRdJafIQC3l7pBYbHpdScueVajPZLJmfOzHfOnPnmjGuzNLuDv9DtbMHrCwu7H3otDsZrG2i1GmLBqjegG/UhEvPLNrnJxTymhB2u2P+eWxjOavmF5c2f9oIOyP6YmJp6Ea4tO+EAro31Jzvrr5/BH4gjms4iVygNEX4VV3EwnXX8pJej2agIvnpqAqxuVIUjxTWY1TK4aaDHWwhph0VwKJHCdqeNToeLBNJY2rZxDRTLyKFM1ZVlsbHwakXY9twHWBZHUKmg17PAmEfYqXPj0BsVEUMJXIW3951XuHf3IWpmC7OLn/+p+pWLYwjLHty+dVr4yugZuPcS5EOx/wYTXsx9FJyR89fEtfW1JbhblbIt9toS+Oau8vug37NE6XQFAhsEiyfxeB3i/CWGxFQA/Ecb+eUupnN9sU46ECjJkfELcJOaNKExwIMMkLocgXxzEsr1ozieYbij2QlIzAGM4qqtAXUijS6viY1ExA1fKgBoJwE1Cln1Qtktrq6XIEkBp2pGGlAVZMPaMVwNFfCp2kfocQnat0eo5TnevWljvuHGWW8fUiQG6t6wOoqQqoFR91EpJEr/6Xs8NwEjO4mXLAllsQzzgIpqiqPMysgbeWSaTfF8wagK4+sXsMFHop9FmJmegNWpgbE2fMkwEts6RlgDvVAXN05kUGhyUS3BEwz8aaTBIoGqYpLsdOden8kB+0BuH/wbkw8NqmB6pFYAAAAASUVORK5CYII="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">石砖炉 <code>stone_brick_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABk0lEQVR4nJVS3UoCQRT+1NF1XfE/8ibsIoKEIAn6eYGgi54qgp7Ed+gqeoLMC4MolTDaUGyz1XVXXePMOqO1RvbBcL5zznwzc+acwMX55TSVTGFVGB+G5HfVChiJW68txGNxmAMTcKc+Ud/qS65pcW5pP4EJh8Rk39r60ps1VePWGdqIRBXvMnGAOTB5gkJjZ8wTlm1hZDsIKxGoigr9U+f+RqHA9wowcerV9Q3y+fyff6B3q9B1HWenJ94BxuxTjo9KuK3co/lQ4/5WcQ+PtYqPb24XuVi8gjVfGvgvOu/teQmO5Xg1D6yVDxAaNaaCHewfykS9XIYLIBQKcX8aCGA0GnnJYFDyRQ2rN56QyWRlYDKZfOPhcNjHxb9R9xiJRU8JmhaTG5PJhLxVVaMyLsT8BeZsgATo+aIEsq7r+uJCTDq2GCCk0xkoisJ5NpuDbXvtEnEx6NTG7tBGkAgt0ZqxC6yvpdEzOtySn0swGRegceYl9KzevD2OAxaJ4lk3frWEpXNAKO3uSP5zLqjn8qIFzRc9DNCFUuceVAAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABlklEQVR4nJVSwUoCURQ9yWt0HCGxzSwsQ0JICLKgctsiSPAf+oD+IoI+IFq3CBetI2pTtI8yFwZRKmL0wpomG2dykoz3xjdNaWQHhnvfvffcO+/dM7SxvtkJj4QxKPQX3fUvC3kQRq7d1xAKhmCYBvDR6SE1rabrK0qIW1bPQMSBkZl9qNO+kxVZ4dZ+a0EK+J1hooFhGjzBQm27zRNWy8J7y8awX4Lsl0FfKT+PxWK8VoCIrkcnp1BV9c83oFoBlFJkV5adBnr3UdKLKVzkr1C5LvLzZHIGN8V8jz+RSHKy+AtSuSvjv3h8rn9dwbZs586mNXADwZGDMsj83IKbKOVyWIs4yUMA9S3nTdLbcOP7ALwcX6l8y8XhFcjqrNQz1RsT9Uw/vkhklK9R7PUbeSnjfH2auDowugL6DwSZ8XwiIII7585dOY4PnK8Lb46tUdOeQMQ+G1aD271AHGeGioZOkd2NolSliI8TZIpRxBMqoJm8jsmZcYkg8q62DSIFUKX6r5ahrw4YUtNTrv9TF2zn7iAP5xOXjNdOweZfbAAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">红砖炉 <code>brick_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABvklEQVR4nJWTu0vDUBTGv9qbxqSaSG2L+EDBCIXiYxBBBy2om4uD4OLgf+bg4uLiJDiog6OgoCg41PcjVYw2qZqmlXNjbmOtgr/lPO49p/3OuYmsLU5XAcC0S7DSfRj/eESA6ZZrvl2CnB1F//XptzyjA8J2PaRTSazvHKBNkaGyKMI4ZQ9ttoPN8zv06HGRj+Rm5qqTuRnsbm+JZH3cKBfEkaXZSS5B13VIioLrm1sUi/a34pYW/xeZ3IyE2gzLsmoSljuUL70O4DrY6B1GAr+TMfeRalfEzFhY04oZw8XJ6h/lwElmBAtuEU/OG4xsEk3BAP8DFZc+/E0wY2IKD2YBXJV5g6okw3VdRKNRYcM+oQ1kYaSSkFs1MC1/BO1rz0AMnudBkiReEFgi7NNbMfP3P98BQQ2I35oQx8+vCGCXlr8yX5OCeFwVRaqqcEtrDJrVz4yRHnqBxN72odBcqVQaWqLc1V9roD/kodm+HiI7PCb8RhQKBRj2vfg2hASfGBzHwVX+jEfdfQa39TEVUx1FjLTXmvgNEulOHpFP1Md0n+r4Ggdz0/wdEPOh/0JzoQvvry88Du74Z0P8jPxPkELyu2z1KJ0AAAAASUVORK5CYII="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0klEQVR4nJVTTU8TURQ9xWeHAZxpajsxFAJJh6ZJo7JwIwts0srKDQsIGxZu/A3+FhfEhSHAgg0rCAt04dKoiQYTF0VttZ1CHNp5hbYIue8xr51WNJw0uR/vfvTceye0vpQ7BwDHa8C1JvGweQgfTqvd0b0GtMwDJItfAn5GDwSvdQYrHsPm6w+I6BqG2A10g7fPEPE4tg9+YdwcVv5QNv/kfDabx5u9XeXstf/m8+3Q8uNZQcE0TdzUdRRLP1Gve4HkkRHZkWmDiA4NwnXdDoWnd/RLvhxocWxN3EcUVyPtvEP8tq5mxro5vXTC+Lb/6h/pwH56GgutOo74CexMDAP+AK8DSm405SaYPfMIFacKwcop4bn1RwUuToeF3HjfVL5VAMZUBnY8Bu2WAWYUPsG43DMQDiQnlkaljlKgCN2KUyj330Ffcv6ZsBN4ESjy+XdNxbLvrlyZ5CQ38j90N2PEhy6Q8Hbvo5DUiTpSZ0JxLUihnUh2CpiVAgxP8iHspOak5ABWfG9K/ASqVdheWX0bioJEGJxz/Ch8FdbYpC1kr03JlEcWI+6dIrJA1JLTJ53Qa1M85Yk13s3mxB0Q5rv+C82FAk5rx8L2Y+TbPfFG+gWmCN0Dd2qglgAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">玄武岩炉 <code>basalt_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIklEQVR4nGPU0DH6z0ABYAERWXklDFeuXCFJo46ODsO0ST0MjCAXSMkoMLD9+82gpK7C8PjhQwZhURGGt6/fYKVfPH7OwCPAy/Du0w+GZ08eoBrw4NlT4mzX0oAbwIQuCTIMhPGxv3z4DFfPhM2GM8f2gelLZ44wnD2+H8y+fPYoVtcwYRNkZWUF03///kVh44wFdABTjKwJlwFM2ARhtoJomEaYGFEG/EVyASEvMMEYoLiFAV5eHjDNz8/HwM7OBmZzcnIQFwbPnjxg4OQVgmjiFWLghIrzCYmD5fAa4ORoz/CHEaYFO3h04zJ+Fxzat4Phw6sXWDULiEmAUyFGQgoICoELgFKblpEFg4CQAIO4pDicBonBUiKyHnBewOtmAgAAwhhvqk/wJNkAAAAASUVORK5CYII="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/0lEQVR4nGPU0DH6z0ABYAERWXklDFeuXCFJo46ODsO0ST0MjCAXSMkoMLD9+82gpK7C8PjhQwZhURGGt6/fYKVfPH7OwCPAy/Du0w+GZ08eoBrw4NlT4mzX0oAbwIQuCTIMhPGxv3z4DFfPhM2GZSJH4DQyG2cg4gLiGXoQRsY7nGpYGPABnSAoYw5OJUwMFAIWvLJX1hFvAI8ALwPDM1TJlzMuQVkyxLvg2ZMHDA5PIBocLiA0QtgP8Bvg5GjP8IeRE6+TH924jN8Fh/btYPjw6gVWzQJiEuBUiJyQwAYEBIUwHNqzBSwAS3EBHw6haN4gYIfCB+mBZya8biYAADWHXrWsZrMwAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">黑曜石炉 <code>obsidian_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABiklEQVR4nGOUU9L6z0ABYAERO8qUGKbdsyFJY5bSEQaPrnsQA1JWMDCwPL8Glnjx9QHD7adHGFiZuBgUJI3AYi8/3AfTn74+ZeDnlmWQFFJlOKfEgXABCLz+/ozhK8szBgY2BgZZRQ2w2A+GN2CaX4wXQjNAxJ+/us0gqKQLZjOBSZDgu9tgWkZOCYzxsb99fwvTxgA3ABlcOXcETN+6corh6vmjYPbtq6exKWWAG4BsKisrK5j++/cvChsGfv39imkAF6cwXBCmGEQjs2HATj0W0wA9aXsMF4BomEaYGAhcenoQ04BDNxdjdQE2LyADFhiDjZkbLsjLy8MASp78/HwMv3//BotxckLiHT28WNBNfPLoHgMDMxeY/Z+Zi4GFGaqQgx8ihxZeLDCGhUoQ2G8xWZlYnQoDS6ZNB4fXH4Z3qAaANIOctmnNIoZfXz5g1czGIwBWAwovK0lvhAFzIhgYDA5D/AVLbe9e3GNgZ2dn+PnzJ5jmFpQGi794+AhMg/R4dDEwMFKanQGlV5KON0vfzAAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABaElEQVR4nGOUU9L6z0ABYAERO8qUGKbdsyFJY5bSEQaPrnsQA1JWMDCwPL8Glnjx9QHD7adHGFiZuBgUJI3AYi8/3AfTn74+ZeDnlmWQFFJlOKfEgXABCLz+/ozhK8szBgY2BgZZRQ2w2A+GN2CaX4wXQjNAxJ+/us0gqKQLZjOBSZDgu9tgWkZOCYzxsb99fwvTxgA3ABmskzkFp5HZ2AALjAEylY+BG0VSPEMPwjj2DEX819+vmAZwcQpjGm/WCWXEogjbqccy/GF4h+oFPWl7BmLBpacHMV1w6OZiBjklTVSVp8oJGsYCY7Axo/ofBF7OuARliaCII8cCC7qmJ4/uMZg9gmgwO4bQCGHfwwgvFhjDQiUI7LeYrEy8Tl4ybTo4vGCBCDcApBnktE1rFjH8+vIBq2Y2HgGwGlB4WUl6IwyYE8HAYHAY4i9Yaov4cQJF8woOCzD94uEjMA3S49HFwMBIaXYGAB3Hc5oyjhg2AAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">锡炉 <code>tin_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPUlEQVR4nGOMjk/6z0ABYAERuYUlZGme3N8DMQAE2Dk4GGZOmchg7+TC8PfvXwYWFhY4/fnzJ4a/f/4y8PLzMRzat5chPSefYc3KZQgXgMCH9+8ZHj96yLBkwVwGQuDWjetwNguMAdIMArYOTng1Hz6wj+HXr1+YBjAxMcEFu1tbGHwDAxnWr17NwMrKyuATEMCwYc0ahrDoaAy1TNgM+PPnD5hmZmZGYcOAhKQUpgGMjIxwQZhikGZkNjbLWLAJ8vLywGmYAdzcXHD5X79+Yrrgw4cPcMH////DaWQ2DLx+9QpbGDASbQBWL3DzQJwNAp5+/mDaNygYLuYXHMKALbxY4KYyQkwFxTMhgDUa1TW1GGTl5Bl+//7N4BcYgpMGqVHT0ES4BpQbQZlp88Z1BG1GBw/u3YMYQLJOJAAAmn6CUi8R2b0AAAAASUVORK5CYII="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR4nGOMjk/6z0ABYAERuYUlZGme3N8DMQAE2Dk4GGZOmchg7+TC8PfvXwYWFhY4/fnzJ4a/f/4y8PLzMRzat5chPSefYc3KZQgXgMCH9+8ZHj96yLBkwVwGQuDWjetwNguMAdIMArYOTng1Hz6wj+HXr1+YBjAxMcEFRebUMByximToY1sP5hf9CmSwObac4ZRjAoZaJmwGBDlwgGnBGA0wRhYDAQlJKUwDGBkZMd1rVAPBaICgCwShtiIDZLFfv35iGvDhwwcGYsHrV6+wuYARLvh+yQ0MTchiyK5lgTG4eXjgghWMEQxs7AwM6cVbwHw2dnaGCoYIBmzhxQI3lRFiKiieCQGsgaiuqcUgKyfP8Pv3bwa/wBCcNEiNmoYmwjWg3AjKTJs3riNoMzp4cO8exACSdSIBABXyaDzZQFG1AAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">铅炉 <code>lead_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABOElEQVR4nGM0NrP9z0ABYAERNk5eZGk+sm8bxACwSSysDMcP7WJQVtNm+PfvHwMTMzPD/39/GZiYmBl+/vgOFmPn5GK4d+sqg6WdG8Olc8cRLgCB79++Mrx//5bhzMlDDITA65fP4GwWGOPD+7dgWllVE6/mu7evM/z9+wfTAEZGRrjg8YO7GJTUtBluXbvIwMrKyqCoqsVw+/olBk1dIwy1TNgM+PMHYgMzMzMKGwZ4+QTxG8AMVQzSjMzGppYFmyAvLw+chhnAzc0Fl0cOAyYY4/v3b3DB////w2lkNgx8+fwJvxf+EzAAqxfY2DnggjIKamBaQUULLqaoqk1cGNy9fR0uiQtgjUYxcSkGQUFhhn9//zDo6JngpEFqRMWlEIaBciMoM127dIagzejg3ZtXEANI1okEAEuxfxNj6ELmAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABMklEQVR4nGM0NrP9z0ABYAERNk5eZGk+sm8bxACwSSysDMcP7WJQVtNm+PfvHwMTMzPD/39/GZiYmBl+/vgOFmPn5GK4d+sqg6WdG8Olc8cRLgCB79++Mrx//5bhzMlDDITA65fP4GwWGOPD+7dgWllVE6/mu7evM/z9+wfOZ4IxGBkZ4YIBNzYxvHz+lGGRxC4wBrFBYm9fv8RQy4TNgCAHDjAtGKMBxshiIMDLJ4jpBUYkA+DAqAbKaEcRJugCQaityABZDGsYfP/+jYFY8OXzJ/wueL/kBoYmZDFktSwwBhs7IpC8L+szsLAwMFi5dkMUsbCAxfAawAgVBMUzIYA1EMXEpRgEBYUZ/v39w6CjZ4KTBqkRFZdCGAbKjaDMdO3SGYI2o4N3b15BDCBZJxIAAKZRbNBW0NIdAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">铜炉 <code>copper_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABSElEQVR4nGNMMlf7z0ABYAERZc66ZGnu2nsZYgAIcLAwM0w4eJXBVV2K4c+//wysTEwMf/79Y2BlZmL49OM3mM3Pwcaw59YzhgJ7bYZlZ+8iXAAC7779ZHj47gvDnOO3GAiB6y8/wNksMMaj91/AtLOaFF7Ne289Y/j15x+mAYyMjHDB+gN3GULVhRiWX33FwMrKyhCiJsiw4tprhng9cahahIFMcAaS6J8/f8A0MzMzChsGpPm5sRnAAAcwxSDNyGyEaxkwvcCEJMrLywOnYQZwc3PB5X/9/YfpgvfffsEF////D6eR2TDw8vN3/F74T8AAZNeywBg87KxwwSBFSCCFqfLDxcLVBJAMwBMGe289Q8jiAMgugHtBS0KAQV6Ih+H3338MIQYKOGmQGk1xhGsYQbkRlJnWXXxA0GZ0cOfNZ4gBJOtEAgBXd3/DiKin6wAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPklEQVR4nGNMMlf7z0ABYAERZc66ZGnu2nsZYgAIcLAwM0w4eJXBVV2K4c+//wysTEwMf/79Y2BlZmL49OM3mM3Pwcaw59YzhgJ7bYZlZ+8iXAAC7779ZHj47gvDnOO3GAiB6y8/wNksMMaj91/AtLOaFF7Ne289Y/j15x+czwRjMDIywgU5rl9luPL8PUOU+F0wBrFBYrdff4SqZcA0gAlJNMiBA0wLxmiAMbIYCEjzc2N6gQnJVDgwqoEy8lCECbpAEGorMkAW+/UXSxi8//aLgVjw8vN3bC5ggIP3S25gaEIWQ3YtC4zBw84KF2y8IsLAzsLAUOBWAOazszCBxbBZxoJuKiieCQFkF8C9oCUhwCAvxMPw++8/hhADBZw0SI2muADcAEZQbgRlpnUXHxC0GR3cefMZYgDJOpEAALHjbL0RplYHAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">黄铜炉 <code>brass_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABR0lEQVR4nGNMC1b7z0ABYAERVSm6ZGlum3MZYgAIcLAzM/QsvMrgbiXF8PfffwYWZiaGv3//MbCwMDF8+vKb4c/ffwwCvGwMO489YyiJ12ZYtPkuwgUg8O7jT4YHz74wzFxzi4EQuHr3A5zNAmOANIOAq4UUXs27Tzxj+PX7H6YBTEyMcMGqaXcZIlyFGJZsf8XAysrKEO4iyLB0x2uGZD9xiFqEUgYmOIMRIfrnzx8wzczMjMKGAWlxbkwDGJFMhSkGaUZmIyxjwO8FXl4eOA0zgJubCy7/EykMmGCM959+wQX///8Pp5HZMPDy7XdsYcBAtAHI4cUCdzY3K1wwzBESSFGu/HCxaDcBBmzhxYIQhIiC4pkQQA4vuBd0VAQYFKR4wIkk3F0BJw1So62M5BpQbgRlplW7HhC0GR3cefQZYgDJOpEAAG/sgJyegdKpAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABR0lEQVR4nGNMC1b7z0ABYAERVSm6ZGlum3MZYgAIcLAzM/QsvMrgbiXF8PfffwYWZiaGv3//MbCwMDF8+vKb4c/ffwwCvGwMO489YyiJ12ZYtPkuwgUg8O7jT4YHz74wzFxzi4EQuHr3A5zNAmOANIOAq4UUXs27Tzxj+PX7H6YBTEyMcEHmtVcZzutJMTQLvQPza98JMRheesZw3UQGohahlIEJzmBEiAY5cIBpwRgNMEYWAwFpcW5MFzAimQoHRjVQRh6KMHYXMCFEYbYiA2Sxn0hhwARjvP/0i4FY8PLtdywuYEQoeL/kBoYmZDHk8GKBMXi5WeGCrV9EGDjYGBhK0grAfA42JrAYtvBiQQhCREHxTAgghxfcCzoqAgwKUjzgRBLuroCTBqnRVhZAuAaUG0GZadWuBwRtRgd3Hn2GGECyTiQAAKxqaEYD5S7LAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">青铜炉 <code>bronze_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABSElEQVR4nGOMsJX/z0ABYAERmR6qZGmevuM2xAAQYGdlYpiz+y6DnZYYw59//xhYmJkY/v77z8DCzMjw5fsfhj///jPwcbIwHL72miHFVZlh/YknCBeAwIevvxmevP3GsOzwAwZC4Pbzz3A2C4zx9O03MG2jKYpX85Hrrxl+//mHaQAjI0JR/44XDF66XAybzn9iYGVlZfDU4WTYfOEzQ7CJAFQtQjETnIEk+OfPHzDNzMyMwoYBCQEO/AYwQxWDNCOzEa5lxOIFJoQXeHl5GBgY/oNpmAHc3FxweeQwYIIxPn79DRf8//8/nEZmw8DrTz+weYGBaAOYsHmBmwPOZHBTh7C9tBEB563Did8ARqggKJ4JAeTwgjPVpHgZZIS5GH7//c/gbSKNkwapUZXkRRgGyo2gzLTt7DOCNqODh6+/QgwgWScSAABC94ByWC1+1QAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4nGOMsJX/z0ABYAERmR6qZGmevuM2xAAQYGdlYpiz+y6DnZYYw59//xhYmJkY/v77z8DCzMjw5fsfhj///jPwcbIwHL72miHFVZlh/YknCBeAwIevvxmevP3GsOzwAwZC4Pbzz3A2C4zx9O03MG2jKYpX85Hrrxl+//kH5zPBGIyMCEUS5x8w3Hz6iSGL/wUYg9ggsfsvv0LVMmIawIQkGOTAAaYFYzTAGFkMbIEAB6YXmJCdAANGNVBGGoowVhcwwlkQm9EBshjWMPj49TcDseD1px+YBjAh+eD9khsYmpDFkL3LAmNwc8CZDKW3eBnYWBgYUnwywXw2FmawGF4DGKGCoHgmBJDDC85Uk+JlkBHmYvj99z+Dt4k0ThqkRlUS4RpGUG4EZaZtZ58RtBkdPHz9FWIAyTqRAACPQWzBAOrUmgAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">铝炉 <code>aluminum_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABRUlEQVR4nGNMTMn4z0ABYAERxRU1ZGnu7WiBGAACHBwcDJP6uhhc3DwZ/vz9w8DKwgqmWVhYGT5/+sjw588fBn5+AYa9u3cw5BWVMSxfshDhAhB4/+4tw8MH9xnmzprGQAhcv3YVzmaBMR49fACmnVzc8Gret2cXw69fPzENYGRiggs21VYzBIeHM6xcupSBlZWVISgsjGHVsmUMsYlJYHkmJLVMcAYjQhDkXxBgZmZGYcOAlJQMFgOYEAbAFIM0I7MRahnxe4GXlwdOwwzg5uaCy//69QvTBR/ev4ML/v//H04js2Hg5csX+L3wn4AByOHFAmPw8PDCBQNCwsB0SEQUXCw0MhopDLAYwAQVBMUzIYAcXnCWprYOg7yCIsPv378ZgsMicdIgNZpa2gjDQLkRlJnWr1lJ0GZ0cO/ObYgBJOtEAgCh0YLO2wzdHwAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABSklEQVR4nGNMTMn4z0ABYAERxRU1ZGnu7WiBGAACHBwcDJP6uhhc3DwZ/vz9w8DKwgqmWVhYGT5/+sjw588fBn5+AYa9u3cw5BWVMSxfshDhAhB4/+4tw8MH9xnmzprGQAhcv3YVzmaBMR49fACmnVzc8Gret2cXw69fPzENYGRiggtyTylmOOUQz9DBsBLMr2AIZzA7sJDhons6mM+EpJYJzmBECAY5cIBpwRgNMEYWAwEpKRlMFzAhmQoHRtDYWbIZRZiJiRHTBYxIBsBsRQbIYr9+/cI04MP7dwzEgpcvX2AawITkgvdLbmBoQhZDDi8WGIOHhxcuWM8ez8DOwMCQV7kbzGdn52CoZ4hnwGYZC7ogKJ4JAeTwgrM0tXUY5BUUGX7//s0QHBaJkwap0dTSRhgGyo2gzLR+DSTRkALu3bkNMYBknUgAANeAaFlBS3axAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">铁炉 <code>iron_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABTklEQVR4nGOMT0z+z0ABYAERhcXlZGnu7+2EGAACHBwcDFMm9TM4ubgx/P3zh4GFlYXh75+/DCwsLAyfP39i+PPnLwM/Pz/Dvr27GXLyChlWLl+KcAEIvH//juHRw4cMC+bOZiAEbly/BmezwBiPHj0E0w5Ozng1H9i3l+HXr1+YBjAxMsEFW5saGQKDgxlWr1zJwMrKyhAQFMSwZtUqhujYWIhaJoRaJjgDSfDPnz9gmpmZGYUNA5JS0pgGMCIZAFMM0ozMRljGiM0LjHBBXl4eOA0zgJubCy6PHAZMMMaHDx/ggv///4fTyGwYePXyJbYwYCTaAOTwYoExeHh44YJ+AYFgOigkFC4WHBrGgC28WBCCEBeA4pkQQA4vuFGamtoMcvLyDL9//2IIDA7FSYPUaGhqIVwDyo2gzLRx/VqCNqODe/fuQAwgWScSAACbCoKBBPXeKQAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABTUlEQVR4nGOMT0z+z0ABYAERhcXlZGnu7+2EGAACHBwcDFMm9TM4ubgx/P3zh4GFlYXh75+/DCwsLAyfP39i+PPnLwM/Pz/Dvr27GXLyChlWLl+KcAEIvH//juHRw4cMC+bOZiAEbly/BmezwBiPHj0E0w5Ozng1H9i3l+HXr1+YBjAxMsEF+WZWMpywiWboYlkL5pf9CWawOLKU4bxzEkQtE0ItE5yBJBjkwAGmBWM0wBhZDAQkpaQxDWBEMgAOjGogGA0wMTFicQEjQhBmKzJAFkMOAyYY48OHDwzEglcvX2JxARPCBe+X3MDQhCyGHF4sMAYPDy9csJY5ioGdmYEhp3QbmM/Ozs5QyxDFgC28WBCCEBeA4pkQQA4vuFGamtoMcvLyDL9//2IIDA7FSYPUaGhqIVwDyo2gzLRxPSTRkALu3bsDMYBknUgAABHoaGemKZNyAAAAAElFTkSuQmCC"><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">镍炉 <code>nickel_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABRElEQVR4nGOMDnX6z0ABYAERuWn+ZGmePGsjxAAQYGdnZZg5fyuDvY0ew9+//xhYmJkZ/v79y8DCwszw+ct3sBgvLxfDoaOXGNITvRnWbDqMcAEIfPj4heHx09cMS1buZSAEbt15AmezwBiPn74B07ZWung1Hz52meHX7z+YBjAxMcIFuydvZvB112dYv/UsAysrK4OPmx7Dhm3nGMICzCFqGRFqmeAMJME/fyA2MDMzo7BhQEJcCNMARiQXwBSDNCOzsbmWBZsLeHl54DTMAG5uLrj8r19IhjFAwYdPX+GC////h9PIbBh4/fYj/jD4T8AAZLUsMAY3Nydc0NNZG0yDYgIG/DwMGLCFFwu6qaB4JgSwRqO6qgyDrLQow+/ffxn8PC1x0iA1aioyCNeAciMoM23eeYKgzejgwcOXEANI1okEAHbdgSoh3TDVAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQElEQVR4nGOMDnX6z0ABYAERuWn+ZGmePGsjxAAQYGdnZZg5fyuDvY0ew9+//xhYmJkZ/v79y8DCwszw+ct3sBgvLxfDoaOXGNITvRnWbDqMcAEIfPj4heHx09cMS1buZSAEbt15AmezwBiPn74B07ZWung1Hz52meHX7z+YBjAxMcIFRVatZjhiYM7QJ3ARzC/6oM9gc+EkwykzG4haRoRaJjgDSTDIgQNMC8ZogDGyGAhIiAthuoARyQVwYFQDZXSjCCO7lgmbC2C2IgNksV+//mAa8OHTVwZiweu3H/G74P2SGxiakMWQ1bLAGNzcnHDBim8mDGxsDAzpGRPAfDY2VrAYtvBiQTcVFM+EANZoVFeVYZCVFmX4/fsvg5+nJU4apEZNRQbhGlBuBGWmzTtPELQZHTx4+BJiAMk6kQAA7/do8JAH0QUAAAAASUVORK5CYII="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">钢炉 <code>steel_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPklEQVR4nGO0cfT8z0ABYAER7n7hZGneuWklxAAQYGVlY9izbS2Dlp4xw7+/fxmYmFkY/v37y8DMzMzw/ds3MJuTi5vh+uVzDC5ewQwnj+xFuAAEvn75zPD29UuGw3u3MRACz58+hLNZYIx3b16CaU1dQ7yar18+z/Dnzx9MAxgZGeGCOzeuZNAxNGe4cPooAysrK4O2gRnDxTPHGIwt7THUMiEMgDPhNoD8j8yGAQFBESwGMCFMhSkGaUZmY3MtCzZBXl4eOA0zgJubCy7/989vTBd8+/oFLvj//384jcyGgU8f32MLA0aiDUAOLxYYg52DEy6opmMMprUMzOFi2oYWDNjCiwXdVFA8EwJYo1FKRp5BWFSc4e/fPwzGFnY4aZAaSWl5hGGg3AjKTOdOHiZoMzp4/fIZxACSdSIBAFuWf/H/9q5JAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPElEQVR4nGO0cfT8z0ABYAER7n7hZGneuWklxAAQYGVlY9izbS2Dlp4xw7+/fxmYmFkY/v37y8DMzMzw/ds3MJuTi5vh+uVzDC5ewQwnj+xFuAAEvn75zPD29UuGw3u3MRACz58+hLNZYIx3b16CaU1dQ7yar18+z/Dnzx84nwnGYGRkhAs6nVjI8PTRA4YpHCvBGMQGib18/hRDLRPCADiTIciBA0wLxmiAMbIYCAgIimB6gZEJYSocGNVAGZNRhHG4gBEuCLMVGSCL/f3zG9OAb1+/MBALPn18j98F75fcwNCELIYcXiwwBjsHJ1ww9L4NAwsrA4NL4AyIIlZWsBi28GJBNxUUz4QA1kCUkpFnEBYVZ/j79w+DsYUdThqkRlJaHmEYKDeCMtO5k4cJ2owOXr98BjGAZJ1IAACWPmzls2R+igAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">不锈钢炉 <code>stainless_steel_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQUlEQVR4nGOMSUz9z0ABYAER+cWVZGme2NsOMQAE2Dk4GKZP6mVwdHFn+PPnDwMLKyvDXxDNwsrw+fNHhr9//jLw8fMzHNi7iyEzr5hh9fLFCBeAwIf37xgeP3zAsGjuTAZC4Ob1a3A2C4zx+NEDMG3n5IpX86F9uxl+//qJaQAjIxNcsLOpjsEvOIRh3coVDKysrAy+QcEM61etZIiIjYeoZUKoZYIzkARBYQACzMzMKGwYkJSSxm8AM1QxSDMyG5taFmxe4OXlgdMwA7i5ueDyv379wnTBxw/v4IL///+H08hsGHj18gWmAYxIziJkAFYv8PDwwgW9A4LBtH9IOFwsIDSCQBgwQQRB8UwIIIcXnKWhqc0gK6/A8Pv3bwb/4HCcNEiNuqYWwjBQbgRlpk3rVxO0GR3cv3cHYgDJOpEAAJRsgn5hJaTSAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQklEQVR4nGOMSUz9z0ABYAER+cWVZGme2NsOMQAE2Dk4GKZP6mVwdHFn+PPnDwMLKyvDXxDNwsrw+fNHhr9//jLw8fMzHNi7iyEzr5hh9fLFCBeAwIf37xgeP3zAsGjuTAZC4Ob1a3A2C4zx+NEDMG3n5IpX86F9uxl+//qJaQAjIxNcUGhmGcNRmxiGXpY1YH7xnxAG6yNLGM44p0DUMiHUMsEZSIJBDhxgWjBGA4yRxUBAUkoavwFwYFQDwWgAWS0TNi/AbEUGyGK/fv3CNODjh3cMxIJXL19gcQETwgXvl9zA0IQshuwFFhiDh4cXLljFHMPAzszAkFm6A8xnZ+dgqGKIwW8AI1QQFM+EAHJ4wVkamtoMsvIKDL9//2bwDw7HSYPUqGtqIQwD5UZQZtq0fjVBm9HB/Xt3IAaQrBMJAAAMaGhl91iTSAAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">钛炉 <code>titanium_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABS0lEQVR4nGMM8Ir4z0ABYAERCRGZZGlesGI6xAAQYGNjZ1i6Zg6DhYkdw9+/fxhYmFkY/v77y8DMzMLw9esXhr///jDwcPMxnDx7mCE6JIVh2571CBeAwKfPHxiev3zCsH7rMgZC4N7D23A2C4zx/OVTMG1mZINX86lzRxh+//6NaQAjIyNccPaSSQyO1u4Muw9uZWBlZWVwsHJj2HNoG4OXcwBYnokJoZYJzmCEMxn+/PkDppmZmVHYMCAqIoFpACMTwgCYYpBmZDbCMkb8XuDl5YHTMAO4ubng8shhwARjfP7yES74//9/OI3MhoG3719j8QIjE9EGIIcXC4zBxckNF7Q1cwHTjlYecDEna08GbOHFgh4woHgmBJDDC26UkoIag6S4DMPvP78ZXOy9cdIgNUryqgjDQLkRlJlACYVU8OTZQ4gBJOtEAgBxaoEdCjkZWgAAAABJRU5ErkJggg=="><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABTklEQVR4nGMM8Ir4z0ABYAERCRGZZGlesGI6xAAQYGNjZ1i6Zg6DhYkdw9+/fxhYmFkY/v77y8DMzMLw9esXhr///jDwcPMxnDx7mCE6JIVh2571CBeAwKfPHxiev3zCsH7rMgZC4N7D23A2C4zx/OVTMG1mZINX86lzRxh+//6NaQAjIyNcUGV3F8MOFX+GWTI7wfy0J+4MHnc2MuzTDAXzmZgQapngDEY4kyHIgQNMC8ZogDGyGAiIikhgcQETwgA4MKqBMhajCDMhuZYJmxdgtiIDZDHkMGCCMT5/+chALHj7/jU2FzDBBd8vuYGhCVkMObxYYAwuTm64YM5LXwY2VgaG6OiVYD4bKxtYDFt4sSBMhYQBKJ4JAeTwghulpKDGICkuw/D7z28GF3tvnDRIjZK8KsIwUG4EZaY9h7YRtBkdPHn2EGIAyTqRAAAcl2j61TrlVwAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="name">钨钢炉 <code>tungsten_steel_furnace</code></div>
+      <div class="pair">
+        <div class="box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABO0lEQVR4nKVTW0sCQRg9e3Mp3YrKELtopu1DEQURQi9BvzuIILogQgWZFmZvQbWYYa6wsxOztjNbTi7VeZhz+OY7Z26MsrFVpvgHdDbs7O7/yXx+fDAICJJ0A5XTQ+QLNnzqQ1U1UJ+xin7fBaU+THMMrWYd2+U9XF9VxA4Y3N47Om0Hl9UTxOHl6ZFrPRSdVyfgXGF1pPmh2QAhZDgAisJl9ewIi8sl3N/WYBgGFvJFtO5usGKvf7aKXlX4RdHzvIA1TfuiQ6SsSUkAREDYzMxRLVtMlxUtK8U5DEgmx/k8Id7wDly3x4uUUs5RHaLbfRt9BzQmQHqERMLkxblsPuDsUpHX5nMlyO5Lj8QGxN45DtJnnE1nMDE1DeIT2GubPzLrmUlnRBj7jewzNWoXsSt/R9t5HgT82hnBB0fjfqwsTvQFAAAAAElFTkSuQmCC"><span>闲置 (lit=false)</span></div>
+        <div class="box lit"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPElEQVR4nGPUM7T4z0ABYAERZtbOZGk+dXQvxACwSSysDGdOHGBQUFJn+Pf/HwMTEzPD/38gmonh588fDP///2NgZ+dkeHDvJoOJhQPDtctnEC4AgR/fvzF8+vCO4dK54wyEwNvXL+BsFhjj08d3YFpeSQ2v5of3bjH8/fsXzmeCsxgZ4czwB7sYXr96zrBS4RAYg9ggsXdvX0OVMmIawIgkGOTAAaYFYzTAGFkMBHh4+TG9wMiAMAAOjGqgjEYUYYIuEITaigyQxf7+/YNpwI8f3xmIBV+/fsbvgvdLbmBoQhZDVssCY7CxscMFXc9qMjAzMzCY2LeC+czMLGAxbOHFgmQsmALFMyGANRBFRCUY+ASEGP7++8ugrm2AkwapERaVQBgGyo2gzHTr+kWCNqODD+/eQAwgWScSAACqUmzJzMMxKQAAAABJRU5ErkJggg=="><span>工作中 (lit=true)</span></div>
+      </div>
+    </div></div>
+</body>
+</html>

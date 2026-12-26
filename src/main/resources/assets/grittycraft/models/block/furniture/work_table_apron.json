@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "grittycraft:block/furniture/furniture_wood",
+    "wood": "grittycraft:block/furniture/furniture_wood",
+    "dark": "grittycraft:block/furniture/furniture_wood_dark",
+    "iron": "grittycraft:block/furniture/furniture_iron",
+    "brass": "grittycraft:block/furniture/furniture_brass",
+    "top": "grittycraft:block/furniture/work_table_top"
+  },
+  "elements": [
+    {
+      "name": "apron_n",
+      "from": [
+        1.5,
+        9.5,
+        1.5
+      ],
+      "to": [
+        14.5,
+        12.0,
+        2.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.0,
+            14.5,
+            6.5
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.0,
+            14.5,
+            6.5
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.0,
+            2.6,
+            6.5
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.0,
+            2.6,
+            6.5
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            2.6
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            2.6
+          ],
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

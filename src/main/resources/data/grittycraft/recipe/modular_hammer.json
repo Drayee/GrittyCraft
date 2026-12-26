@@ -1,0 +1,31 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  1,
+    "time":  100,
+    "hunger":  0.5,
+    "pattern":  [
+                    "H",
+                    "S"
+                ],
+    "key":  {
+                "H":  {
+                          "item":  "grittycraft:hammer_head"
+                      },
+                "S":  {
+                          "item":  "minecraft:stick"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:ropes"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:modular_hammer",
+                   "count":  1
+               }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 140,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "PSP",
+    "P P",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "grittycraft:planed_planks"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:barrel",
+    "count": 1
+  }
+}

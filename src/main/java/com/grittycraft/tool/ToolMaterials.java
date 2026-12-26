@@ -28,7 +28,8 @@ public final class ToolMaterials {
     private static final Map<ResourceLocation, ToolMaterial> MATERIALS = new LinkedHashMap<>();
 
     public static final ResourceLocation FLINT_ID = id("flint");
-    public static final ResourceLocation BRANCH_ID = id("branch");
+    public static final ResourceLocation STONE_ID = id("stone");
+    public static final ResourceLocation SANDSTONE_ID = id("sandstone");
     public static final ResourceLocation GRASS_ROPE_ID = id("grass_rope");
     public static final ResourceLocation COPPER_ID = id("copper");
     public static final ResourceLocation TIN_ID = id("tin");
@@ -40,6 +41,12 @@ public final class ToolMaterials {
     public static final ResourceLocation GOLD_ID = id("gold");
     public static final ResourceLocation LEAD_ID = id("lead");
     public static final ResourceLocation NICKEL_ID = id("nickel");
+    public static final ResourceLocation ZINC_ID = id("zinc");
+    public static final ResourceLocation ALUMINUM_ID = id("aluminum");
+    public static final ResourceLocation CHROMIUM_ID = id("chromium");
+    public static final ResourceLocation TUNGSTEN_ID = id("tungsten");
+    public static final ResourceLocation MANGANESE_ID = id("manganese");
+    public static final ResourceLocation TITANIUM_ID = id("titanium");
     public static final ResourceLocation SOFT_BRANCH_ID = id("soft_branch");
     public static final ResourceLocation OAK_ID = id("oak");
     public static final ResourceLocation SPRUCE_ID = id("spruce");
@@ -54,8 +61,18 @@ public final class ToolMaterials {
     public static final ResourceLocation WARPED_ID = id("warped");
 
     public static final ToolMaterial FLINT = register(headMaterial(
-            FLINT_ID, 0xFF5A5F66, 160, 4.5F, 1.5F,
+            FLINT_ID, 0xFF5A5F66, 40, 4.5F, 1.5F,
             BlockTags.INCORRECT_FOR_STONE_TOOL, () -> Ingredient.of(Items.FLINT)
+    ));
+
+    public static final ToolMaterial STONE = register(headMaterial(
+            STONE_ID, 0xFF8C8C8C, 20, 3.5F, 1.0F,
+            BlockTags.INCORRECT_FOR_STONE_TOOL, () -> Ingredient.of(Items.COBBLESTONE)
+    ));
+
+    public static final ToolMaterial SANDSTONE = register(headMaterial(
+            SANDSTONE_ID, 0xFFD9C79E, 20, 3.0F, 0.8F,
+            BlockTags.INCORRECT_FOR_STONE_TOOL, () -> Ingredient.of(Items.SANDSTONE)
     ));
 
     public static final ToolMaterial COPPER = register(headMaterial(
@@ -108,6 +125,36 @@ public final class ToolMaterials {
             BlockTags.INCORRECT_FOR_IRON_TOOL, () -> Ingredient.EMPTY
     ));
 
+    public static final ToolMaterial ZINC = register(headMaterial(
+            ZINC_ID, 0xFFB6C0C9, 190, 5.0F, 1.5F,
+            BlockTags.INCORRECT_FOR_STONE_TOOL, () -> Ingredient.EMPTY
+    ));
+
+    public static final ToolMaterial ALUMINUM = register(headMaterial(
+            ALUMINUM_ID, 0xFFCFD6DE, 240, 6.5F, 1.8F,
+            BlockTags.INCORRECT_FOR_IRON_TOOL, () -> Ingredient.EMPTY
+    ));
+
+    public static final ToolMaterial CHROMIUM = register(headMaterial(
+            CHROMIUM_ID, 0xFFB5BFC7, 420, 7.2F, 2.8F,
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, () -> Ingredient.EMPTY
+    ));
+
+    public static final ToolMaterial TUNGSTEN = register(headMaterial(
+            TUNGSTEN_ID, 0xFF4A4E54, 720, 8.5F, 3.5F,
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, () -> Ingredient.EMPTY
+    ));
+
+    public static final ToolMaterial MANGANESE = register(headMaterial(
+            MANGANESE_ID, 0xFF8C8594, 340, 6.5F, 2.5F,
+            BlockTags.INCORRECT_FOR_IRON_TOOL, () -> Ingredient.EMPTY
+    ));
+
+    public static final ToolMaterial TITANIUM = register(headMaterial(
+            TITANIUM_ID, 0xFFA69CB5, 620, 8.0F, 3.2F,
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, () -> Ingredient.EMPTY
+    ));
+
     // ---- strong alloys registered as blade materials (see AlloyMaterials for the full alloy list) ----
     public static final ToolMaterial TIN_BRONZE = alloyMaterial(AlloyMaterials.TIN_BRONZE);
     public static final ToolMaterial ALUMINUM_BRONZE = alloyMaterial(AlloyMaterials.ALUMINUM_BRONZE);
@@ -127,21 +174,6 @@ public final class ToolMaterials {
     public static final ToolMaterial SHAPE_MEMORY_ALLOY = alloyMaterial(AlloyMaterials.SHAPE_MEMORY_ALLOY);
     public static final ToolMaterial MAGNETIC_ALLOY = alloyMaterial(AlloyMaterials.MAGNETIC_ALLOY);
     public static final ToolMaterial SUPERCONDUCTING_ALLOY = alloyMaterial(AlloyMaterials.SUPERCONDUCTING_ALLOY);
-
-    public static final ToolMaterial BRANCH = register(new ToolMaterial(
-            BRANCH_ID,
-            0xFF8A6239,
-            Set.of(ToolPartType.HANDLE),
-            0,
-            1.0F,
-            0,
-            0.0F,
-            1.0F,
-            0.0F,
-            0.0F,
-            null,
-            () -> Ingredient.of(GrittyItems.BRANCH.get())
-    ));
 
     public static final ToolMaterial SOFT_BRANCH = register(handleMaterial(
             SOFT_BRANCH_ID, 0xFF9C8B5A, 0.95F, 1.0F, 0.1F,
@@ -273,7 +305,7 @@ public final class ToolMaterials {
     public static ToolMaterial getDefault(ToolPartType partType) {
         return switch (partType) {
             case HEAD -> FLINT;
-            case HANDLE -> BRANCH;
+            case HANDLE -> SOFT_BRANCH;
             case BINDING -> GRASS_ROPE;
         };
     }

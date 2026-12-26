@@ -1,0 +1,22 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  130,
+    "hunger":  0.8,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "P  ",
+                    "P  ",
+                    "PPP"
+                ],
+    "key":  {
+                "P":  {
+                          "item":  "grittycraft:brass_plate"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:compass_square",
+                   "count":  1
+               }
+}

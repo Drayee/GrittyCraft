@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 原版 MC 风格熔炉 UI 交互预览</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:'Segoe UI',system-ui,sans-serif; padding:24px; max-width:1100px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:16px; line-height:1.6; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .tab { background:#1f242d; border:2px solid #343c4a; color:#d8dfe9; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+  .tab.active { border-color:#e5a93c; background:#2b261d; color:#ffe09c; }
+  .stage { display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start; }
+  .mc-wrap { background:#101318; border:1px solid #2c3442; border-radius:10px; padding:22px; display:flex; justify-content:center; align-items:center; }
+  .gui-canvas { position:relative; image-rendering:pixelated; transform-origin:top left; }
+  .gui-bg { display:block; image-rendering:pixelated; }
+  .mc-title { position:absolute; font-family:'Courier New',monospace; font-weight:700; color:#404040; pointer-events:none; }
+  .overlay-slot { position:absolute; display:flex; align-items:center; justify-content:center; }
+  .overlay-slot img { width:100%; height:100%; image-rendering:pixelated; }
+  .bar { position:absolute; overflow:hidden; }
+  .bar-fill { position:absolute; left:0; right:0; bottom:0; }
+  .tank { position:absolute; overflow:hidden; display:flex; flex-direction:column-reverse; }
+  .molten-layer { width:100%; position:relative; border-top:1px solid rgba(255,255,255,0.35); }
+  .tank-glass { position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0) 28%,rgba(0,0,0,0.14) 100%); pointer-events:none; }
+  .controls { flex:1; min-width:260px; background:#1d222b; border:1px solid #303846; border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:12px; font-size:12px; }
+  .ctrl { display:flex; flex-direction:column; gap:4px; }
+  .legend { border-top:1px solid #2f3745; padding-top:10px; display:flex; flex-direction:column; gap:6px; color:#b4bece; line-height:1.5; }
+  .pill { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; margin-right:4px; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 原版 MC 风格多阶熔炉 UI 交互预览</h1>
+<div class="hint">
+  纯正原版 Minecraft <code>#C6C6C6</code> 经典面板与 <code>#8B8B8B</code> 凹陷格子质感，支持：<strong>温度条、多格独立熔炼进度、燃料、高压电力（FE）、助熔剂、副产物（炉渣/烟尘）、多层熔融矿物槽</strong>。<br>
+  点击上方页签切换 4 阶炉子，并可拖动右侧滑块实时预览动画效果（未触碰任何 Java 逻辑代码）。
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-id="kiln">1. 简易砖炉 / 焦炉 (176×178)</button>
+  <button class="tab" data-id="obsidian">2. 黑曜石/玄武岩炉 (176×186)</button>
+  <button class="tab" data-id="blast">3. 多方块高炉 (196×198)</button>
+  <button class="tab" data-id="adv">4. 5×5×6 高级电弧高炉 (220×204)</button>
+</div>
+
+<div class="stage">
+  <div class="mc-wrap">
+    <div id="guiBox" class="gui-canvas"></div>
+  </div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>当前炉温：<strong id="tempLbl">1480 K</strong></label>
+      <input type="range" id="tempSlider" min="300" max="2400" value="1480"/>
+    </div>
+    <div class="ctrl">
+      <label>高压电力 (FE，高级电弧高炉)：<strong id="feLbl">78%</strong></label>
+      <input type="range" id="feSlider" min="0" max="100" value="78"/>
+    </div>
+    <div class="ctrl">
+      <label>助熔剂充能：<strong id="fluxLbl">65%</strong></label>
+      <input type="range" id="fluxSlider" min="0" max="100" value="65"/>
+    </div>
+    <div class="ctrl">
+      <label><input type="checkbox" id="animChk" checked/> 实时演示「每个矿物格独立熔炼进度」动画</label>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<script>
+const GUIS = {"kiln": "data:image/png;base64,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", "obsidian": "data:image/png;base64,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", "blast": "data:image/png;base64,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", "adv": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAADMCAYAAAAYjM0aAAAHKklEQVR4nO3dMW4bORQGYCkwsMfIHVRsYV8jde5gIMVWKVJt5zukTa6RGNhCd8gZUqQKtBgvxjtWpMmMhnwUh98HZG05MRVz5w85FPm03fzvMPgcSGv7/J8ubIeDvEEOj4+Pm9vb2+7T7Sthg/y+fv3afTjcnEojkM7Dw8Pz590I90zYIK8XgQPyEjgIJHAQSOAgkMBBIIGDQAIHgQQOAgkcBBI4CPTLXsqpPnz4+/nz9+//yv590OwItzQ0gkarZgfOCAVBgRuGrX98/DUgUeC6qaDpIATfw10aun40PP4IrSiyaAKtuqklbPf394vbePPmzebz588vHt/d3Wl/Qv9c0//HazOnny5+He7SlwOWBLb7wZZ49+7d0wX18+f2+fGwrIT2x/snle/ff2zWZE4/zQ7c0lHNFJSWXTzCXZNv3769ePz69WvtB/YPiQM3Z959aj475fsvuV84vpCOv770wtI+xVYpu3n3lF/dfPaS7z/3fVPC0AXrVLjOBUb7y/uHRk8L9EHLdfFon03rgRuG63fTx0uCqH1yWd2iSY4RSfs0PcKdY/pXtn9Y6QjXXTjnlrpTLIFrP6/d7s9fvrbf/7Opwam/++oDd0ruf7W1n86+knDl+LtXO6WcMnIteR1O++RQ9QiXchqpfSJUHbiorUraJ5Vqp5Sw6hHueHWmv3mcumoz/HNzvxeaC9y51Zmpqzan/tycFZ9uc/Pc/ZZz2tF+2n6g8nu47iRBisOQ59rRftp+4DT3cBComhFOTZOyNVlS2tlpUgc1R8rWZEllb6cJEKGaKeUYNU3K9g+NBE7NkbL9Q0OrlGqalO0fGgtcz6HTsv1DA4FTc6Rs/9DoPVxPzZGy/UOjm5dNL8v2DyvavDyk5kjZ/llqZ6dJ/dQcKds/c+ztNKmPmiNl+4cGF03UNCnbPzQWuJ6aI2X7h5W/Dge1EjgIVM2UUs2R8X7I3T80Fjg1R8b7IXf/kIYpJQSqZoRT02Q9NU1aVk3gOmqarKOmyc7WrnVsXqYO+4a3dlW5efmYmiZl+4eVTimPqWlStn9oaJVSTZOy/UNjges5dFq2f2ggcGqalO0fGr2H66lpUrZ/WPkId47pZdn+YaWBOzU9SnnYUvvksoopZUdNk7L9M8fOTpP6nKpMderPaD9P/yyxt9OkTmqalO0fGi0Eq6ZJ2f6hsb2UUIsqVymhVtWsUqppMt4PaprUoZrAqWky3g9qmtTBlBICCRwEqmZKyXrs7DSBOPuKXw4Kq2lSu1Rl5M6VjStVpi71z5W7n1rXTOBSlZEbKxuXqkzdj59/THq+lM+butye6s0rXTT5+PHj0y+oQdWBSxm0boNvziMsudunDtVuXk4dtuHnqTf75m7/d885dOlzp26vVVVuXh4LW/d7b9++ndzWcZGdfiRKdSGdulBzh25sJL3kuVO317LqppS/C1vKC2mp3O2PtTunTERke62rLnC5ppipL5pThz6PL9rc94xTvlaqvVbdrDFUU6aVU05Bp5ouDduYUhpi6XMNR6Vzn5dqr2OnSaWGobq2lwaGF2T0gkP/3HMKwka2t294p0m1U8rjEWzOQknUsv3YxVhy0aR0ey2rNnBLTbngU08nU7a7JACXLJqkaq91r9YyhRw+njraRY1Ax/dwNf1DEvUPUyuqWjQ5luK+7dQiRo4LKPKiTP1cAtXoCDdl9LrkXq5fsj/3PmrQbODGQrV04QSuYkq5tCJUqopSQ8LFagO3tCJUqopSS+QIfY7257aT+ufK3U+t2242m8PhcHh6UDoUrN+XL19WGeix7Dw8PDx9/PTpU92rlNTn7gpmOyVVuWgCtRI4CCRwEEjgIJDAQSCBg0ACB4EEDgIJHAQSOAgkcBBI4CCQwEEggYNAAgeBipyHy/H2vNrRPzW8LXKxA6ip3p5XO/qnprdFNqWEQAIHgQQOAgkcBBI4CCRwEEjgIJDAQSCBg0ACB4EEDgIJHAQSOAgkcBBI4GDt5+FKvT2vdvRPk2857MT3eU6yr+/E91W85bCT2qc5yR7XP058w8pZNIFAAgeBBA4CCRwEEjgIJHAQSOAgkMBBIIGDQAIHgQQOAgkcBBI4CCRwEMiJbyfHmz1ZX4IT394rvNn+uXPiezono/XPEk58QwMsmkAggYNAAgeBBA4CCRwEEjgIJHAQSOAgkMBBIIGDQAIHgQQOAgkcBBI4COTE9xWeRNbOOCe+gUnv8W1KCYEEDgIJHKx90eT+/n6VVaC0U1f/3AVV7SoeuP4HXkLVLv2zhKpd0AD3cBBI4CCQwEEggYNAAgcCB+tkhINAAgeBBA4CCRwEEjgIJHAQSOAgkMBBIFW7VMlqtopYCdvNZnM4HA5PDx4fH4v8JWDNVO2CQtzDQSCBg0ACBwH3by9WKfvFkuPfBNKPcNvb29vEzQJD3fsKdFnrXhbo/ffaALDJ4Clr/wLt8VnGUooQvAAAAABJRU5ErkJggg==", "flame": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAk0lEQVR4nGNgwAFexEj8B2Fc8ky4NDEQAEy4NIkkiBCvEZ+mF2iuYCJHE4aNuDSJYBFnwibJbFEDNwiE3yx4A+b/2aMDt5kF3SSQJkaeCEYY//+XFf9FGFrAbJgBGE5F1wQCID7MBQTjkRjABCIklrxAsQUXQFYHZyAHELLT/p5A+A+rRnTNyABdE4ZGmGZ8ToQBAKFIREUYzBQ1AAAAAElFTkSuQmCC"};
+const ICONS = {"hematite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgGGjAiEvCQEz8PzL/wquXWNWy4NJYbKSCIt57juE/NoNY0DXDNF598houLpJcwODxZAKM+x/ZEEZ8ml99/wWmxTjZ4HwQe8erj3CXMKF7AdlmbODSuy+4w+Aqks0gm5BtBoEXUBoZMMEYICeBnIYO0DU/+/MXJSCZcDkVpBEUeLhshgFGdAFQYEqxMGNVjG47VgOwJSJCiYlhhAMApQpZJwQzr3YAAAAASUVORK5CYII=", "malachite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAq0lEQVR4nGNgGGjAiE1QyEjtPzbxd+duYahnxKbRoS0ELnbt1G0w/WrDRayGMCJrhmmEaUqO8wfTkzsXMXBJ8jO8Of2A4d/TjyiGsKA7CaQZpnHuoo0M355/xOV97AbANIIASDPIZpiBnacnMhAMA7EAfbitMM0gL3x78h4shu4FJgwjGRgYcsvj4C4AewOqmaAX3kFM/j8XygdpRNaMbjuGF8hJB6OAgXIAAKtYWjtzQg2fAAAAAElFTkSuQmCC", "cassiterite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvUlEQVR4nGNgGGjAiE1QRlzsP7rYk5evsKplxKYx0c8ezGeW1mc4tWMVmG3mEcYwZ/okDIMYkTWDNII0gQBM4/vPXxlmL1nGUJaZitUQFmTT0G0EgZ2r54M1gwzC6wUZcbH/eooScBvXbNwN1izIy41i2NuPXxi+/f4PdwUjehikZOaBXQEyCKQZRt958hKsBlkzCDChOwmm2T00EW5z1/TZWJ2P4QJkV4DAsjmTGZABuu0kpQN8aWEUMFAGAMUKZwkhgWbjAAAAAElFTkSuQmCC", "wolframite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4nGNgGGjAiE1QSFj8Pzbxd29fYqhnxKbRyy8ELnbpwlkw/eTRfayGMCJrhmmEacotqgDT7Y1VDDy8fAzPnj5i+Pf3L4ohLOhOAmmGaZzc18Hw5fMnXN7HbgBMIwiANINshhlYWZzFQDAMZOQU4bbCNIO88OnTB7AYuheYMIwE2VTfBncByDUwzdgAI7oAsivQNaLbjtUAUtPBKGCgHAAAf/hXg/Lb74wAAAAASUVORK5CYII=", "coke": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1ElEQVR4nGNgGGjAiE1QSVXrPzL/3u1rWNWBAAs2zXaObujC/3EZwoRLs4KSClxcTUMHw1VYDUAGU3pbUQzCZQgTAw7gExjO8OL5M4YTRw8xnDlxGCwmJCyKYQgTLr+DNMOAiYUtg4W1HVZDmLDZvmX9SjgbZPub1y8ZtmxYjdWlTOgCIJuRbVRQVgPTD+7egqtBdgUTumYYAPkdZDM4PAJC4QYRdAEMgDTDbMXlfBBgROaAnAWKLpjNuMC7t6/hqRMjdYEMAfkRXQMyQE6VFOcFigEAxthbrmPYXLAAAAAASUVORK5CYII=", "flux": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAd0lEQVR4nGNgGAWDHDy4c+k/CONTw4RPMzY2UQY8wKIBlyFM2BRKySiA2TAaxsZmCBM2zc+ePADzQTTMEBgb3RAmmMZfPz7BbUYGyIYgWwRSD2IzwgRBAjCbYU5G5qMDBRU9sF64F9g4+MACyE7GBkDyMM2DAwAAuBhNrqg6zwIAAAAASUVORK5CYII=", "slag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdUlEQVR4nGNgGAWMxASBhY7Sfxj7xJV7KHpYiNGkpaYApq/dekCcCyx0lP7DNKEDkCHIrmBiIBLYGMlhFWfCZzuypiPnHoFpkByy95jw2QrThA8w4bIdl9PRw4ARnxfQAbpmrNF4AqIAIwpxAYIJCV8iGhwAAIK/L/rBR0rPAAAAAElFTkSuQmCC", "ingot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACBSURBVDhP1ZLRDYAgDESZrpOwBuOwG1tojuRqaUqJX8ZLLoLynjWxlN+k1nqh/n4aQmjvfba1lks8NMZYGkpOUCoAhPiDuzKQTBHfmklssAcIRkQegZdEEKswP4ECSiLIwqxOYB+cQKwB6gScgod2AkILaGMluGJ/hHz4L7yCPs8NpQSCDn4LQIUAAAAASUVORK5CYII="};
+const SCALE = 2;
+
+const CONFIGS = {
+  kiln: {
+    w:176, h:178, title:"简易砖炉 / 焦炉", invY:84, maxTemp:1000,
+    temp:[11, 28, 8, 54],
+    ores:[[28,22],[52,22],[28,42],[52,42]],
+    flame:[44,66], fuel:[62,64],
+    outs:[[118,26],[138,26]], slags:[[128,60]],
+    desc:"4 格独立熔炼进度 + 左侧温度条 + 燃料火焰 + 双成品输出 + 副产物炉渣槽。"
+  },
+  obsidian: {
+    w:176, h:186, title:"黑曜石 / 玄武岩高温炉", invY:92, maxTemp:1400,
+    temp:[10, 28, 8, 60],
+    ores:[[26,22],[50,22],[74,22],[26,42],[50,42],[74,42]],
+    flame:[28,68], fuel:[44,66], flux:[68,66], fluxBar:[87,67,2,16], slags:[[98,66]],
+    tank:[127,23,38,62],
+    desc:"6 格独立熔炼矿物 + 温度条 + 燃料 + 助熔剂(含充能条) + 副产物槽 + 右侧多层熔融矿物槽。"
+  },
+  blast: {
+    w:196, h:198, title:"多方块高炉 (3×3×4)", invY:104, maxTemp:1600,
+    temp:[11, 28, 8, 70],
+    ores:[[28,22],[52,22],[76,22],[28,42],[52,42],[76,42],[28,62],[52,62],[76,62]],
+    flame:[28,86], fuel:[44,84], flux:[68,84], fluxBar:[87,85,2,16], slags:[[98,84],[118,84]],
+    tank:[141,23,44,76],
+    desc:"9 格独立熔炼矿物 + 1600K 高炉温度条 + 焦炭燃料 + 助熔剂 + 双副产物槽(炉渣/粉尘) + 大容量多层熔融池。"
+  },
+  adv: {
+    w:220, h:204, title:"高级电弧高炉 (5×5×6)", invY:110, maxTemp:2400,
+    fe:[10, 27, 10, 74],
+    temp:[26, 27, 8, 74],
+    ores:[
+      [42,22],[66,22],[90,22],[114,22],
+      [42,42],[66,42],[90,42],[114,42],
+      [42,62],[66,62],[90,62],[114,62]
+    ],
+    flame:[42,87], fuel:[58,85], flux:[82,85], fluxBar:[101,86,2,16], slags:[[112,85],[132,85]],
+    tank:[157,23,52,80],
+    desc:"满配终局 UI：高压电力 FE 条 + 2400K 超高温条 + 12 格独立进度矿物熔炼 + 辅助燃料 + 助熔剂 + 双副产物 + 超大熔融金属槽。"
+  }
+};
+
+let cur = 'adv';
+let slotProgress = Array.from({length:12}, (_,i) => (i * 19 + 15) % 100);
+const slotSpeeds = [1.1, 0.75, 1.4, 0.55, 0.9, 1.25, 0.65, 1.0, 0.8, 1.35, 0.5, 0.95];
+const oreCycle = [ICONS.hematite, ICONS.malachite, ICONS.cassiterite, ICONS.wolframite];
+
+function render() {
+  const cfg = CONFIGS[cur];
+  const box = document.getElementById('guiBox');
+  box.style.width = (cfg.w * SCALE) + 'px';
+  box.style.height = (cfg.h * SCALE) + 'px';
+
+  const tempVal = +document.getElementById('tempSlider').value;
+  const feVal = +document.getElementById('feSlider').value;
+  const fluxVal = +document.getElementById('fluxSlider').value;
+  document.getElementById('tempLbl').textContent = tempVal + ' K / ' + cfg.maxTemp + ' K';
+  document.getElementById('feLbl').textContent = feVal + '%';
+  document.getElementById('fluxLbl').textContent = fluxVal + '%';
+
+  let h = `<img class="gui-bg" src="${GUIS[cur]}" width="${cfg.w*SCALE}" height="${cfg.h*SCALE}"/>`;
+  h += `<div class="mc-title" style="left:${8*SCALE}px;top:${5*SCALE}px;font-size:${8*SCALE}px;">${cfg.title}</div>`;
+  h += `<div class="mc-title" style="left:${(cfg.w-162)/2*SCALE}px;top:${cfg.invY*SCALE}px;font-size:${7.5*SCALE}px;">物品栏</div>`;
+
+  // Temp bar fill
+  const [tx,ty,tw,th] = cfg.temp;
+  const tPct = Math.min(1, Math.max(0, (tempVal - 300) / (cfg.maxTemp - 300)));
+  h += `<div class="bar" style="left:${tx*SCALE}px;top:${ty*SCALE}px;width:${tw*SCALE}px;height:${th*SCALE}px;">
+    <div class="bar-fill" style="height:${tPct*100}%;background:linear-gradient(0deg,#b82814 0%,#eb721c 55%,#ffe875 100%);"></div>
+  </div>`;
+
+  // FE bar fill
+  if (cfg.fe) {
+    const [fx,fy,fw,fh] = cfg.fe;
+    h += `<div class="bar" style="left:${fx*SCALE}px;top:${fy*SCALE}px;width:${fw*SCALE}px;height:${fh*SCALE}px;">
+      <div class="bar-fill" style="height:${feVal}%;background:linear-gradient(90deg,#258ab8 0%,#74e8ff 30%,#3dbce8 100%);"></div>
+    </div>`;
+  }
+
+  // Independent Ore Slots + Per-slot vertical progress bars!
+  cfg.ores.forEach(([ox, oy], idx) => {
+    const icon = oreCycle[idx % oreCycle.length];
+    h += `<div class="overlay-slot" style="left:${(ox+1)*SCALE}px;top:${(oy+1)*SCALE}px;width:${16*SCALE}px;height:${16*SCALE}px;"><img src="${icon}"/></div>`;
+    const p = slotProgress[idx];
+    const barCol = p > 82 ? '#ffe46b' : '#f28222';
+    h += `<div class="bar" style="left:${(ox+19)*SCALE}px;top:${(oy+1)*SCALE}px;width:${2*SCALE}px;height:${16*SCALE}px;">
+      <div class="bar-fill" style="height:${p}%;background:${barCol};"></div>
+    </div>`;
+  });
+
+  // Lit flame + Fuel + Flux + Slag
+  if (cfg.flame) h += `<img src="${GUIS.flame}" style="position:absolute;left:${cfg.flame[0]*SCALE}px;top:${cfg.flame[1]*SCALE}px;width:${14*SCALE}px;height:${14*SCALE}px;image-rendering:pixelated;"/>`;
+  if (cfg.fuel)  h += `<div class="overlay-slot" style="left:${(cfg.fuel[0]+1)*SCALE}px;top:${(cfg.fuel[1]+1)*SCALE}px;width:${16*SCALE}px;height:${16*SCALE}px;"><img src="${ICONS.coke}"/></div>`;
+  if (cfg.flux)  h += `<div class="overlay-slot" style="left:${(cfg.flux[0]+1)*SCALE}px;top:${(cfg.flux[1]+1)*SCALE}px;width:${16*SCALE}px;height:${16*SCALE}px;"><img src="${ICONS.flux}"/></div>`;
+  if (cfg.fluxBar) {
+    const [bx,by,bw,bh] = cfg.fluxBar;
+    h += `<div class="bar" style="left:${bx*SCALE}px;top:${by*SCALE}px;width:${bw*SCALE}px;height:${bh*SCALE}px;">
+      <div class="bar-fill" style="height:${fluxVal}%;background:#8ad8f5;"></div>
+    </div>`;
+  }
+  (cfg.outs || []).forEach(([x,y]) => {
+    h += `<div class="overlay-slot" style="left:${(x+1)*SCALE}px;top:${(y+1)*SCALE}px;width:${16*SCALE}px;height:${16*SCALE}px;"><img src="${ICONS.ingot}"/></div>`;
+  });
+  (cfg.slags || []).forEach(([x,y]) => {
+    h += `<div class="overlay-slot" style="left:${(x+1)*SCALE}px;top:${(y+1)*SCALE}px;width:${16*SCALE}px;height:${16*SCALE}px;"><img src="${ICONS.slag}"/></div>`;
+  });
+
+  // Multi-layer Molten Metal Tank!
+  if (cfg.tank) {
+    const [kx,ky,kw,kh] = cfg.tank;
+    h += `<div class="tank" style="left:${kx*SCALE}px;top:${ky*SCALE}px;width:${kw*SCALE}px;height:${kh*SCALE}px;">
+      <div class="molten-layer" title="熔融铁 4800mB" style="height:38%;background:linear-gradient(90deg,#d8581c,#ff9a2e,#d8581c);"></div>
+      <div class="molten-layer" title="熔融青铜 2600mB" style="height:24%;background:linear-gradient(90deg,#b87228,#f2ba54,#b87228);"></div>
+      <div class="molten-layer" title="熔融炉渣 1200mB" style="height:14%;background:linear-gradient(90deg,#524642,#7c6c64,#524642);"></div>
+      <div class="tank-glass"></div>
+    </div>`;
+  }
+
+  box.innerHTML = h;
+  document.getElementById('legend').innerHTML = `
+    <div><strong>当前布局说明：</strong>${cfg.desc}</div>
+    <div><span class="pill" style="background:#b82814;color:#fff;">温度</span>红→橙→白热梯度 &nbsp;<span class="pill" style="background:#f28222;color:#fff;">独立进度</span>每格右侧独立 2px 进度条</div>
+    <div><span class="pill" style="background:#3dbce8;color:#111;">电力 FE</span>仅电弧高炉配备 &nbsp;<span class="pill" style="background:#8ad8f5;color:#111;">助熔剂</span>矿石产率 +50% 充能条</div>
+    <div><span class="pill" style="background:#7c6c64;color:#fff;">熔融槽</span>支持铁水/青铜/炉渣多层堆叠显示</div>
+  `;
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cur = btn.dataset.id;
+    render();
+  };
+});
+document.getElementById('tempSlider').oninput = render;
+document.getElementById('feSlider').oninput = render;
+document.getElementById('fluxSlider').oninput = render;
+
+setInterval(() => {
+  if (!document.getElementById('animChk').checked) return;
+  for (let i = 0; i < slotProgress.length; i++) {
+    slotProgress[i] = (slotProgress[i] + slotSpeeds[i]) % 100;
+  }
+  render();
+}, 90);
+
+render();
+</script>
+</body>
+</html>

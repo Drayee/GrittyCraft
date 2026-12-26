@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "grittycraft:block/seed_extractor"
+    },
+    "facing=east": {
+      "model": "grittycraft:block/seed_extractor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "grittycraft:block/seed_extractor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "grittycraft:block/seed_extractor",
+      "y": 270
+    }
+  }
+}

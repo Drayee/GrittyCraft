@@ -1,0 +1,33 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 600,
+  "hunger": 6.0,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PPP",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:mortise_warped_plank"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "grittycraft:warped_table",
+    "count": 1
+  }
+}

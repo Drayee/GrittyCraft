@@ -6,6 +6,8 @@ import com.grittycraft.recipe.WorkbenchExtra;
 import com.grittycraft.recipe.WorkbenchShapedRecipe;
 import com.grittycraft.recipe.WorkbenchShapelessRecipe;
 import com.grittycraft.registry.GrittyItems;
+import com.grittycraft.workbench.WorkbenchCatalog;
+import com.grittycraft.workbench.WorkbenchConfig;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -42,7 +44,7 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     private static final ResourceLocation FOOD_FULL_ICON = ResourceLocation.withDefaultNamespace("hud/food_full");
     private static final ResourceLocation FOOD_HALF_ICON = ResourceLocation.withDefaultNamespace("hud/food_half");
 
-    private static final int WIDTH = 176;
+    private static final int WIDTH = 186;
     private static final int HEIGHT = 78;
 
     private static final int GRID_X = 34;
@@ -52,11 +54,11 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
     private static final int EXTRA_X = 10;
     private static final int EXTRA_Y = 18;
 
-    private static final int ARROW_X = 96;
+    private static final int ARROW_X = 93;
     private static final int ARROW_Y = 38;
-    private static final int OUT_X = 126;
+    private static final int OUT_X = 122;
     private static final int OUT_Y = 36;
-    private static final int TOOL_X = 150;
+    private static final int TOOL_X = 148;
     private static final int TOOL_Y = 36;
 
     private static final int HUNGER_Y = 4;
@@ -96,7 +98,15 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WorkbenchCraftingRecipe recipe, IFocusGroup focuses) {
-        int gridSize = recipe.tier() <= 2 ? 2 : 3;
+        int gridSize = WorkbenchConfig.forTier(recipe.tier()).gridSize();
+        // Top-left workbench tier indicator (shows which minimum workbench tier can craft this recipe)
+        ItemStack tierIcon = tierRepresentative(recipe.tier());
+        String tierLabel = tierLabel(recipe.tier());
+        builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 4, 1)
+                .addItemStack(tierIcon)
+                .addRichTooltipCallback((slotView, tooltip) ->
+                        tooltip.add(Component.literal(tierLabel)));
+
         // Always draw the full grid (empty cells still show their slot background)
         IRecipeSlotBuilder[] grid = new IRecipeSlotBuilder[gridSize * gridSize];
         for (int row = 0; row < gridSize; row++) {
@@ -126,11 +136,25 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
             }
         }
 
-        // Required tool: matched by item tag, placed to the right of the result
-        if (recipe.toolTagId().isPresent()) {
-            ResourceLocation tagId = recipe.toolTagId().get();
+        // Required tools: matched by item tag, placed to the right of the result (1-4 slots)
+        List<ResourceLocation> tools = recipe.toolTagIds();
+        int toolCount = tools.size();
+        for (int i = 0; i < toolCount; i++) {
+            ResourceLocation tagId = tools.get(i);
             TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
-            builder.addSlot(RecipeIngredientRole.INPUT, TOOL_X, TOOL_Y)
+            int tx;
+            int ty;
+            if (toolCount == 1) {
+                tx = TOOL_X + 4;
+                ty = TOOL_Y;
+            } else if (toolCount == 2) {
+                tx = TOOL_X + 4;
+                ty = 27 + i * SLOT;
+            } else {
+                tx = TOOL_X + (i % 2) * SLOT;
+                ty = 27 + (i / 2) * SLOT;
+            }
+            builder.addSlot(RecipeIngredientRole.INPUT, tx, ty)
                     .addIngredients(Ingredient.of(tag))
                     .setStandardSlotBackground()
                     .addRichTooltipCallback((slotView, tooltip) -> tooltip.add(Component.literal("#" + tagId)));
@@ -182,5 +206,27 @@ public class WorkbenchRecipeCategory implements IRecipeCategory<WorkbenchCraftin
                 builder.addDrawable(this.foodHalfIcon).setPosition(startX + fullCount * HUNGER_STEP, HUNGER_Y);
             }
         }
+    }
+
+    private static ItemStack tierRepresentative(int tier) {
+        return switch (tier) {
+            case 1 -> new ItemStack(GrittyItems.DIRT_WORKBENCH.get());
+            case 2 -> new ItemStack(WorkbenchCatalog.OAK_WORKBENCH.get());
+            case 3 -> new ItemStack(WorkbenchCatalog.STONE_WORKBENCH.get());
+            case 4 -> new ItemStack(WorkbenchCatalog.IRON_WORKBENCH.get());
+            case 5 -> new ItemStack(WorkbenchCatalog.ALLOY_WORKBENCH.get());
+            default -> new ItemStack(GrittyItems.DIRT_WORKBENCH.get());
+        };
+    }
+
+    private static String tierLabel(int tier) {
+        return switch (tier) {
+            case 1 -> "需要：土堆工作台及以上";
+            case 2 -> "需要：木制工作台及以上";
+            case 3 -> "需要：石头/砖工作台及以上";
+            case 4 -> "需要：金属工作台及以上";
+            case 5 -> "需要：合金工作台";
+            default -> "需要：工作台";
+        };
     }
 }

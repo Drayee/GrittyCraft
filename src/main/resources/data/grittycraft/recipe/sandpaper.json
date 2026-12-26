@@ -1,0 +1,28 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 2,
+  "time": 60,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/knife",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "tag": "minecraft:sand"
+    }
+  ],
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:sandpaper",
+    "count": 1
+  }
+}

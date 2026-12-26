@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_metal_adze",
+    "layer1": "grittycraft:item/tools/head_metal_adze"
+  }
+}

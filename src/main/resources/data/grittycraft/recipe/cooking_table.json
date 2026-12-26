@@ -1,0 +1,36 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  140,
+    "hunger":  1,
+    "tool":  "grittycraft:tools/saw",
+    "pattern":  [
+                    "BBB",
+                    "M M",
+                    "S S"
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "M":  {
+                          "tag":  "grittycraft:mortise_planks"
+                      },
+                "B":  {
+                          "item":  "grittycraft:cutting_board"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:cooking_table",
+                   "count":  1
+               }
+}

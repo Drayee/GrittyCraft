@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/template_crushed_stone",
+  "textures": {
+    "stone": "minecraft:block/granite"
+  }
+}

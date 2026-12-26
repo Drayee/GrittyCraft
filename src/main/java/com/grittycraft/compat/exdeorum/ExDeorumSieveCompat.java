@@ -1,61 +1,62 @@
 package com.grittycraft.compat.exdeorum;
 
-import com.grittycraft.processing.ProcessingCatalog;
+import com.grittycraft.GrittyCraft;
 import com.grittycraft.processing.sieve.SieveDrop;
+import com.grittycraft.recipe.WorkbenchShapedRecipe;
+import com.grittycraft.recipe.WorkbenchShapelessRecipe;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import thedarkcolour.exdeorum.recipe.sieve.CompressedSieveRecipe;
+import thedarkcolour.exdeorum.recipe.crucible.CrucibleRecipe;
 import thedarkcolour.exdeorum.recipe.sieve.SieveRecipe;
 import thedarkcolour.exdeorum.registry.ERecipeTypes;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Direct Ex Deorum API adapter (compileOnly dependency).
  *
- * <p>Only loaded when {@link com.grittycraft.compat.CompatHooks#exDeorum()} is {@code true};
- * never reference this class from code that runs without Ex Deorum installed.
- *
- * <p>When Ex Deorum is present GrittyCraft replaces its 6 sieve meshes with our 13-mesh tier
- * system:
+ * <p>When Ex Deorum is installed:
  * <ul>
- *   <li>Ex Deorum's mesh crafting recipes are removed and its mesh items are hidden from
- *       creative tabs / JEI;</li>
- *   <li>{@code exdeorum:sieve} and {@code exdeorum:compressed_sieve} recipes are rewritten so
- *       their mesh ingredient becomes "all GrittyCraft meshes of the mapped tier or higher"
- *       (Ex string=L1, flint/iron=L2, golden/diamond=L3, netherite=L4);</li>
- *   <li>the {@code exdeorum:sieve_meshes} item tag is overridden by
- *       {@code data/exdeorum/tags/item/sieve_meshes.json} so Ex Deorum's own sieve logic
- *       ({@code SieveLogic.isValidMesh}) accepts GrittyCraft meshes.</li>
+ *   <li>Abolished Ex Deorum items (meshes, hammers, ore chunks, pebbles) stay hidden and their recipes removed;</li>
+ *   <li>Overlapping non-abolished items (porcelain clay, unfired/fired crucible, crushed blackstone/deepslate/netherrack)
+ *       default to Ex Deorum's items: GrittyCraft's duplicate items are hidden and GrittyCraft recipes are rewritten
+ *       to use the Ex Deorum items;</li>
+ *   <li>Only GrittyCraft-authored {@code grittycraft_*} sieve overrides and Ex Deorum's lava crucible melting recipes
+ *       are retained from the {@code exdeorum} namespace.</li>
  * </ul>
  */
 public final class ExDeorumSieveCompat {
-    /** Ex Deorum mesh ids mapped to the minimum GrittyCraft mesh tier that replaces them. */
-    private static final Map<String, Integer> EX_MESH_LEVELS = new LinkedHashMap<>();
-
-    static {
-        EX_MESH_LEVELS.put("string_mesh", 1);
-        EX_MESH_LEVELS.put("flint_mesh", 2);
-        EX_MESH_LEVELS.put("iron_mesh", 2);
-        EX_MESH_LEVELS.put("golden_mesh", 3);
-        EX_MESH_LEVELS.put("diamond_mesh", 3);
-        EX_MESH_LEVELS.put("netherite_mesh", 4);
-    }
+    private static final Set<String> EX_MESH_IDS = Set.of(
+            "string_mesh", "flint_mesh", "iron_mesh",
+            "golden_mesh", "diamond_mesh", "netherite_mesh"
+    );
 
     /**
-     * All sieve drops from Ex Deorum recipes matching the input item and the installed mesh.
-     * After {@link #filterAndRewrite(List)} ran, recipe meshes are ingredients containing all
-     * GrittyCraft meshes of the required tier or higher, so the mesh is checked against the
-     * GrittyCraft mesh stack.
+     * GrittyCraft item path -> Ex Deorum item path for non-abolished overlapping items.
+     * When Ex Deorum is installed, these GrittyCraft duplicates are hidden and recipes use Ex Deorum's items.
      */
+    private static final Map<String, String> GRITTY_TO_EX = Map.of(
+            "porcelain_clay", "porcelain_clay_ball",
+            "unfired_crucible", "unfired_porcelain_crucible",
+            "crucible", "porcelain_crucible",
+            "crushed_blackstone", "crushed_blackstone",
+            "crushed_deepslate", "crushed_deepslate",
+            "crushed_netherrack", "crushed_netherrack"
+    );
+
     public static List<SieveDrop> findDrops(Level level, ItemStack input, ItemStack meshStack) {
         List<SieveDrop> drops = new ArrayList<>();
         for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(ERecipeTypes.SIEVE.get())) {
@@ -67,7 +68,6 @@ public final class ExDeorumSieveCompat {
         return drops;
     }
 
-    /** True when Ex Deorum has a sieve recipe for the input item, ignoring the mesh. */
     public static boolean hasInputRecipe(Level level, ItemStack input) {
         for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(ERecipeTypes.SIEVE.get())) {
             if (holder.value().ingredient().test(input)) {
@@ -77,69 +77,199 @@ public final class ExDeorumSieveCompat {
         return false;
     }
 
-    /** True when the item is one of Ex Deorum's own sieve mesh items. */
-    public static boolean isExMeshItem(Item item) {
+    private static boolean isAbolishedExItem(Item item) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        return "exdeorum".equals(id.getNamespace()) && EX_MESH_LEVELS.containsKey(id.getPath());
+        if (!"exdeorum".equals(id.getNamespace())) {
+            return false;
+        }
+        String path = id.getPath();
+        return EX_MESH_IDS.contains(path)
+                || path.endsWith("_mesh")
+                || path.endsWith("_hammer")
+                || path.endsWith("_ore_chunk")
+                || path.endsWith("_pebble")
+                || path.equals("ore_chunk");
     }
 
     /**
-     * Removes Ex Deorum mesh crafting recipes and rewrites Ex Deorum sieve recipes so their
-     * mesh ingredient accepts GrittyCraft meshes of the mapped tier or higher. Called during
-     * recipe filtering before the recipe list is synced to clients.
+     * Hides abolished Ex Deorum items (meshes, hammers, ore chunks, pebbles) AND hides
+     * GrittyCraft's own duplicates of non-abolished Ex Deorum items (crucible, porcelain clay, etc.).
      */
-    public static List<RecipeHolder<?>> filterAndRewrite(List<RecipeHolder<?>> recipes) {
+    public static boolean isHiddenItem(Item item) {
+        if (isAbolishedExItem(item)) {
+            return true;
+        }
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        if (GrittyCraft.MODID.equals(id.getNamespace())) {
+            return GRITTY_TO_EX.containsKey(id.getPath());
+        }
+        return false;
+    }
+
+    public static boolean isExMeshItem(Item item) {
+        return isHiddenItem(item);
+    }
+
+    public static List<RecipeHolder<?>> filterAndRewrite(List<RecipeHolder<?>> recipes, RegistryAccess registries) {
         List<RecipeHolder<?>> out = new ArrayList<>(recipes.size());
+        int removed = 0;
+        int rewritten = 0;
+
         for (RecipeHolder<?> holder : recipes) {
             ResourceLocation id = holder.id();
-            if ("exdeorum".equals(id.getNamespace()) && id.getPath().endsWith("_mesh")) {
-                // Ex Deorum's own mesh crafting recipes (e.g. flint_mesh, iron_mesh_from_flint_mesh).
-                continue;
-            }
-            Object value = holder.value();
-            if (value instanceof SieveRecipe sieve) {
-                Ingredient replacement = tierMeshIngredient(sieve.mesh());
-                if (replacement != null) {
-                    SieveRecipe rewritten;
-                    if (value instanceof CompressedSieveRecipe compressed) {
-                        rewritten = new CompressedSieveRecipe(compressed.ingredient(), compressed.result(),
-                                compressed.resultAmount(), replacement, compressed.byHandOnly());
-                    } else {
-                        rewritten = new SieveRecipe(sieve.ingredient(), sieve.result(),
-                                sieve.resultAmount(), replacement, sieve.byHandOnly());
-                    }
-                    out.add(new RecipeHolder<>(id, rewritten));
+            Object val = holder.value();
+
+            if ("exdeorum".equals(id.getNamespace())) {
+                if (shouldRemoveExRecipe(id, holder.value(), registries)) {
+                    removed++;
                     continue;
                 }
+                out.add(holder);
+                continue;
             }
+
+            if (GrittyCraft.MODID.equals(id.getNamespace())) {
+                RecipeHolder<?> updated = rewriteGrittyRecipe(holder, registries);
+                if (updated != holder) {
+                    rewritten++;
+                }
+                out.add(updated);
+                continue;
+            }
+
             out.add(holder);
+        }
+
+        if (removed > 0 || rewritten > 0) {
+            GrittyCraft.LOGGER.info(
+                    "Ex Deorum compat: removed {} native Ex Deorum recipes, redirected {} GrittyCraft recipes to Ex Deorum items",
+                    removed, rewritten);
         }
         return out;
     }
 
-    /**
-     * Maps Ex Deorum mesh items inside an ingredient to "all GrittyCraft meshes of tier >= level".
-     * Returns {@code null} when the ingredient does not reference any Ex Deorum mesh item.
-     */
-    private static Ingredient tierMeshIngredient(Ingredient mesh) {
-        if (mesh.isEmpty()) {
-            return null;
+    private static RecipeHolder<?> rewriteGrittyRecipe(RecipeHolder<?> holder, RegistryAccess registries) {
+        Object val = holder.value();
+        if (val instanceof WorkbenchShapedRecipe shaped) {
+            ItemStack res = shaped.getResultItem(registries);
+            ItemStack newRes = mapStack(res);
+            boolean changed = newRes != res;
+            NonNullList<Ingredient> oldIngs = shaped.getIngredients();
+            NonNullList<Ingredient> newIngs = NonNullList.withSize(oldIngs.size(), Ingredient.EMPTY);
+            for (int i = 0; i < oldIngs.size(); i++) {
+                Ingredient mapped = mapIngredient(oldIngs.get(i));
+                if (mapped != oldIngs.get(i)) changed = true;
+                newIngs.set(i, mapped);
+            }
+            if (!changed) return holder;
+            ShapedRecipePattern pat = new ShapedRecipePattern(shaped.getWidth(), shaped.getHeight(), newIngs, java.util.Optional.empty());
+            WorkbenchShapedRecipe replacement = new WorkbenchShapedRecipe(
+                    shaped.getGroup(), shaped.category(), pat, newRes, shaped.showNotification(),
+                    shaped.time(), shaped.toolTagIds(), shaped.hunger(), shaped.tier(), shaped.extras());
+            return new RecipeHolder<>(holder.id(), replacement);
         }
-        int minLevel = 0;
-        for (ItemStack stack : mesh.getItems()) {
-            ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            if ("exdeorum".equals(id.getNamespace())) {
-                Integer level = EX_MESH_LEVELS.get(id.getPath());
-                if (level != null) {
-                    minLevel = Math.max(minLevel, level);
+        if (val instanceof WorkbenchShapelessRecipe shapeless) {
+            ItemStack res = shapeless.getResultItem(registries);
+            ItemStack newRes = mapStack(res);
+            boolean changed = newRes != res;
+            NonNullList<Ingredient> oldIngs = shapeless.getIngredients();
+            NonNullList<Ingredient> newIngs = NonNullList.create();
+            for (Ingredient ing : oldIngs) {
+                Ingredient mapped = mapIngredient(ing);
+                if (mapped != ing) changed = true;
+                newIngs.add(mapped);
+            }
+            if (!changed) return holder;
+            WorkbenchShapelessRecipe replacement = new WorkbenchShapelessRecipe(
+                    shapeless.getGroup(), shapeless.category(), newRes, newIngs,
+                    shapeless.time(), shapeless.toolTagIds(), shapeless.hunger(), shapeless.tier(), shapeless.extras());
+            return new RecipeHolder<>(holder.id(), replacement);
+        }
+        if (val instanceof SmeltingRecipe smelt) {
+            ItemStack res = smelt.getResultItem(registries);
+            ItemStack newRes = mapStack(res);
+            Ingredient oldIn = smelt.getIngredients().isEmpty() ? Ingredient.EMPTY : smelt.getIngredients().get(0);
+            Ingredient newIn = mapIngredient(oldIn);
+            if (newRes == res && newIn == oldIn) return holder;
+            SmeltingRecipe replacement = new SmeltingRecipe(
+                    smelt.getGroup(), smelt.category(), newIn, newRes, smelt.getExperience(), smelt.getCookingTime());
+            return new RecipeHolder<>(holder.id(), replacement);
+        }
+        return holder;
+    }
+
+    private static ItemStack mapStack(ItemStack stack) {
+        if (stack.isEmpty()) return stack;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!GrittyCraft.MODID.equals(id.getNamespace())) return stack;
+        String exPath = GRITTY_TO_EX.get(id.getPath());
+        if (exPath == null) return stack;
+        Item exItem = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("exdeorum", exPath)).orElse(Items.AIR);
+        if (exItem == Items.AIR) return stack;
+        return new ItemStack(exItem, stack.getCount());
+    }
+
+    private static Ingredient mapIngredient(Ingredient ing) {
+        if (ing.isEmpty()) return ing;
+        ItemStack[] items = ing.getItems();
+        boolean changed = false;
+        ItemStack[] mapped = new ItemStack[items.length];
+        for (int i = 0; i < items.length; i++) {
+            ItemStack m = mapStack(items[i]);
+            if (m != items[i]) changed = true;
+            mapped[i] = m;
+        }
+        return changed ? Ingredient.of(mapped) : ing;
+    }
+
+    private static boolean shouldRemoveExRecipe(ResourceLocation id, net.minecraft.world.item.crafting.Recipe<?> recipe,
+                                                RegistryAccess registries) {
+        // Keep our own grittycraft_* sieve overrides
+        if (recipe instanceof SieveRecipe) {
+            return !id.getPath().contains("grittycraft_");
+        }
+        // Keep lava crucible melting recipes
+        if (recipe instanceof CrucibleRecipe) {
+            return false;
+        }
+        // Remove all native Ex Deorum sieve / compressed sieve / hammer recipes
+        ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+        if (typeId != null && "exdeorum".equals(typeId.getNamespace())) {
+            String typePath = typeId.getPath();
+            if (typePath.contains("sieve") || typePath.contains("hammer")) {
+                return true;
+            }
+        }
+        // Remove any recipe whose result is an abolished Ex Deorum item (meshes, hammers, ore chunks, pebbles)
+        // or a duplicate item that GrittyCraft already provides a tiered recipe for (porcelain clay / crucible).
+        ItemStack result = recipe.getResultItem(registries);
+        if (!result.isEmpty()) {
+            if (isAbolishedExItem(result.getItem())) {
+                return true;
+            }
+            ResourceLocation resId = BuiltInRegistries.ITEM.getKey(result.getItem());
+            if ("exdeorum".equals(resId.getNamespace()) && GRITTY_TO_EX.containsValue(resId.getPath())) {
+                return true;
+            }
+        }
+        // Remove any recipe that requires an abolished Ex Deorum item as an ingredient
+        for (Ingredient ing : recipe.getIngredients()) {
+            if (ing.isEmpty()) continue;
+            ItemStack[] stacks = ing.getItems();
+            if (stacks.length > 0) {
+                boolean allAbolished = true;
+                for (ItemStack s : stacks) {
+                    if (!isAbolishedExItem(s.getItem())) {
+                        allAbolished = false;
+                        break;
+                    }
+                }
+                if (allAbolished) {
+                    return true;
                 }
             }
         }
-        if (minLevel <= 0) {
-            return null;
-        }
-        List<Item> items = ProcessingCatalog.meshItemsAtLeast(minLevel);
-        return Ingredient.of(items.toArray(Item[]::new));
+        return false;
     }
 
     private ExDeorumSieveCompat() {

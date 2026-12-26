@@ -1,0 +1,33 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  160,
+    "hunger":  1.2,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "  I",
+                    " I ",
+                    "P  "
+                ],
+    "key":  {
+                "P":  {
+                          "tag":  "grittycraft:mortise_planks"
+                      },
+                "I":  {
+                          "item":  "grittycraft:carbon_steel_ingot"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:screwdriver",
+                   "count":  1
+               }
+}

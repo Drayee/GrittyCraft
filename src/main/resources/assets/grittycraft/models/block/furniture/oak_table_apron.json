@@ -1,0 +1,8 @@
+{
+  "parent": "grittycraft:block/furniture/wooden_table_apron",
+  "textures": {
+    "particle": "grittycraft:block/furniture/oak/wood",
+    "wood": "grittycraft:block/furniture/oak/wood",
+    "dark": "grittycraft:block/furniture/oak/dark"
+  }
+}

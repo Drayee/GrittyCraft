@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  2,
+    "time":  80,
+    "hunger":  0.5,
+    "tool":  "grittycraft:tools/chisel",
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:blank_cast"
+                        },
+                        {
+                            "item":  "grittycraft:iron_plate"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:plate_cast",
+                   "count":  1
+               }
+}

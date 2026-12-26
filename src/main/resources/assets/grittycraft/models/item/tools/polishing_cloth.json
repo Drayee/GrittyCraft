@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_polishing_cloth",
+    "layer1": "grittycraft:item/tools/head_polishing_cloth"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "bricks=1,dry=false": {
+      "model": "grittycraft:block/drying_mud_brick_1"
+    },
+    "bricks=1,dry=true": {
+      "model": "grittycraft:block/drying_mud_brick_dry_1"
+    },
+    "bricks=2,dry=false": {
+      "model": "grittycraft:block/drying_mud_brick_2"
+    },
+    "bricks=2,dry=true": {
+      "model": "grittycraft:block/drying_mud_brick_dry_2"
+    },
+    "bricks=3,dry=false": {
+      "model": "grittycraft:block/drying_mud_brick_3"
+    },
+    "bricks=3,dry=true": {
+      "model": "grittycraft:block/drying_mud_brick_dry_3"
+    },
+    "bricks=4,dry=false": {
+      "model": "grittycraft:block/drying_mud_brick_4"
+    },
+    "bricks=4,dry=true": {
+      "model": "grittycraft:block/drying_mud_brick_dry_4"
+    }
+  }
+}

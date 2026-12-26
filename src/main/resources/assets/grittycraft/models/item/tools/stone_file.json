@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_stone_file",
+    "layer1": "grittycraft:item/tools/head_stone_file"
+  }
+}

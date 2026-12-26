@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
       "model": "grittycraft:block/adv_blast_furnace_assembly"
+    },
+    "lit=true": {
+      "model": "grittycraft:block/adv_blast_furnace_assembly_lit"
     }
   }
 }

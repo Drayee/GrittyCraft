@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "grittycraft:chisel"
+    "grittycraft:bone_chisel",
+    "grittycraft:stone_chisel",
+    "grittycraft:metal_chisel"
   ]
 }

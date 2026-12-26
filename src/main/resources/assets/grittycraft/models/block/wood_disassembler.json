@@ -1,0 +1,1189 @@
+{
+  "credit": "GrittyCraft Wood Disassembler",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "grittycraft:block/machines/disassembler_deck",
+    "wood": "grittycraft:block/furniture/furniture_wood",
+    "dark": "grittycraft:block/furniture/furniture_wood_dark",
+    "deck": "grittycraft:block/machines/disassembler_deck",
+    "blade": "grittycraft:block/machines/disassembler_blade",
+    "scrap": "grittycraft:block/machines/disassembler_scrap",
+    "iron": "grittycraft:block/furniture/furniture_iron",
+    "brass": "grittycraft:block/furniture/furniture_brass"
+  },
+  "elements": [
+    {
+      "name": "leg_nw",
+      "from": [
+        0.8,
+        0.0,
+        0.8
+      ],
+      "to": [
+        3.0,
+        10.2,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            0.8,
+            0.8,
+            3.0,
+            3.0
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            0.8,
+            0.8,
+            3.0,
+            3.0
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "leg_ne",
+      "from": [
+        13.0,
+        0.0,
+        0.8
+      ],
+      "to": [
+        15.2,
+        10.2,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            13.0,
+            0.8,
+            15.2,
+            3.0
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            13.0,
+            0.8,
+            15.2,
+            3.0
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "leg_sw",
+      "from": [
+        0.8,
+        0.0,
+        13.0
+      ],
+      "to": [
+        3.0,
+        10.2,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            5.8,
+            3.0,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            0.8,
+            13.0,
+            3.0,
+            15.2
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            0.8,
+            13.0,
+            3.0,
+            15.2
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "leg_se",
+      "from": [
+        13.0,
+        0.0,
+        13.0
+      ],
+      "to": [
+        15.2,
+        10.2,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            5.8,
+            15.2,
+            16
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            13.0,
+            13.0,
+            15.2,
+            15.2
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            13.0,
+            13.0,
+            15.2,
+            15.2
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "bin_box",
+      "from": [
+        3.0,
+        1.2,
+        2.4
+      ],
+      "to": [
+        13.0,
+        3.4,
+        13.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            12.6,
+            13.0,
+            14.8
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            12.6,
+            13.0,
+            14.8
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            12.6,
+            13.6,
+            14.8
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            12.6,
+            13.6,
+            14.8
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            2.4,
+            13.0,
+            13.6
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            2.4,
+            13.0,
+            13.6
+          ],
+          "texture": "#dark"
+        }
+      }
+    },
+    {
+      "name": "bin_scrap",
+      "from": [
+        3.6,
+        3.4,
+        3.0
+      ],
+      "to": [
+        12.4,
+        4.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#scrap"
+        }
+      }
+    },
+    {
+      "name": "apron_n",
+      "from": [
+        3.0,
+        8.2,
+        1.2
+      ],
+      "to": [
+        13.0,
+        10.2,
+        2.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            1.2,
+            5.8,
+            2.4,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            1.2,
+            5.8,
+            2.4,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            1.2,
+            13.0,
+            2.4
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            1.2,
+            13.0,
+            2.4
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "apron_s",
+      "from": [
+        3.0,
+        8.2,
+        13.6
+      ],
+      "to": [
+        13.0,
+        10.2,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            13.6,
+            5.8,
+            14.8,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            13.6,
+            5.8,
+            14.8,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            13.6,
+            13.0,
+            14.8
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            13.6,
+            13.0,
+            14.8
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "apron_w",
+      "from": [
+        1.2,
+        8.2,
+        3.0
+      ],
+      "to": [
+        2.4,
+        10.2,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.2,
+            5.8,
+            2.4,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            1.2,
+            5.8,
+            2.4,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            1.2,
+            3.0,
+            2.4,
+            13.0
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            1.2,
+            3.0,
+            2.4,
+            13.0
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "apron_e",
+      "from": [
+        13.6,
+        8.2,
+        3.0
+      ],
+      "to": [
+        14.8,
+        10.2,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.6,
+            5.8,
+            14.8,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            13.6,
+            5.8,
+            14.8,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            5.8,
+            13.0,
+            7.8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            13.6,
+            3.0,
+            14.8,
+            13.0
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            13.6,
+            3.0,
+            14.8,
+            13.0
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "deck",
+      "from": [
+        0.4,
+        10.2,
+        0.4
+      ],
+      "to": [
+        15.6,
+        12.2,
+        15.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#deck"
+        },
+        "down": {
+          "uv": [
+            0.4,
+            0.4,
+            15.6,
+            15.6
+          ],
+          "texture": "#dark"
+        },
+        "north": {
+          "uv": [
+            0.4,
+            3.8,
+            15.6,
+            5.8
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            0.4,
+            3.8,
+            15.6,
+            5.8
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            0.4,
+            3.8,
+            15.6,
+            5.8
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            0.4,
+            3.8,
+            15.6,
+            5.8
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "split_blade",
+      "from": [
+        7.6,
+        12.2,
+        3.2
+      ],
+      "to": [
+        8.4,
+        15.6,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#blade"
+        }
+      }
+    },
+    {
+      "name": "clamp_post",
+      "from": [
+        1.6,
+        12.2,
+        6.4
+      ],
+      "to": [
+        3.4,
+        14.8,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.6,
+            1.2,
+            3.4,
+            3.8
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            1.6,
+            1.2,
+            3.4,
+            3.8
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            1.2,
+            9.6,
+            3.8
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            1.2,
+            9.6,
+            3.8
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            1.6,
+            6.4,
+            3.4,
+            9.6
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            1.6,
+            6.4,
+            3.4,
+            9.6
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "clamp_arm",
+      "from": [
+        3.4,
+        13.6,
+        7.0
+      ],
+      "to": [
+        5.4,
+        14.6,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.4,
+            1.4,
+            5.4,
+            2.4
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            1.4,
+            5.4,
+            2.4
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            1.4,
+            9.0,
+            2.4
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            1.4,
+            9.0,
+            2.4
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3.4,
+            7.0,
+            5.4,
+            9.0
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3.4,
+            7.0,
+            5.4,
+            9.0
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "clamp_knob",
+      "from": [
+        0.8,
+        13.4,
+        7.4
+      ],
+      "to": [
+        1.6,
+        14.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            1.6,
+            1.6,
+            2.6
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            1.6,
+            1.6,
+            2.6
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            1.6,
+            8.6,
+            2.6
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            1.6,
+            8.6,
+            2.6
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            0.8,
+            7.4,
+            1.6,
+            8.6
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            0.8,
+            7.4,
+            1.6,
+            8.6
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "name": "mallet_head",
+      "from": [
+        11.2,
+        12.2,
+        3.0
+      ],
+      "to": [
+        14.2,
+        13.8,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.2,
+            2.2,
+            14.2,
+            3.8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            11.2,
+            2.2,
+            14.2,
+            3.8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            2.2,
+            5.4,
+            3.8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            2.2,
+            5.4,
+            3.8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            11.2,
+            3.0,
+            14.2,
+            5.4
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            11.2,
+            3.0,
+            14.2,
+            5.4
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "mallet_handle",
+      "from": [
+        12.2,
+        12.2,
+        5.4
+      ],
+      "to": [
+        13.2,
+        13.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.2,
+            3.0,
+            13.2,
+            3.8
+          ],
+          "texture": "#dark"
+        },
+        "south": {
+          "uv": [
+            12.2,
+            3.0,
+            13.2,
+            3.8
+          ],
+          "texture": "#dark"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            3.0,
+            12.8,
+            3.8
+          ],
+          "texture": "#dark"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            3.0,
+            12.8,
+            3.8
+          ],
+          "texture": "#dark"
+        },
+        "up": {
+          "uv": [
+            12.2,
+            5.4,
+            13.2,
+            12.8
+          ],
+          "texture": "#dark"
+        },
+        "down": {
+          "uv": [
+            12.2,
+            5.4,
+            13.2,
+            12.8
+          ],
+          "texture": "#dark"
+        }
+      }
+    }
+  ]
+}

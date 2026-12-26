@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:sieve",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "result": {
+    "id": "minecraft:kelp",
+    "count": 1
+  },
+  "result_amount": {
+    "type": "minecraft:binomial",
+    "n": 1,
+    "p": 0.04
+  },
+  "min_mesh_level": 1
+}

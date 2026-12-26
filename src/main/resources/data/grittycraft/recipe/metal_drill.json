@@ -1,0 +1,36 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  160,
+    "hunger":  1.2,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    " I ",
+                    "IPI",
+                    " S "
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "P":  {
+                          "item":  "grittycraft:iron_plate"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:metal_drill",
+                   "count":  1
+               }
+}

@@ -1,0 +1,25 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  200,
+    "hunger":  1.5,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "PPP",
+                    " N ",
+                    "P  "
+                ],
+    "key":  {
+                "N":  {
+                          "item":  "grittycraft:brass_nugget"
+                      },
+                "P":  {
+                          "item":  "grittycraft:stainless_steel_304_plate"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:vernier_caliper",
+                   "count":  1
+               }
+}

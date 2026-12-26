@@ -1,7 +1,16 @@
 {
-  "type": "grittycraft:sieve",
-  "ingredient": { "item": "minecraft:gravel" },
-  "result": { "id": "minecraft:flint", "count": 1 },
-  "result_amount": { "type": "minecraft:binomial", "n": 1.0, "p": 0.12 },
-  "min_mesh_level": 1
+    "type":  "grittycraft:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:gravel"
+                   },
+    "result":  {
+                   "id":  "minecraft:flint",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.08,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      },
+    "min_mesh_level":  1
 }

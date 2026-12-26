@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 60,
+  "hunger": 0.5,
+  "ingredients": [
+    {
+      "item": "grittycraft:soft_branch"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:grass_rope",
+    "count": 1
+  }
+}

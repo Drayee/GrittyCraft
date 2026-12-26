@@ -23,18 +23,21 @@ public final class ToolClientColors {
                 GrittyItems.MODULAR_PICKAXE.get(),
                 GrittyItems.MODULAR_HOE.get(),
                 GrittyItems.MODULAR_SPEAR.get(),
-                GrittyItems.MODULAR_DAGGER.get()
+                GrittyItems.MODULAR_DAGGER.get(),
+                GrittyItems.MODULAR_HAMMER.get()
         );
         event.register(
                 (stack, tintIndex) -> Blades.getMaterial(stack).color(),
                 GrittyItems.AXE_BLADE.get(),
                 GrittyItems.SHOVEL_BLADE.get(),
+                GrittyItems.PICKAXE_BLADE.get(),
+                GrittyItems.HOE_BLADE.get(),
                 GrittyItems.SPEAR_BLADE.get(),
-                GrittyItems.DAGGER_BLADE.get()
+                GrittyItems.DAGGER_BLADE.get(),
+                GrittyItems.HAMMER_HEAD.get()
         );
         event.register(
                 (stack, tintIndex) -> Handles.getMaterial(stack).color(),
-                GrittyItems.BRANCH.get(),
                 GrittyItems.SOFT_BRANCH.get()
         );
     }

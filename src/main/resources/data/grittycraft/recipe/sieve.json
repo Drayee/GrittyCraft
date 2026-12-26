@@ -2,7 +2,7 @@
   "type": "grittycraft:workbench_shaped",
   "category": "misc",
   "tier": 1,
-  "time": 100,
+  "time": 600,
   "hunger": 0.5,
   "pattern": [
     "BR",
@@ -10,7 +10,7 @@
   ],
   "key": {
     "B": {
-      "item": "grittycraft:branch"
+      "item": "grittycraft:soft_branch"
     },
     "R": {
       "tag": "grittycraft:ropes"

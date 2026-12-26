@@ -1,0 +1,109 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_top"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_leg",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_leg",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_leg",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_leg",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_apron",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_apron",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_apron",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/dark_oak_table_apron",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "clutter": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_1"
+      }
+    },
+    {
+      "when": {
+        "clutter": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_2"
+      }
+    },
+    {
+      "when": {
+        "clutter": "3"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_3"
+      }
+    }
+  ]
+}

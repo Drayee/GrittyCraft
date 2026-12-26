@@ -1,0 +1,33 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  140,
+    "hunger":  1,
+    "tool":  "grittycraft:tools/hammer",
+    "pattern":  [
+                    "II ",
+                    " S ",
+                    " S "
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "I":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:ropes"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:metal_adze",
+                   "count":  1
+               }
+}

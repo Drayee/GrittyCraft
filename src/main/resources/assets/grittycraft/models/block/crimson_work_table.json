@@ -1,0 +1,9 @@
+{
+  "parent": "grittycraft:block/work_table",
+  "textures": {
+    "particle": "grittycraft:block/furniture/crimson/wood",
+    "wood": "grittycraft:block/furniture/crimson/wood",
+    "dark": "grittycraft:block/furniture/crimson/dark",
+    "top": "grittycraft:block/furniture/crimson/work_top"
+  }
+}

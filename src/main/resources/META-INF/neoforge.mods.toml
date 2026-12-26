@@ -13,6 +13,9 @@ displayName="GrittyCraft"
 authors="GrittyCraft Contributors"
 description='''GrittyCraft mod.'''
 
+[[mixins]]
+config="grittycraft.mixins.json"
+
 [[dependencies.grittycraft]]
     modId="neoforge"
     type="required"

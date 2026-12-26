@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "minecraft:bricks" },
+  "result": { "id": "grittycraft:kiln_brick" },
+  "experience": 0.4,
+  "cookingtime": 1600
+}

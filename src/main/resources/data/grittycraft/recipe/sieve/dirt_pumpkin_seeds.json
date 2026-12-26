@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:sieve",
+  "ingredient": {
+    "item": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:pumpkin_seeds",
+    "count": 1
+  },
+  "result_amount": {
+    "type": "minecraft:binomial",
+    "n": 1,
+    "p": 0.06
+  },
+  "min_mesh_level": 1
+}

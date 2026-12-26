@@ -1,0 +1,33 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 400,
+  "hunger": 0.6,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "P P",
+    "PSP",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "grittycraft:casting_sand"
+    },
+    "P": {
+      "tag": "grittycraft:planed_planks"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:sand_casting_box",
+    "count": 1
+  }
+}

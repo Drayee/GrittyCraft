@@ -21,14 +21,16 @@ import java.util.List;
 public final class MultiblockCatalog {
     private static final List<DeferredHolder<Item, Item>> ALL_ITEMS = new ArrayList<>();
 
-    // --- 4 Multiblock assembly / blueprint blocks ---
-    public static final DeferredHolder<Block, Block> BRICK_KILN = reg("brick_kiln", MapColor.COLOR_RED, SoundType.STONE, 3.5F, true);
-    public static final DeferredHolder<Block, Block> OBSIDIAN_BASALT_FURNACE = reg("obsidian_basalt_furnace", MapColor.COLOR_BLACK, SoundType.BASALT, 5.0F, true);
-    public static final DeferredHolder<Block, Block> BLAST_FURNACE_ASSEMBLY = reg("blast_furnace_assembly", MapColor.TERRACOTTA_ORANGE, SoundType.STONE, 4.5F, true);
-    public static final DeferredHolder<Block, Block> ADV_BLAST_FURNACE_ASSEMBLY = reg("adv_blast_furnace_assembly", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F, true);
+    // --- Multiblock assembly / blueprint blocks (placing directly spawns & forms the structure) ---
+    public static final DeferredHolder<Block, Block> BRICK_KILN = regAssembly("brick_kiln", "brick_kiln", MapColor.COLOR_RED, SoundType.STONE, 3.5F);
+    public static final DeferredHolder<Block, Block> COKE_OVEN = regAssembly("coke_oven", "coke_oven", MapColor.COLOR_RED, SoundType.STONE, 4.0F);
+    public static final DeferredHolder<Block, Block> OBSIDIAN_BASALT_FURNACE = regAssembly("obsidian_basalt_furnace", "obsidian_basalt_furnace", MapColor.COLOR_BLACK, SoundType.BASALT, 5.0F);
+    public static final DeferredHolder<Block, Block> BLAST_FURNACE_ASSEMBLY = regAssembly("blast_furnace_assembly", "blast_furnace", MapColor.TERRACOTTA_ORANGE, SoundType.STONE, 4.5F);
+    public static final DeferredHolder<Block, Block> ADV_BLAST_FURNACE_ASSEMBLY = regAssembly("adv_blast_furnace_assembly", "adv_blast_furnace", MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.5F);
 
-    // --- 9 Casings & structural blocks ---
+    // --- Casings & structural blocks ---
     public static final DeferredHolder<Block, Block> KILN_BRICK = reg("kiln_brick", MapColor.COLOR_RED, SoundType.STONE, 3.0F, false);
+    public static final DeferredHolder<Block, Block> COKE_OVEN_BRICK_BLOCK = reg("coke_oven_brick_block", MapColor.COLOR_BROWN, SoundType.STONE, 3.5F, false);
     public static final DeferredHolder<Block, Block> REFRACTORY_BRICK = reg("refractory_brick", MapColor.TERRACOTTA_ORANGE, SoundType.STONE, 4.0F, false);
     public static final DeferredHolder<Block, Block> ADVANCED_REFRACTORY_LINING = reg("advanced_refractory_lining", MapColor.COLOR_GRAY, SoundType.STONE, 5.0F, false);
     public static final DeferredHolder<Block, Block> OBSIDIAN_WALL = reg("obsidian_wall", MapColor.COLOR_BLACK, SoundType.STONE, 8.0F, false);
@@ -58,6 +60,9 @@ public final class MultiblockCatalog {
                             .sound(SoundType.STONE)
                             .strength(3.5F, 6.0F)
                             .noOcclusion()
+                            .dynamicShape()
+                            .isSuffocating((state, level, pos) -> false)
+                            .isViewBlocking((state, level, pos) -> false)
             )
     );
 
@@ -72,11 +77,30 @@ public final class MultiblockCatalog {
         return Collections.unmodifiableList(ALL_ITEMS);
     }
 
+    private static DeferredHolder<Block, Block> regAssembly(String name, String patternId, MapColor color, SoundType sound, float strength) {
+        DeferredHolder<Block, Block> block = GrittyBlocks.BLOCKS.register(
+                name,
+                () -> new MultiblockAssemblyBlock(
+                        patternId,
+                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength).noOcclusion()
+                )
+        );
+        DeferredHolder<Item, Item> item = GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ALL_ITEMS.add(item);
+        return block;
+    }
+
     private static DeferredHolder<Block, Block> regController(String name, MapColor color, SoundType sound, float strength) {
         DeferredHolder<Block, Block> block = GrittyBlocks.BLOCKS.register(
                 name,
                 () -> new MultiblockControllerBlock(
-                        BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(strength)
+                        BlockBehaviour.Properties.of()
+                                .mapColor(color)
+                                .sound(sound)
+                                .strength(strength)
+                                .dynamicShape()
+                                .isSuffocating((state, level, pos) -> false)
+                                .isViewBlocking((state, level, pos) -> false)
                 )
         );
         DeferredHolder<Item, Item> item = GrittyItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
@@ -106,9 +130,6 @@ public final class MultiblockCatalog {
                             .strength(strength);
                     if (noOcclusion) {
                         props = props.noOcclusion();
-                    }
-                    if ("fire_ember".equals(name)) {
-                        props = props.lightLevel(state -> 12);
                     }
                     return new Block(props);
                 }

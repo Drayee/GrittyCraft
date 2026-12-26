@@ -1,0 +1,15 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "building",
+  "tier": 1,
+  "time": 40,
+  "hunger": 0,
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": { "item": "grittycraft:mud_brick" }
+  },
+  "result": { "id": "minecraft:mud_bricks", "count": 1 }
+}

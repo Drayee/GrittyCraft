@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "building",
+    "tier":  1,
+    "time":  40,
+    "hunger":  0.2,
+    "pattern":  [
+                    "PP",
+                    "PP"
+                ],
+    "key":  {
+                "P":  {
+                          "item":  "grittycraft:basalt_pebble"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:crushed_basalt",
+                   "count":  1
+               }
+}

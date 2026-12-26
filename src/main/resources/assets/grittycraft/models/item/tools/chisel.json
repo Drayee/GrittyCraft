@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "grittycraft:item/tools/handle_chisel",
-    "layer1": "grittycraft:item/tools/head_chisel"
-  }
-}

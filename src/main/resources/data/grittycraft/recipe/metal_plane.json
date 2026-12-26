@@ -1,0 +1,36 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  160,
+    "hunger":  1.2,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    " P ",
+                    "MFM",
+                    "MMM"
+                ],
+    "key":  {
+                "F":  {
+                          "item":  "minecraft:iron_ingot"
+                      },
+                "P":  {
+                          "item":  "grittycraft:iron_plate"
+                      },
+                "M":  {
+                          "tag":  "grittycraft:mortise_planks"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:metal_plane",
+                   "count":  1
+               }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_stump",
+  "textures": {
+    "top": "minecraft:block/oak_log_top",
+    "side": "minecraft:block/oak_log"
+  }
+}

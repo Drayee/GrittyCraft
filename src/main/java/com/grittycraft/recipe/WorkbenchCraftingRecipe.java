@@ -12,9 +12,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Shared contract of the GrittyCraft workbench recipes. Both {@link WorkbenchShapedRecipe}
- * (a {@code ShapedRecipe} subclass) and {@link WorkbenchShapelessRecipe}
- * (a {@code ShapelessRecipe} subclass) implement this interface.
+ * Shared contract of the GrittyCraft workbench recipes. Supports 0..4 required tools
+ * in the top-right tool slots (each loses 1 durability on craft, never consumed).
  */
 public interface WorkbenchCraftingRecipe extends CraftingRecipe {
     /** Crafting time in ticks. */
@@ -26,11 +25,23 @@ public interface WorkbenchCraftingRecipe extends CraftingRecipe {
     /** Required workbench tier (1 = mound, 2 = table, 3 = smith station, 4 = basic machine, 5 = alloy machine). */
     int tier();
 
-    /** Optional item tag id of the tool required in a tool slot (e.g. {@code grittycraft:tools/knife}). */
-    Optional<ResourceLocation> toolTagId();
+    /** Ordered list of required tool item-tag IDs (0..4 tools). */
+    List<ResourceLocation> toolTagIds();
+
+    /** First tool tag ID (backward-compatible helper). */
+    default Optional<ResourceLocation> toolTagId() {
+        List<ResourceLocation> list = toolTagIds();
+        return list.isEmpty() ? Optional.empty() : Optional.of(list.get(0));
+    }
 
     /** Extra auxiliary materials consumed from the material slots. */
     List<WorkbenchExtra> extras();
+
+    default List<TagKey<Item>> toolTags() {
+        return toolTagIds().stream()
+                .map(id -> TagKey.create(Registries.ITEM, id))
+                .toList();
+    }
 
     default Optional<TagKey<Item>> toolTag() {
         return toolTagId().map(id -> TagKey.create(Registries.ITEM, id));

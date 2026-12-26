@@ -30,15 +30,22 @@ public final class SieveLoot {
      * Safe on client and server (recipe managers exist on both sides).
      */
     public static List<SieveDrop> matchingDrops(Level level, BlockState state, ItemStack input) {
-        List<SieveDrop> drops = new ArrayList<>();
         if (!(state.getBlock() instanceof SieveBlock)) {
+            return List.of();
+        }
+        return matchingDrops(level, state.getValue(SieveBlock.MESH), input);
+    }
+
+    /**
+     * Finds all drop definitions matching the given mesh tier and input item (shared by
+     * {@link SieveBlock} and {@link com.grittycraft.processing.HandSieveItem}).
+     */
+    public static List<SieveDrop> matchingDrops(Level level, SieveBlock.MeshType meshType, ItemStack input) {
+        List<SieveDrop> drops = new ArrayList<>();
+        if (meshType == null || meshType.level() <= 0) {
             return drops;
         }
-        SieveBlock.MeshType meshType = state.getValue(SieveBlock.MESH);
         int meshLevel = meshType.level();
-        if (meshLevel <= 0) {
-            return drops;
-        }
         for (RecipeHolder<SieveRecipe> holder : level.getRecipeManager().getAllRecipesFor(GrittyRecipes.SIEVE_TYPE.get())) {
             SieveRecipe recipe = holder.value();
             if (recipe.ingredient().test(input) && meshLevel >= recipe.minMeshLevel()) {

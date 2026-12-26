@@ -1,0 +1,29 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 900,
+  "hunger": 0.5,
+  "pattern": [
+    "BBB",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:brick_binders"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:brick_furnace",
+    "count": 1
+  }
+}

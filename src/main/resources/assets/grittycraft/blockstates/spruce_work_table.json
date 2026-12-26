@@ -1,0 +1,317 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_top"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_leg",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_leg",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_leg",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_leg",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_apron",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_apron",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_apron",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_apron",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_shelf_ext",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_shelf_ext",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_shelf_ext",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_shelf_ext",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "south": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_backstop",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "west": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_backstop",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "north": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_backstop",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "east": "false"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_backstop",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "north": "false",
+        "drawer": "0"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_vise",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "east": "false",
+        "drawer": "0"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_vise",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "south": "false",
+        "drawer": "0"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_vise",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "west": "false",
+        "drawer": "0"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/spruce_work_table_vise",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "north": "false",
+        "drawer": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "east": "false",
+        "drawer": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "south": "false",
+        "drawer": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "west": "false",
+        "drawer": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "north": "false",
+        "drawer": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "east": "false",
+        "drawer": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "south": "false",
+        "drawer": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "west": "false",
+        "drawer": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/work_table_drawer_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "clutter": "1"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_1"
+      }
+    },
+    {
+      "when": {
+        "clutter": "2"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_2"
+      }
+    },
+    {
+      "when": {
+        "clutter": "3"
+      },
+      "apply": {
+        "model": "grittycraft:block/furniture/table_clutter_3"
+      }
+    }
+  ]
+}

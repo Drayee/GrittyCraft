@@ -1,0 +1,35 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 100,
+  "hunger": 0.8,
+  "tool": "grittycraft:tools/knife",
+  "pattern": [
+    "CF",
+    " S"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "tag": "grittycraft:flint_like"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:stone_adze",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "grittycraft:wet_red_brick" },
+  "result": { "id": "minecraft:brick" },
+  "experience": 0.2,
+  "cookingtime": 1200
+}

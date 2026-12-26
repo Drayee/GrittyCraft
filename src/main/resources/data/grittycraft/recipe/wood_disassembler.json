@@ -1,0 +1,39 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 1800,
+  "hunger": 10.0,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "PIP",
+    "ICI",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "grittycraft:mortise_planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "grittycraft:wood_disassembler",
+    "count": 1
+  }
+}

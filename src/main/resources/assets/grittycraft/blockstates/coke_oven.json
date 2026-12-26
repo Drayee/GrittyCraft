@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "grittycraft:block/coke_oven"
+    },
+    "lit=true": {
+      "model": "grittycraft:block/coke_oven_lit"
+    }
+  }
+}

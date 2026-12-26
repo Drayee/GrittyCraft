@@ -21,6 +21,7 @@ build
 eclipse
 run
 run-data
+run-standalone
 *.log
 .mcdata
 .gradle-home

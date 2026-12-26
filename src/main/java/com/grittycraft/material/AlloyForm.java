@@ -7,6 +7,7 @@ package com.grittycraft.material;
 public enum AlloyForm {
     INGOT("ingot"),
     PLATE("plate"),
+    NUGGET("nugget"),
     POWDER("powder");
 
     private final String key;

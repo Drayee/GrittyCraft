@@ -34,7 +34,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -55,6 +57,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private boolean active;
+    private boolean autoRepeat;
     private int progress;
     private int totalTime;
     private int syncedEnergy;
@@ -109,34 +112,68 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         super(type, pos, state);
     }
 
+    private record ResolvedRecipe(ItemStack result, int time, java.util.List<TagKey<Item>> toolTags,
+                                  double hunger, int tier, java.util.List<WorkbenchExtra> extras) {
+    }
+
+    private Optional<ResolvedRecipe> resolveRecipe(Level level, CraftingInput input) {
+        Optional<RecipeHolder<WorkbenchCraftingRecipe>> wbHolder =
+                level.getRecipeManager().getRecipeFor(GrittyRecipes.WORKBENCH_TYPE.get(), input, level);
+        if (wbHolder.isPresent()) {
+            WorkbenchCraftingRecipe r = wbHolder.get().value();
+            return Optional.of(new ResolvedRecipe(
+                    r.getResultItem(level.registryAccess()).copy(),
+                    Math.max(1, r.time()),
+                    r.toolTags(),
+                    r.hunger(),
+                    r.tier(),
+                    r.extras()
+            ));
+        }
+        // Fallback to non-vanilla mod Crafting recipes (e.g. dirt_workbench, grass_rope, vine_rope, glue).
+        Optional<RecipeHolder<CraftingRecipe>> craftHolder =
+                level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        if (craftHolder.isPresent() && !"minecraft".equals(craftHolder.get().id().getNamespace())) {
+            CraftingRecipe r = craftHolder.get().value();
+            return Optional.of(new ResolvedRecipe(
+                    r.getResultItem(level.registryAccess()).copy(),
+                    20,
+                    java.util.List.of(),
+                    0.0,
+                    1,
+                    java.util.List.of()
+            ));
+        }
+        return Optional.empty();
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, DirtWorkbenchBlockEntity workbench) {
-        if (level.isClientSide) {
+        if (level.isClientSide || !workbench.active || workbench.isRemoved()) {
             return;
         }
         WorkbenchConfig config = workbench.getConfig();
         CraftingInput input = workbench.craftingInput();
-        Optional<RecipeHolder<WorkbenchCraftingRecipe>> holder =
-                level.getRecipeManager().getRecipeFor(GrittyRecipes.WORKBENCH_TYPE.get(), input, level);
-        if (holder.isEmpty()) {
+        Optional<ResolvedRecipe> resolvedOpt = workbench.resolveRecipe(level, input);
+        if (resolvedOpt.isEmpty()) {
             workbench.stopCrafting();
             return;
         }
-        WorkbenchCraftingRecipe recipe = holder.get().value();
+        ResolvedRecipe recipe = resolvedOpt.get();
         if (recipe.tier() > workbench.workbenchTier()) {
             workbench.stopCrafting();
             return;
         }
         Player player = workbench.resolvePlayer(level);
-        if (player == null) {
+        if (player == null && recipe.hunger() > 0) {
+            // Owner is temporarily offline; pause instead of wiping crafting progress.
+            return;
+        }
+        if (recipe.hunger() > 0 && player != null && !player.isCreative() && player.getFoodData().getFoodLevel() < recipe.hunger()) {
             workbench.stopCrafting();
             return;
         }
-        if (recipe.hunger() > 0 && !player.isCreative() && player.getFoodData().getFoodLevel() < recipe.hunger()) {
-            workbench.stopCrafting();
-            return;
-        }
-        int toolSlot = workbench.findToolSlot(recipe, config);
-        if (recipe.toolTagId().isPresent() && toolSlot < 0) {
+        int[] toolSlots = workbench.findToolSlots(recipe, config);
+        if (toolSlots == null) {
             workbench.stopCrafting();
             return;
         }
@@ -144,20 +181,99 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
             workbench.stopCrafting();
             return;
         }
-        if (!workbench.active) {
-            workbench.active = true;
-            workbench.progress = 0;
-            workbench.totalTime = Math.max(1, recipe.time());
-            workbench.setChanged();
-        }
         workbench.progress++;
         if (workbench.progress >= workbench.totalTime) {
-            workbench.finishCraft(recipe, level, player, config, toolSlot);
+            workbench.finishCraft(recipe, level, player, config, toolSlots);
+            if (workbench.autoRepeat) {
+                // Immediately continue if the recipe can still run and output has room
+                Optional<ResolvedRecipe> nextOpt = workbench.resolveRecipe(level, workbench.craftingInput());
+                if (nextOpt.isPresent()) {
+                    ResolvedRecipe next = nextOpt.get();
+                    int[] nextTools = workbench.findToolSlots(next, config);
+                    boolean hasHunger = next.hunger() <= 0 || (player != null && (player.isCreative()
+                            || player.getFoodData().getFoodLevel() >= next.hunger()));
+                    boolean hasTools = nextTools != null;
+                    if (next.tier() <= workbench.workbenchTier()
+                            && hasHunger && hasTools
+                            && workbench.hasExtras(next, config)
+                            && workbench.canStoreResult(next, level, config)) {
+                        workbench.progress = 0;
+                        workbench.totalTime = next.time();
+                        workbench.setChanged();
+                        return;
+                    }
+                }
+            }
             workbench.active = false;
+            workbench.autoRepeat = false;
             workbench.progress = 0;
             workbench.totalTime = 0;
             workbench.setChanged();
         }
+    }
+
+    /**
+     * Triggered explicitly when the player clicks the output slot preview.
+     * Shift-click enables autoRepeat to keep crafting until materials run out or output is full.
+     */
+    public boolean requestCraft(Player player, boolean repeat) {
+        if (this.level == null || this.level.isClientSide || this.active || this.isRemoved() || player == null) {
+            return false;
+        }
+        WorkbenchConfig config = this.getConfig();
+        CraftingInput input = this.craftingInput();
+        Optional<ResolvedRecipe> resolvedOpt = this.resolveRecipe(this.level, input);
+        if (resolvedOpt.isEmpty()) {
+            return false;
+        }
+        ResolvedRecipe recipe = resolvedOpt.get();
+        if (recipe.tier() > this.workbenchTier()) {
+            return false;
+        }
+        if (recipe.hunger() > 0 && !player.isCreative() && player.getFoodData().getFoodLevel() < recipe.hunger()) {
+            return false;
+        }
+        int[] toolSlots = this.findToolSlots(recipe, config);
+        if (toolSlots == null) {
+            return false;
+        }
+        if (!this.hasExtras(recipe, config) || !this.canStoreResult(recipe, this.level, config)) {
+            return false;
+        }
+        this.owner = player.getUUID();
+        this.active = true;
+        this.autoRepeat = repeat;
+        this.progress = 0;
+        this.totalTime = recipe.time();
+        this.setChanged();
+        return true;
+    }
+
+    /**
+     * Returns the craftable result preview for the current grid/extras/tools without starting crafting.
+     */
+    public ItemStack getPreviewResult(Level level) {
+        if (level == null || this.active) {
+            return ItemStack.EMPTY;
+        }
+        WorkbenchConfig config = this.getConfig();
+        CraftingInput input = this.craftingInput();
+        Optional<ResolvedRecipe> resolvedOpt = this.resolveRecipe(level, input);
+        if (resolvedOpt.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ResolvedRecipe recipe = resolvedOpt.get();
+        if (recipe.tier() > this.workbenchTier()) {
+            return ItemStack.EMPTY;
+        }
+        int[] toolSlots = this.findToolSlots(recipe, config);
+        if (toolSlots == null) {
+            return ItemStack.EMPTY;
+        }
+        if (!this.hasExtras(recipe, config) || !this.canStoreResult(recipe, level, config)) {
+            return ItemStack.EMPTY;
+        }
+        return this.buildResult(recipe, level, config);
     }
 
     /** Records the player who last opened this workbench (used for the hunger cost). */
@@ -193,40 +309,15 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         return CraftingInput.of(size, size, grid);
     }
 
-    private int findToolSlot(WorkbenchCraftingRecipe recipe, WorkbenchConfig config) {
-        if (recipe.toolTagId().isEmpty()) {
-            return -2;
-        }
-        TagKey<Item> tag = recipe.toolTag().orElse(null);
-        if (tag == null) {
-            return -1;
-        }
-        for (int i = 0; i < config.toolSlots(); i++) {
-            ItemStack stack = this.items.get(TOOL_START + i);
-            if (!stack.isEmpty() && stack.is(tag)) {
-                return i;
-            }
-        }
-        return -1;
+    private int[] findToolSlots(ResolvedRecipe recipe, WorkbenchConfig config) {
+        return WorkbenchCraftingHelper.findToolSlots(this.items, TOOL_START, recipe.toolTags(), config);
     }
 
-    private boolean hasExtras(WorkbenchCraftingRecipe recipe, WorkbenchConfig config) {
-        for (WorkbenchExtra extra : recipe.extras()) {
-            int available = 0;
-            for (int i = 0; i < config.materialSlots(); i++) {
-                ItemStack stack = this.items.get(AUX_START + i);
-                if (!stack.isEmpty() && extra.ingredient().test(stack)) {
-                    available += stack.getCount();
-                }
-            }
-            if (available < extra.count()) {
-                return false;
-            }
-        }
-        return true;
+    private boolean hasExtras(ResolvedRecipe recipe, WorkbenchConfig config) {
+        return WorkbenchCraftingHelper.hasExtras(this.items, AUX_START, recipe.extras(), config);
     }
 
-    private boolean canStoreResult(WorkbenchCraftingRecipe recipe, Level level, WorkbenchConfig config) {
+    private boolean canStoreResult(ResolvedRecipe recipe, Level level, WorkbenchConfig config) {
         ItemStack result = buildResult(recipe, level, config);
         ItemStack out = this.items.get(OUTPUT_SLOT);
         if (out.isEmpty()) {
@@ -236,57 +327,10 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
                 && out.getCount() + result.getCount() <= out.getMaxStackSize();
     }
 
-    private void finishCraft(WorkbenchCraftingRecipe recipe, Level level, Player player, WorkbenchConfig config, int toolSlot) {
-        // 1. consume one item from each non-empty grid slot
-        int gridSlots = config.gridSlots();
-        for (int i = 0; i < gridSlots; i++) {
-            ItemStack stack = this.items.get(i);
-            if (!stack.isEmpty()) {
-                stack.shrink(1);
-                if (stack.isEmpty()) {
-                    this.items.set(i, ItemStack.EMPTY);
-                }
-            }
-        }
-        // 2. consume auxiliary extras from the material slots
-        for (WorkbenchExtra extra : recipe.extras()) {
-            int remaining = extra.count();
-            for (int i = 0; i < config.materialSlots() && remaining > 0; i++) {
-                ItemStack stack = this.items.get(AUX_START + i);
-                if (!stack.isEmpty() && extra.ingredient().test(stack)) {
-                    int take = Math.min(remaining, stack.getCount());
-                    stack.shrink(take);
-                    remaining -= take;
-                    if (stack.isEmpty()) {
-                        this.items.set(AUX_START + i, ItemStack.EMPTY);
-                    }
-                }
-            }
-        }
-        // 3. damage the tool by 1 durability
-        if (toolSlot >= 0) {
-            ItemStack tool = this.items.get(TOOL_START + toolSlot);
-            if (!tool.isEmpty() && tool.isDamageableItem()) {
-                tool.setDamageValue(tool.getDamageValue() + 1);
-                if (tool.getDamageValue() >= tool.getMaxDamage()) {
-                    this.items.set(TOOL_START + toolSlot, ItemStack.EMPTY);
-                }
-            }
-        }
-        // 4. deduct hunger from the crafter (whole points from foodLevel, fractional part via exhaustion)
-        if (recipe.hunger() > 0 && !player.isCreative()) {
-            FoodData food = player.getFoodData();
-            int whole = (int) Math.floor(recipe.hunger());
-            double frac = recipe.hunger() - whole;
-            if (whole > 0) {
-                food.setFoodLevel(Math.max(0, food.getFoodLevel() - whole));
-            }
-            if (frac > 0.0) {
-                // vanilla: 4.0 exhaustion consumes 1 hunger/saturation point
-                food.addExhaustion((float) (frac * 4.0));
-            }
-        }
-        // 5. store the result in the output slot (assembling modular tool parts from the grid)
+    private void finishCraft(ResolvedRecipe recipe, Level level, Player player, WorkbenchConfig config, int[] toolSlots) {
+        WorkbenchCraftingHelper.consumeGridAndExtras(this.items, AUX_START, recipe.extras(), config);
+        WorkbenchCraftingHelper.damageTools(this.items, TOOL_START, toolSlots);
+        WorkbenchCraftingHelper.deductHunger(player, recipe.hunger());
         ItemStack result = buildResult(recipe, level, config);
         ItemStack out = this.items.get(OUTPUT_SLOT);
         if (out.isEmpty()) {
@@ -296,48 +340,18 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         }
     }
 
-    /**
-     * Builds the recipe result. For modular tools the head/handle/binding materials are taken from
-     * the blade, the handle item (a vanilla stick counts as an oak wooden handle) and the rope in
-     * the crafting grid.
-     */
-    private ItemStack buildResult(WorkbenchCraftingRecipe recipe, Level level, WorkbenchConfig config) {
-        ItemStack result = recipe.getResultItem(level.registryAccess()).copy();
-        if (!(result.getItem() instanceof ModularToolItem)) {
-            return result;
-        }
-        ToolMaterial head = null;
-        ToolMaterial handle = null;
-        ToolMaterial binding = null;
-        int gridSlots = config.gridSlots();
-        for (int i = 0; i < gridSlots; i++) {
-            ItemStack stack = this.items.get(i);
-            if (stack.isEmpty()) {
-                continue;
-            }
-            if (Blades.isBlade(stack)) {
-                head = Blades.getMaterial(stack);
-            } else if (stack.is(Items.STICK)) {
-                handle = ToolMaterials.OAK;
-            } else if (Handles.isHandle(stack)) {
-                handle = Handles.getMaterial(stack);
-            }
-            if (stack.is(GrittyItems.GRASS_ROPE.get()) || stack.is(GrittyItems.VINE_ROPE.get())) {
-                binding = ToolMaterials.GRASS_ROPE;
-            }
-        }
-        ToolPartsComponent defaults = ToolPartsComponent.DEFAULT;
-        ToolPartsComponent parts = new ToolPartsComponent(
-                head != null ? head.id() : defaults.head(),
-                handle != null ? handle.id() : defaults.handle(),
-                binding != null ? binding.id() : defaults.binding()
-        );
-        return ModularToolItem.createWithParts(result.getItem(), parts);
+    private ItemStack buildResult(ResolvedRecipe recipe, Level level, WorkbenchConfig config) {
+        return WorkbenchCraftingHelper.buildResult(this.items, recipe.result(), config);
+    }
+
+    public void cancelCrafting() {
+        this.stopCrafting();
     }
 
     private void stopCrafting() {
-        if (this.active || this.progress != 0 || this.totalTime != 0) {
+        if (this.active || this.autoRepeat || this.progress != 0 || this.totalTime != 0) {
             this.active = false;
+            this.autoRepeat = false;
             this.progress = 0;
             this.totalTime = 0;
             this.setChanged();
@@ -376,6 +390,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
             }
         }
         this.active = false;
+        this.autoRepeat = false;
         this.progress = 0;
         this.totalTime = 0;
         this.setChanged();
@@ -386,6 +401,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putBoolean("Active", this.active);
+        tag.putBoolean("AutoRepeat", this.autoRepeat);
         tag.putInt("Progress", this.progress);
         tag.putInt("TotalTime", this.totalTime);
         if (this.owner != null) {
@@ -398,6 +414,7 @@ public class DirtWorkbenchBlockEntity extends BlockEntity implements Container, 
         super.loadAdditional(tag, registries);
         ContainerHelper.loadAllItems(tag, this.items, registries);
         this.active = tag.getBoolean("Active");
+        this.autoRepeat = tag.getBoolean("AutoRepeat");
         this.progress = tag.getInt("Progress");
         this.totalTime = tag.getInt("TotalTime");
         this.owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;

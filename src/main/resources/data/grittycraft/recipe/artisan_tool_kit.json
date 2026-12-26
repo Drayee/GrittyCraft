@@ -1,0 +1,42 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 900,
+  "hunger": 1.2,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "HFS",
+    "PMP",
+    "PPP"
+  ],
+  "key": {
+    "M": {
+      "item": "grittycraft:metal_chisel"
+    },
+    "S": {
+      "item": "grittycraft:hand_saw"
+    },
+    "P": {
+      "tag": "grittycraft:planed_planks"
+    },
+    "F": {
+      "item": "grittycraft:metal_file"
+    },
+    "H": {
+      "item": "grittycraft:small_hammer"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:artisan_tool_kit",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/stone_brick_furnace",
+  "textures": {
+    "front": "grittycraft:block/stone_brick_furnace_front_lit"
+  }
+}

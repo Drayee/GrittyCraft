@@ -1,5 +1,19 @@
 {
   "values": [
-    "minecraft:flint"
+    "minecraft:flint",
+    "minecraft:cobblestone",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "grittycraft:stone_chunk",
+    "grittycraft:sandstone_chunk",
+    "grittycraft:stone_pebble",
+    "grittycraft:granite_pebble",
+    "grittycraft:diorite_pebble",
+    "grittycraft:andesite_pebble",
+    "grittycraft:deepslate_pebble",
+    "grittycraft:basalt_pebble",
+    "grittycraft:blackstone_pebble",
+    "grittycraft:sandstone_pebble",
+    "grittycraft:red_sandstone_pebble"
   ]
 }

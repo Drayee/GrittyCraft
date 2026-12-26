@@ -1,0 +1,25 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 100,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/chisel",
+  "pattern": [
+    "PPP",
+    "PPP",
+    " S "
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:planed_bamboo_plank"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "minecraft:bamboo_sign",
+    "count": 3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 400,
+  "hunger": 0.8,
+  "tool": "grittycraft:tools/chisel",
+  "pattern": [
+    "R R",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "grittycraft:refractory_brick"
+    }
+  },
+  "result": {
+    "id": "grittycraft:foundry_faucet",
+    "count": 2
+  }
+}

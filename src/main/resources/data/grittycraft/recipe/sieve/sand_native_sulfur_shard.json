@@ -1,0 +1,16 @@
+{
+    "type":  "grittycraft:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:sand"
+                   },
+    "result":  {
+                   "id":  "grittycraft:native_sulfur_shard",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.02,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      },
+    "min_mesh_level":  2
+}

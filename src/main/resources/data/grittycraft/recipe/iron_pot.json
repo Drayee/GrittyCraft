@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 900,
+  "hunger": 1.2,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "P P",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:iron_plate"
+    }
+  },
+  "result": {
+    "id": "grittycraft:iron_pot",
+    "count": 1
+  }
+}

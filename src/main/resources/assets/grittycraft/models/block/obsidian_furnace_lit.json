@@ -1,0 +1,6 @@
+{
+  "parent": "grittycraft:block/obsidian_furnace",
+  "textures": {
+    "front": "grittycraft:block/obsidian_furnace_front_lit"
+  }
+}

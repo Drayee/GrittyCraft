@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "grittycraft:block/dark_oak_cabinet"
+    },
+    "facing=east": {
+      "model": "grittycraft:block/dark_oak_cabinet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "grittycraft:block/dark_oak_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "grittycraft:block/dark_oak_cabinet",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "parent":  "minecraft:block/cube",
+    "textures":  {
+                     "north":  "grittycraft:block/cooking/cooking_table_front",
+                     "south":  "grittycraft:block/cooking/cooking_table_side",
+                     "up":  "grittycraft:block/cooking/cooking_table_top",
+                     "west":  "grittycraft:block/cooking/cooking_table_side",
+                     "particle":  "grittycraft:block/cooking/cooking_table_side",
+                     "east":  "grittycraft:block/cooking/cooking_table_side",
+                     "down":  "grittycraft:block/cooking/cooking_table_bottom"
+                 }
+}

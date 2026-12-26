@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 600,
+  "hunger": 0.8,
+  "tool": "grittycraft:tools/chisel",
+  "pattern": [
+    "S S",
+    "S S",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:stone_crafting_materials"
+    }
+  },
+  "result": {
+    "id": "grittycraft:stone_pot",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  100,
+    "hunger":  0.6,
+    "tool":  "grittycraft:tools/chisel",
+    "pattern":  [
+                    "SSS",
+                    "AAA",
+                    "SSS"
+                ],
+    "key":  {
+                "A":  {
+                          "item":  "minecraft:sandstone"
+                      },
+                "S":  {
+                          "item":  "minecraft:smooth_stone_slab"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:whetstone",
+                   "count":  1
+               }
+}

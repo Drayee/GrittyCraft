@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=true": {
+      "model": "grittycraft:block/foundry/quench_trough"
+    },
+    "filled=false": {
+      "model": "grittycraft:block/foundry/quench_trough_empty"
+    }
+  }
+}

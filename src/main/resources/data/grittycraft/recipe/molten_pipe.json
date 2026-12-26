@@ -1,0 +1,33 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 2,
+  "time": 400,
+  "hunger": 1,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "CCC",
+    "R R",
+    "CCC"
+  ],
+  "key": {
+    "R": {
+      "item": "grittycraft:refractory_brick"
+    },
+    "C": {
+      "item": "grittycraft:copper_plate"
+    }
+  },
+  "extras": [
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "minecraft:iron_nugget"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:molten_pipe",
+    "count": 4
+  }
+}

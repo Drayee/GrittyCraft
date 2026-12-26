@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  80,
+    "hunger":  0.5,
+    "tool":  "grittycraft:tools/saw",
+    "pattern":  [
+                    "PP"
+                ],
+    "key":  {
+                "P":  {
+                          "tag":  "grittycraft:planed_planks"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:cutting_board",
+                   "count":  1
+               }
+}

@@ -63,7 +63,7 @@ public final class Handles {
                 return id;
             }
         }
-        return ToolMaterials.BRANCH_ID;
+        return ToolMaterials.SOFT_BRANCH_ID;
     }
 
     public static ToolMaterial getMaterial(ItemStack stack) {
@@ -105,7 +105,7 @@ public final class Handles {
     }
 
     public static Component getDisplayName(ItemStack stack) {
-        HandleType type = getType(stack).orElse(HandleType.BRANCH);
+        HandleType type = getType(stack).orElse(HandleType.SOFT);
         ToolMaterial material = getMaterial(stack);
         return Component.translatable(
                 "item.grittycraft.handle." + type.id(),

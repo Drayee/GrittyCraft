@@ -1,0 +1,17 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 80,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/knife",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:bone_chisel",
+    "count": 1
+  }
+}

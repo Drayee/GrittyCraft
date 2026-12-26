@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "grittycraft:oak_workbench",
+    "grittycraft:spruce_workbench",
+    "grittycraft:birch_workbench",
+    "grittycraft:jungle_workbench",
+    "grittycraft:acacia_workbench",
+    "grittycraft:dark_oak_workbench",
+    "grittycraft:mangrove_workbench",
+    "grittycraft:cherry_workbench",
+    "grittycraft:bamboo_workbench",
+    "grittycraft:crimson_workbench",
+    "grittycraft:warped_workbench"
+  ]
+}

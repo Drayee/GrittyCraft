@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 响应式桌子扩展 UI · 双向裁剪与按需滚动条预览</title>
+<style>
+  body { background:#14171d; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:1180px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  h2 { font-size:15px; margin:20px 0 10px; }
+  .woods { display:grid; grid-template-columns:repeat(10, 1fr); gap:8px; }
+  .wcard { background:#1c212b; border:1px solid #2e3645; border-radius:8px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; }
+  .wcard img { width:38px; height:38px; image-rendering:pixelated; border:1px solid #3a4252; border-radius:4px; }
+  code { font-size:10px; color:#c8b69c; background:#11151d; padding:1px 4px; border-radius:3px; }
+  .demo { background:#1c212b; border:1px solid #2e3645; border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .ctrls { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; align-items:center; }
+  .ctrls label { display:flex; align-items:center; gap:6px; background:#151922; border:1px solid #2a3140; padding:6px 10px; border-radius:6px; }
+  .viewport-sim { background:#0d1017; border:2px dashed #323c4e; border-radius:8px; margin:0 auto; position:relative; display:flex; justify-content:center; align-items:center; overflow:hidden; transition:width 0.15s, height 0.15s; }
+  .ui-assembly { position:relative; display:flex; align-items:flex-start; margin-top:46px; }
+  /* Left Responsive Table Storage Extension */
+  .ext-panel { background:#a8865e; border:3px solid #2a1c10; border-right:none; border-radius:6px 0 0 6px; box-shadow:inset 3px 3px 0 #e0c092, inset 0 -3px 0 #60442a; padding:8px 8px 8px 10px; display:flex; flex-direction:column; gap:4px; margin-top:8px; }
+  .ext-head { font-size:12px; font-weight:700; color:#382310; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #60442a; padding-bottom:3px; }
+  .ext-body { display:flex; gap:4px; }
+  .slot-clip { overflow:hidden; position:relative; }
+  .slot-grid { display:grid; gap:0; }
+  .slot { width:36px; height:36px; background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAOUlEQVR4nGO00pD4z0AhcLHSYWCBMSgBURE+DEwMVAJMowYRBKNhRBiMhhFhMPjCiAVUFoHKE0oBAGE/BZtK43REAAAAAElFTkSuQmCC") 0 0 / 100% 100% no-repeat; image-rendering:pixelated; display:flex; align-items:center; justify-content:center; font-size:10px; color:#f2dec2; }
+  /* Vertical & Horizontal Custom Minecraft Scrollbars (ONLY shown when overflow!) */
+  .v-track { width:16px; background:#4a3624; border:2px solid #3a2818; border-right-color:#d8ba90; border-bottom-color:#d8ba90; position:relative; cursor:pointer; }
+  .v-thumb { position:absolute; left:1px; right:1px; background:#b28e62; border:2px solid #2a1c10; box-shadow:inset 2px 2px 0 #e8ca9c, inset -2px -2px 0 #60442a; cursor:grab; }
+  .v-thumb:hover { background:#d6ae66; }
+  .h-track { height:16px; background:#4a3624; border:2px solid #3a2818; border-right-color:#d8ba90; border-bottom-color:#d8ba90; position:relative; cursor:pointer; }
+  .h-thumb { position:absolute; top:1px; bottom:1px; background:#b28e62; border:2px solid #2a1c10; box-shadow:inset 2px 2px 0 #e8ca9c, inset -2px -2px 0 #60442a; cursor:grab; }
+  .h-thumb:hover { background:#d6ae66; }
+  /* Main Center UI + Top Station Tabs with Scissor Clip */
+  .main-wrap { position:relative; width:352px; height:332px; }
+  .main-bg { width:352px; height:332px; image-rendering:pixelated; display:block; }
+  .main-lbl { position:absolute; left:16px; top:11px; font-size:14px; font-weight:700; color:#3a2410; }
+  .tabs-outer { position:absolute; left:10px; top:-58px; width:332px; display:flex; flex-direction:column; gap:3px; }
+  .tabs-clip { width:332px; height:60px; overflow:hidden; position:relative; }
+  .tabs-strip { display:flex; gap:4px; align-items:flex-end; height:60px; position:absolute; left:0; bottom:0; transition:left 0.1s; }
+  .tab { flex:0 0 56px; height:50px; background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAaCAYAAACkVDyJAAAB90lEQVR4nO1WS07DMBCdOHHTVlXFihXiAD0HB+AIrDkDS87AmiNwAM7RBRs2HIBFVZomdtCbeFw7HxpVKqs+KUoynjev9vM4TchhdXNV0xmx/vpOcE9E7Onx/px69PzyxqLZf4gBt9dL3OrMT/njk3Sm+LmsLF9AGMNzGMfzfJr15patmMAL5rmmXDevMxcrysrHAGtrsnVTyNiaFvO0yZ8mUe5sgB8J6jSlyhgulKqE79YYKoj4HVCJ4oufU/LiZNUofiQIMhdTTREkWdP8kDAHQLEQhgznH+NHgtuffeSNeLDdVT4uaOeE43qA3xFcLmbeI62JstYvayO3NZXG8AyUW7Ix/MOSumUSj8QPgfgid+YYQ+S8894m/fyu4IA/oeGhGGZWQgDjVo3idzzs6yMA8bAHw7EN78NDDjDkbyS4mE+9F/CHicZEfaRcX2H5JVf6LfQyH+BHggAKISlcCikmMdkY2PICyT3GjwSRiCQMoqA0bj6ZNMVcDD0XQnyVXtQD/I5gUZTR+SfrXuz33pPQxxChd0P8Pz0MgWXCWdkXRzHMQE6pMfyoLeBLWVak0vRwVLUObYnBAuRJ7Bi/IyiDWme+gGwAAW8aNxt4hRlaV3gMPxLcbHenfQ9b3gGX7yHj8j1s49TvIWc+3K3O+idY8Pq+Tn4Bp38NBc76c7cAAAAASUVORK5CYII=") 0 0 / 100% 100% no-repeat; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#3b2614; image-rendering:pixelated; }
+  .tab:hover { background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAaCAYAAACkVDyJAAACAElEQVR4nO1WMVLDMBA8yXKMgWGoqKgoU/AK3kBNTc0zqKmpeQM1Q0ObF/AACgg4lmVmTz5FiuM4w0yosjOM5PPtLdL6pCjqMD0/bWmHmL1/KIxKxJ4e7napR9e39yxq/kMMuLw4w9AafiKil9c3yjPN87pxZK3juTE+hmfM4zjmZWE4H9jEFwTBYmKoyHOel12squsQA1zbkmt9oaZxdHzo6aVSSW45wE8Ec2PIuoYLZZnm0TWOKqr5GdBK8x/PjQ7iRHorfiIIMhfL/DOSQEChOAdAsRgNeZExfiI4/14EH2IPvivb82I1J36fD/B7gidHZfAIu250968OoGhbqq3lFWjF3bUV3yy3y/e9eCR+CMQXGZmD0fjc4K1az18juN6f2PBYDCuryXar01vxex6u6yNOMjp4A/h33vOvbpQcYMhfnsvk+PAgeAF/mGht0ke66ytsv+RKv8VeFgP8RBBAISTFWyHFJCYfhouOeskd4yeCSEQSXqKgNG5RTLpiPoaeiyG+Si/mA/yeYLWwyfknflTVIngSn6VJkei8HeJv9DAGtqkciKMYViCn1Db8pC3gS72wpDO9PKpWDm2JwQLkSWyM3xOUl/nEhALyAQj8R+NXA6+wQpfJ6sb5ieDn/OdP96HkA/v7MNnS/X24ir/eh5x5czXd6Y9gwePzTP0C008Raq1uidsAAAAASUVORK5CYII="); }
+  .tab.active { height:58px; background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAeCAYAAAA/xX6fAAAB9klEQVR4nO1VQU7DMBDcODFpUYV4AA9APABx4DU8hYdw4g0c4dIDL+DIiTPiAC1pHBfN2uvaSdNGSLllpMjOemcn9sR2Rh5XF+dbGhFvH18Z2kzEXh9ux9Sjm7slixYQe3q8p89R5YiuL9/RbAsJvDwvSReK+7WxZBrL/SJ3MbyjH8fRn5cF5wOH+IIgWJYFldq9zn2sqk2IAdYS2a0r1FhLi9znz9LceQ8/EdR5wV+FQrlS3NrGUkWG3wGVKX64n6sgTlYN4ieCIHMxP4YkEFAozgFQLEZDTuQYPxFcrTfBh9iDdWU6XrRz4nHdw+8Ini1mwSOtu2a3UVqiujE8A1mxIfzdkvqPFY/ED4H4Ii1zMIvc5QZvs/38rmCPP7HhsRhmVpNxs7NqEL/j4b59xEm5Ct4Absx5/uNbyQH6/OW+dBans+AF/GFik+4j5fcVJhF/OPZb7GXZw08EARRCUrwUUkxi8mPYZseT3GP8RBCJSMIgCsrGLU9OXDEfw56LIb7KXtQ9/I5gVZnk/BM/qs0meBKfpUmR6Lzt4x/0MAaWCWflvjiKYQZySg3hJ9sCvtS14XMyHFWtQ1tisAB5EjvG7wjKoNZFKCA/gIB/Gj8beIUZWuVnN4CfCH6vfv91H0o+MN2HyZJO92Eb030omO5DGvs+/ANaq2ghRyGPaQAAAABJRU5ErkJggg=="); color:#2b1808; }
+  .badge { font-size:11px; color:#8ecae6; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 响应式桌子联动 UI（上下 + 左右按需滚动条 + 中心区裁剪）</h1>
+<div class="woods"><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABYUlEQVR4nHVTwUrDQBCd0BVMohKiYoMgUk9CTh48+A9C7x48+kN+jD9TEaFEsYagaSOUUnmzeWVY61x2d2Z2dt6bt9HT4/26Wy4k3kkkiQcS2qJb/et/fnkVhwMuo0i3FKmmM4mzPcnSXfUzGXHmwqqm1jzH1xkoTo82BZFkDUWZX2S576CazuSt9tWHuS+C83s91/1JnuqKM/bWj70bnZ9JeTmQSfUhF8WxBsv+ResLoTTzH7m5yj0EEd/S59e3BtAq1q5pZdK3TvyEGmcepkNiI/6SBlODt2m1MM2+TosexuXaYgUPlgMa42FOBB1wzhbj4cH+n9mHOsCUHA7AvsHWr+TDjtDyo5CaVpx/PdmKjxfDIjBwU4UcDLfowMaoFxtzd7fXOm9UJBejbqUrMFodxL0u7P9wwMo2SYxtncXpI9H4N1qAuKkFJCOBQoJSlbDehzxryoHVe8iH5cT+BdovBEH/QnD9e9sAAAAASUVORK5CYII="><span>橡木</span><code>oak_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABYElEQVR4nHVT20oDMRCdQpot28VCBfGCiE8+iE++9T/8AH/FX/QD+iRdhKop3dJkCytn4mmyS52XZGbOTHJOJqO310W390EmhRVrOhlaOIz+jS8/t2LgoBhN9l5k5YLMCpFyYjVOMPLEwr7cVnGGpzNxNUsNAcoNTYmfz6p4g5UL4v2PAoqi1BV+u2t1Py7HusLHPo9jb+4vKrFmKvW6kcvz6d9Zce3H+lR2+yDz2ypSEIlX2jRBE7gqVudFZN2oT/6kSpoGQBYxSb7OB21My0+nmY/a9bhCB+93R67v3/38EGOeHm6O75w4WjmbpoJTFg6VvpKBs2naHrcYi9RySrk+MGhk4un2JD8WDpvAVBu3ldHL4q4jxzQHSYM8hzhn4iji8+O1vjc6Ji2i8uCYz0G9FvXz/2HAn9dEguPLGJszRqHxb7QBeVMggAHgIGFSOQPE5aYa5PM+1CPXJP8LtF9ukv3+VurSywAAAABJRU5ErkJggg=="><span>云杉</span><code>spruce_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABfUlEQVR4nHVTwUrDQBCdwFjN9rCFCq2ngnoRPAu9+XP+l576A8WeIsRAGjCB7CGbqoHIzGa2G0vnsjuTycy8N2+j3dtLb2wDWk0B1BWcmD2cje8+DCDd6WcqAraBvOhAxT3M9IUrOiTz9yGXLN3XoGIAlO4+eel8ilNSaFRU8lc3MzdBXnSQNJ+cEE81n+R/tz98v4wnfJJflZNRnO74cKsB1ALSpIDV3WLo5U4XW45wC5Ta/PIUyCMBsGPKij/QqHTaNuIi5At+gaoVcDGkxNrUAWmuA/m27biwWNhdDPOs5AvhA6iYh7YxHuum/BpxIVxJDq6f7o979hjnoK/np7sf6UDzlpBHK6sAmzuFj3CFIT9co40Aqbs+g09+/F+EjLjhCTavW4/R6SAacZBnx28UF00Id7h+fnT7JrY9F05Q1CHUQZr0zg/eBxJWP6Y9ePlKzBeXmBA9QGYSQy2woGzjhcRKHTiSvNDwfbv3O86zo87lXdCDEU5E/6H9AUs9CR2qzN4fAAAAAElFTkSuQmCC"><span>白桦</span><code>birch_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABWUlEQVR4nH1TS0oDQRCthsYeDA7ZJKIwmIEssvMCrsUDCF7AhVfwBLmLJ/AUXiCLRAYUEwKTEWXazcir4Q1Fg75NTVe9rs/rGve8vO+appY8H0sIQVLEGP/0r6uNeBxwGUmA/aGWLBzJKDtWP8mM0/e+fVOeZ3UGbEKQLJCU/LPped/B/lDLy6pSwsX0RC3OddPq9zjP1OKMb+vHty+LmSzmQTbVWmZFqcHFvK9ofekoX+23duGeHm87to8gAmgVto0/gx52fgJ8DyIvWQLOSIAq9gKrE+7h+rKzs0KH1+3nMCvBeMpx2AO+s51xMjmV/wAuXsnjsNt9DO3TwmdbpS60AEb0qG4XyV7ixTQJAG3QgbMacA9SDRiDH7Axf3dzpe+NjNSiLKJaVLB7kIV+L+z/4TEr26QwtnUmp88KrQk4NwUCmQsFkbCpAH2pRqqB3fdUD6uJ/ReIX0I8+/nJ+TtsAAAAAElFTkSuQmCC"><span>丛林木</span><code>jungle_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABaElEQVR4nH1T7UrDQBDchssHxaOCSEH8oz98AP8Ivo5v6QP4EAoKIiXVSg0nJZeWVmaTSTdFXQiX3Zvs3cxORvd3N7vQrMVnqRTjQg6jXtV/1l8+v8UhwcdogmcRouRZKj5PtE4w9ohFzDqc4+ncEL9vCJANNCX+zOftDRYhyuumVsDYjXRFHtdbfc/TRFfkyzQZ1PHuLk6OlOPzvJLL6WRw4mHNUglxq7dwLCD5+Aq6oVeNW4nNWpsgJ39S9ZloMwdgiNGI1omVJxKbtjHDns5wZdXyBz+RWnVYbXY91+VbNdCCWhHjrs8n/Zwtx9Nj/68XUMOUHBJw33NrV+rRjxA+MfroZKBB0XX+jR+1GPig24c2syDiHh7nPUf6wGpQmj3U6Qlq526vpsoHYbVAgKP1AWhBG6uJQ5HcKYy9OnzAURLD/0YbkDe9ALACOiPBqdToUB9t8PS+6mdcVnufUw/8MNSE/rfxA6/pFSswoUJEAAAAAElFTkSuQmCC"><span>金合欢</span><code>acacia_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABRklEQVR4nHVTy27CQAx0ilkagoh6QEI99FipPfZH+v/fwAEFKaRsXtU4Geqsylw2tidee+zNvr+OY+xHCatMNDxJii4OD/2ny00UBn5Gktj0UtVRdJ1JEdbmJxlxcoFzM/GUtzNQFuGeECQPJCX/JQ9TBVUd5Rp7I2zDyk7Yt26w741O5cO+aLfw41sP+431eKp+5FA+L25Mfb6VOrZWhZojDmZcm94CKBVn146WBDb7Z6shD5ZMQazn/iw4k2FXbbTEhL+dyD5ed6PvFTp4DQjGU46+H3f3ObPHshDZ5pOgjwCujVKgetP/9Taf1MOP0OtjSdpR1G5P1E1nnyYBoM1Z4lKD//bAx7gvPqafb3sblc3UaQGgR78H3Av/PhS9skwK40tncvooNN6NJWDf3AWQQeAiYVMB+sDzMA38vqd6eE24/x6/YY0DWQa0HUEAAAAASUVORK5CYII="><span>深色橡木</span><code>dark_oak_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABdUlEQVR4nHVTXUvDQBAcw9l81IKFUnwoPvjgoyD4C/xj/kTBv2CRklRrxbaXU6LMbra5RNyHXG53bpOZnTt5uL/78Qcgy4Gz8QjD+NyFf/PvqxqOGx5mE38I8NsaozRHkjWSNzDrhmXsN4ngnH3dCkCKLG/kAEFxsKnhi2mjf+C3NV6rvQDGo0JW7mv/pe2yU1m553uc57s7v0ixGE9QLr8xXwgjABN59nN9Ko1PUFw2SgEIKKbAeh2kwF/lGuoDyqXqYfyPVFuajsC9V34iJhQsh2rlahF/3cKtqlWPK3XYhU6Dtw/06kOMu7qeH+dsHDOkmM3+zr7vg1Sm5Lghd+Nmq+kRjzDWB1CNnH69r+5w9sMmDNFmk8M9PS6PHM0HsQZxjXmG1KpWxJvbhcybHTstUlnJMfYBR8p9fD8cuSaZCRNa+ypXPaTNlUInNO+NNDDe5gWCCTAj0anmAebMJ6aFe3kuO79Xnc9ND14Y00T832IsfgFHpvy2sF4GUwAAAABJRU5ErkJggg=="><span>红树林木</span><code>mangrove_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABT0lEQVR4nHVTTU/DMAx1pHSpNgQDDpv2//9Fb0hcgBOcEbd2O+wDtE5tQQp6Tpy6LfiSDzuO3/OzqR4KT01LlDuifE4Tay7/3ndlSZYPeIwkTUvdYU/Z4oqMQ0LXJ4FfYonIf35xnO1/D47Z3X1KiCBtnDTGm5vrUEF32NNPfeEAuwil4nza7ni/XK94xRl7fY+9YQ7yOfndlsxqPfhxcqeg+LblKqxc4ECnY3A4x+t3faYMSVC64I9QTYRpEUjxEWPTeOtzSJwq6H8Xs9Xr2wAreNAc0PvHwD+OMcLBpF3L22nvRzpAl2yg+Nj3XNbIh26h5gcGjmz/+xRf4mKUREjPAKcsioTxLx1on+hF+0z19Oi532BbcxHlqnWQdKHmwwJrKjMSo0tPyZOUI9ERMpOotcDBmIMopNlmkziSOG22fH4Z6H3MBwZGONGzIPYLjt3v8LNBLOcAAAAASUVORK5CYII="><span>樱花木</span><code>cherry_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABU0lEQVR4nHVTu07DQBDciMV5iSBECooIEB1IqehoUvIHfE7+kDZFikiWEEphFJHICRxGQbPnMcsB05xvd25vZ27dmt497ItQyjDrS0dVUrxV1b/xx5dcLIPDKCJBJN8UctLty0C7FifZ8jUXWGwjT3k7E3L0XRAkDxQl/6o3jB3km0Lm4dkI7SyzFfuPz8q+Dw9i+9jj28fxrbenF6Zxtl7KzeDsx41pzEtZVzvrQq0liS09bV8tgVaxrnalzGRpe+qnVMpUEHmo8aHWu5LSChP+dqI1OR/vvVb48B5Co5VgPuXoZHTdvLPXOOod/3r7dA7wSooNtHttjPlW6QtXAB4pboeJf+njwbQIAG8WqQfteg5SD5hDHPA5vb8c23ujovcCgEY/B5wL/38otLJNGuNbZ3HGGqNjM9FEPwsgg8BBwqQCjKUemQd+3lM/vCf+XyC+AFXc/NATnAMNAAAAAElFTkSuQmCC"><span>绯红木</span><code>crimson_*</code></div><div class="wcard"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbklEQVR4nHVTPUsDQRCdhUWCp4TzI6An2pwQQdAUQtTOVmwszE+w9Tfob7OOgp2pBA2Y3AXRVbFZeZObZfaM08zu7O7MvDdvzeHNtZ8Uz5QuZ2SSeaqbd5//xl8e7shig8dIQgXR13BEzYann7TFcbnM59VdmBv0qdkgMu2rSy9BmHQDPzd5jaoiqU6CDsxW79z7cckBs7I0rTgu6d05Xi8mCXvssdZxrO367j5j/Li/pYW9o6jiNHYc4RYo6C7LT2II0jZahX/7NoEP3bqGa3HRVY8Yu8Y7HFGSdyhRD6Q6e8BOuwdeYwUPmgMxOa/fse3TszDngHFtlTY2t//Mvq4DjNJiUz49BnziEdNjFF7Ew8CRRfWUspn49Ox1Ehi4oUE/5mCWDvSZ6EWf2Z2LHs8bGTUXMGDUOhBd6P9hgZXSFo9KiAntVo+43SoWiC6qDgR30ELeCYICSVCqaEDuCT88UnCg9V7nQ3Oi/4LYL08W+Af/sba5AAAAAElFTkSuQmCC"><span>诡异木</span><code>warped_*</code></div></div>
+
+<h2>实时响应式测试：调节内容数量与模拟窗口尺寸，超出中心区自动裁剪并出现滚动条，未超出则完全隐藏滚动条</h2>
+<div class="demo">
+  <div class="ctrls">
+    <label>连接桌子格数：<input id="slots" type="range" min="9" max="108" step="9" value="54"><span id="sLbl">54格</span></label>
+    <label>桌面工作方块数：<input id="stCnt" type="range" min="2" max="10" value="8"><span id="stLbl">8个</span></label>
+    <label>模拟窗口宽度：<input id="winW" type="range" min="480" max="820" step="20" value="680"><span id="wLbl">680px</span></label>
+    <label>模拟窗口高度：<input id="winH" type="range" min="360" max="520" step="20" value="440"><span id="hLbl">440px</span></label>
+    <span class="badge" id="statusBadge"></span>
+  </div>
+  <div class="viewport-sim" id="vp">
+    <div class="ui-assembly">
+      <div class="ext-panel" id="extPanel">
+        <div class="ext-head"><span>桌面储物</span><span id="capTxt"></span></div>
+        <div class="ext-body">
+          <div class="slot-clip" id="slotClip"><div class="slot-grid" id="slotGrid"></div></div>
+          <div class="v-track" id="vTrack" style="display:none;"><div class="v-thumb" id="vThumb"></div></div>
+        </div>
+        <div class="h-track" id="extHTrack" style="display:none;"><div class="h-thumb" id="extHThumb"></div></div>
+      </div>
+      <div class="main-wrap">
+        <div class="tabs-outer">
+          <div class="h-track" id="tabHTrack" style="display:none;"><div class="h-thumb" id="tabHThumb"></div></div>
+          <div class="tabs-clip" id="tabsClip"><div class="tabs-strip" id="tabsStrip"></div></div>
+        </div>
+        <img class="main-bg" src="data:image/png;base64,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" alt="Main UI">
+        <div class="main-lbl" id="mainLbl">橡木工作台</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_STATIONS = ["工作台","成胶器","研钵","石磨","烹饪台","木柜","砂轮","锻造台","筛子","坩埚"];
+let activeTab = 0, vScroll = 0, extHScroll = 0, tabHScroll = 0;
+
+function update() {
+  const totalSlots = +document.getElementById('slots').value;
+  const stCnt = +document.getElementById('stCnt').value;
+  const winW = +document.getElementById('winW').value;
+  const winH = +document.getElementById('winH').value;
+  document.getElementById('sLbl').textContent = totalSlots + '格';
+  document.getElementById('stLbl').textContent = stCnt + '个';
+  document.getElementById('wLbl').textContent = winW + 'px';
+  document.getElementById('hLbl').textContent = winH + 'px';
+  document.getElementById('capTxt').textContent = totalSlots + '格';
+
+  const vp = document.getElementById('vp');
+  vp.style.width = winW + 'px'; vp.style.height = winH + 'px';
+
+  // 1. Left Extension responsive columns & rows
+  const availLeftW = Math.max(84, Math.floor((winW - 352) / 2) + 80);
+  const totalCols = 4;
+  const visCols = Math.max(2, Math.min(totalCols, Math.floor((availLeftW - 34) / 36)));
+  const totalRows = Math.ceil(totalSlots / totalCols);
+  const maxVisRows = Math.max(3, Math.min(7, Math.floor((winH - 130) / 36)));
+  const visRows = Math.min(totalRows, maxVisRows);
+
+  const needV = totalRows > visRows;
+  const needExtH = totalCols > visCols;
+
+  const clip = document.getElementById('slotClip');
+  clip.style.width = (visCols * 36) + 'px';
+  clip.style.height = (visRows * 36) + 'px';
+
+  const grid = document.getElementById('slotGrid');
+  grid.style.gridTemplateColumns = `repeat(${totalCols}, 36px)`;
+  grid.innerHTML = '';
+  for (let i = 0; i < totalSlots; i++) {
+    const d = document.createElement('div');
+    d.className = 'slot';
+    d.textContent = i + 1;
+    grid.appendChild(d);
+  }
+  vScroll = Math.min(vScroll, Math.max(0, totalRows - visRows));
+  extHScroll = Math.min(extHScroll, Math.max(0, totalCols - visCols));
+  grid.style.transform = `translate(${-extHScroll * 36}px, ${-vScroll * 36}px)`;
+
+  // Vertical scrollbar visibility & thumb size
+  const vTrack = document.getElementById('vTrack');
+  vTrack.style.display = needV ? 'block' : 'none';
+  if (needV) {
+    vTrack.style.height = (visRows * 36 - 4) + 'px';
+    const thH = Math.max(24, Math.round((visRows / totalRows) * (visRows * 36 - 8)));
+    const maxTop = (visRows * 36 - 8) - thH;
+    const th = document.getElementById('vThumb');
+    th.style.height = thH + 'px';
+    th.style.top = (1 + (totalRows > visRows ? (vScroll / (totalRows - visRows)) * maxTop : 0)) + 'px';
+  }
+
+  // Extension Horizontal scrollbar visibility & thumb size
+  const ehTrack = document.getElementById('extHTrack');
+  ehTrack.style.display = needExtH ? 'block' : 'none';
+  if (needExtH) {
+    ehTrack.style.width = (visCols * 36 - 4) + 'px';
+    const thW = Math.max(24, Math.round((visCols / totalCols) * (visCols * 36 - 8)));
+    const maxL = (visCols * 36 - 8) - thW;
+    const th = document.getElementById('extHThumb');
+    th.style.width = thW + 'px';
+    th.style.left = (1 + (extHScroll / (totalCols - visCols)) * maxL) + 'px';
+  }
+
+  // 2. Top Station Tabs horizontal scissor-clip & conditional scrollbar
+  const strip = document.getElementById('tabsStrip');
+  strip.innerHTML = '';
+  const totalTabW = stCnt * 60 - 4;
+  const clipW = 332;
+  const needTabH = totalTabW > clipW;
+  const maxTabScroll = Math.max(0, totalTabW - clipW);
+  tabHScroll = Math.min(tabHScroll, maxTabScroll);
+  if (activeTab >= stCnt) activeTab = 0;
+
+  for (let i = 0; i < stCnt; i++) {
+    const d = document.createElement('div');
+    d.className = 'tab' + (i === activeTab ? ' active' : '');
+    d.textContent = ALL_STATIONS[i];
+    d.onclick = () => { activeTab = i; document.getElementById('mainLbl').textContent = ALL_STATIONS[i]; update(); };
+    strip.appendChild(d);
+  }
+  strip.style.left = (-tabHScroll) + 'px';
+
+  const thTrack = document.getElementById('tabHTrack');
+  thTrack.style.display = needTabH ? 'block' : 'none';
+  if (needTabH) {
+    const thW = Math.max(36, Math.round((clipW / totalTabW) * (clipW - 6)));
+    const maxL = (clipW - 6) - thW;
+    const th = document.getElementById('tabHThumb');
+    th.style.width = thW + 'px';
+    th.style.left = (1 + (maxTabScroll > 0 ? (tabHScroll / maxTabScroll) * maxL : 0)) + 'px';
+  }
+
+  document.getElementById('statusBadge').textContent =
+    `左栏上下滚动:${needV?'显示':'隐藏'} | 左栏左右滚动:${needExtH?'显示':'隐藏'} | 顶栏左右滚动:${needTabH?'显示':'隐藏'}`;
+}
+
+// Interactive wheel & click scrolling
+document.getElementById('slotClip').addEventListener('wheel', e => {
+  e.preventDefault();
+  vScroll = Math.max(0, vScroll + (e.deltaY > 0 ? 1 : -1));
+  update();
+});
+document.getElementById('vTrack').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const ratio = (e.clientY - r.top) / r.height;
+  const totalRows = Math.ceil(+document.getElementById('slots').value / 4);
+  vScroll = Math.round(ratio * totalRows);
+  update();
+});
+document.getElementById('extHTrack').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  extHScroll = (e.clientX - r.left) > r.width / 2 ? 2 : 0;
+  update();
+});
+document.getElementById('tabHTrack').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const stCnt = +document.getElementById('stCnt').value;
+  const maxS = Math.max(0, stCnt * 60 - 4 - 332);
+  tabHScroll = Math.round(((e.clientX - r.left) / r.width) * maxS);
+  update();
+});
+document.getElementById('tabsClip').addEventListener('wheel', e => {
+  e.preventDefault();
+  tabHScroll = Math.max(0, tabHScroll + (e.deltaY > 0 ? 45 : -45));
+  update();
+});
+
+['slots','stCnt','winW','winH'].forEach(id => document.getElementById(id).oninput = update);
+update();
+</script>
+</body>
+</html>

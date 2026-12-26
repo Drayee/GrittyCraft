@@ -1,0 +1,16 @@
+{
+    "type":  "grittycraft:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:gravel"
+                   },
+    "result":  {
+                   "id":  "grittycraft:bituminous_coal_shard",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.04,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      },
+    "min_mesh_level":  1
+}

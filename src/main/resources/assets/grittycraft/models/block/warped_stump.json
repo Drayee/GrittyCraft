@@ -1,0 +1,7 @@
+{
+  "parent": "grittycraft:block/template_stump",
+  "textures": {
+    "top": "minecraft:block/warped_stem_top",
+    "side": "minecraft:block/warped_stem"
+  }
+}

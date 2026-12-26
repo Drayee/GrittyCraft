@@ -1,0 +1,30 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  200,
+    "hunger":  1.5,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "I I",
+                    " I ",
+                    " I "
+                ],
+    "key":  {
+                "I":  {
+                          "item":  "grittycraft:carbon_steel_ingot"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "item":  "minecraft:iron_nugget"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:adjustable_wrench",
+                   "count":  1
+               }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 1200,
+  "hunger": 8.0,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "S S"
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:mortise_spruce_plank"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "grittycraft:spruce_work_table",
+    "count": 1
+  }
+}

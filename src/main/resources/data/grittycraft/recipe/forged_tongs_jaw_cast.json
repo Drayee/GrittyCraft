@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  2,
+    "time":  100,
+    "hunger":  0.6,
+    "tool":  "grittycraft:tools/chisel",
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:brass_blank_cast"
+                        },
+                        {
+                            "item":  "grittycraft:forged_tongs"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:forged_tongs_jaw_cast",
+                   "count":  1
+               }
+}

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "grittycraft:flint_knife"
+    "grittycraft:flint_knife",
+    "grittycraft:flint_dagger",
+    "grittycraft:modular_dagger"
   ]
 }

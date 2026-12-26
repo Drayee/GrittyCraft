@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 跨模组配方适配工具预览</title>
+<style>
+  body { background:#15181e; color:#e6e8ec; font-family:system-ui,-apple-system,sans-serif; padding:24px; max-width:960px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .hint { font-size:12px; color:#9aa3b2; margin-bottom:18px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  .card { background:#1f242d; border:1px solid #323946; border-radius:10px; padding:14px; display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .slot { width:80px; height:80px; background:#8B8B8B; border:2px solid #373737; border-right-color:#FFF; border-bottom-color:#FFF; display:flex; align-items:center; justify-content:center; }
+  .slot img { width:64px; height:64px; image-rendering:pixelated; }
+  .name { font-size:14px; font-weight:700; }
+  .id { font-size:11px; color:#8f98a8; font-family:Consolas,monospace; }
+  .sub { font-size:11px; color:#b4bece; text-align:center; line-height:1.45; }
+  .layers { display:flex; gap:10px; margin-top:4px; }
+  .mini { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; color:#8f98a8; }
+  .mini img { width:36px; height:36px; image-rendering:pixelated; background:#5c6068; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 跨模组配方适配工具（便携熔炼 / 便携浇筑 / 工匠工具）</h1>
+<div class="hint">
+  全部遵循 16×16 45° 斜向摆放与 <code>#handle</code> + <code>#head</code> 双层解耦规范，可直接用于工作台工具槽适配其他模组的金属锭配方与有耐久物品配方。
+</div>
+<div class="grid">
+  
+  <div class="card">
+    <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA00lEQVR4nGNgoBeQU1T7D8Lo4kzEat4m+4bhYfo3hv/f9vwnyQA5qGZtLy4GhggvDHlGfBqR+WqaegwTvuxj8HoswvDo/i24PhZcmkEaUjJyGM6cOgEWu3DuDIZmrF6Qw6IZH2DBJQHSnKazA8zOWiTCcOv6JQzbcYaBHNQVMIBLM1ZgoSL0/8wsK3Cc44p7nC6wUBH6P6VMA87fcegBw5YTPxhO3HmH03YmbIIgjSBASDOKCyxUhP5HOagwXHvwjuHCg3cENeJ1ASkAxQBSbacKAABNfmXAq3sCtAAAAABJRU5ErkJggg=="/></div>
+    <div class="name">便携熔炼器</div>
+    <div class="id">portable_smelter</div>
+    <div class="sub">适配含铁锭/金属锭的便携熔炼配方</div>
+    <div class="layers">
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjUlEQVR4nGNgoBeQU1T7D8Lo4kzEat4m+4bhYfo3hv/f9vwnyQA5qGZtLy4GhggvDHlGfBqR+WqaegwTvuxj8HoswvDo/i24PhZcmkEaUjJyGM6cOgEWu3DuDIZmrF6Qw6IZH2DBJQHSnKazA8zOWiTCcOv6JQzbcYaBHNQVMIBLM04D0AMRl+ZRMFgAAKo/PkvmmpfQAAAAAElFTkSuQmCC"/><span>#head</span></div>
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYUlEQVR4nGNgGAWjgIGBEVsgWKgI/YexT9x5h1UNDLBg0zylTAPM3nHoAQMDg9B/fIYw4dJMLGDCJgixmYFhy4kfBL3AiGx7lIMKw7UH7xguPHhHUCNeF5ACUAwg1XaqAAA1TyiBhLUHDAAAAABJRU5ErkJggg=="/><span>#handle</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0klEQVR4nGNgGGjASIwiOUW1/8j8R/dvEaUPrvmKndD//x0y//9/2/N/xaYD/9ENJE7zg7T/D158+u/iFYJiAAsDAVDA48SQopXDcGbOCQYGhmkY8kwMRIAzp0CaGRgunDvDcOv6JZQwYMGnEaoQ7lx0zQSBirrO/7K6LrCfcQUcEz7NQeFxDJcunGFgY2PDaTMTIc13bl5juHPzCvHOtlAR+t8SI/UfRBOjngldc5SDCsOTF1xEWwg3AKb52oN3DBcevGM4cecdUc5GcQGpmqkCAFLYbPP83/B5AAAAAElFTkSuQmCC"/></div>
+    <div class="name">便携浇筑勺</div>
+    <div class="id">pouring_ladle</div>
+    <div class="sub">适配含铁锭/金属锭的便携浇筑成型配方</div>
+    <div class="layers">
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR4nGNgGGjASIwiOUW1/8j8R/dvEaUPrvmKndD//x0y//9/2/N/xaYD/9ENJE7zg7T/D158+u/iFYJiAAsDAVDA48SQopXDcGbOCQYGhmkY8kwMRIAzp0CaGRgunDvDcOv6JZQwYMGnEaoQ7lx0zUQDOUU14gNuFAxFAACRgDy0gSbEKAAAAABJRU5ErkJggg=="/><span>#head</span></div>
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR4nGNgGAUjAaio6/zHJ89ESHNQeBxeQ5gIab504QxeFzIR0nzn5jWGOzevMDIQCyxUhP63xEj9B9HEqGdC1xzloMLw5AUX0RbCDYBpvvbgHcOFB+8YTtx5R5SzUVxAqmaqAACTci8K9xgp5wAAAABJRU5ErkJggg=="/><span>#handle</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuUlEQVR4nGNgGGjAiMyRU1T7D2M/un8Lqxy6OIqCBy8+/V+x6cB/F6+Q/8iGIcshi4MACzInJSmJARcAyRkYmTAQBCU1HXBbQDSMjSyODJjwGXbo+BmGromz8FrIAmNYqAihmA7iw5yNLAdjn7jzDhyYjDDBIAsVBlLAuhN3wIawIAteuveGKM16SiLEhUFBggQY4wMs+CR3HHoAZXGQZ8CNe7g1YjWAhwuvj7ACeLpGj0ZCABaNFAMAr75MsIooYXMAAAAASUVORK5CYII="/></div>
+    <div class="name">工匠工具组</div>
+    <div class="id">artisan_tool_kit</div>
+    <div class="sub">适配制作跨模组有耐久物品（斧子/武器/器具）的通用工匠工具</div>
+    <div class="layers">
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZklEQVR4nGNgGGjAiMyRU1T7D2M/un8Lqxy6OIqCBy8+/V+x6cB/F6+Q/8iGIcshi4MACzInJSmJARcAyRkYmTAQBCU1HXBbQDSMjSyODJjwGXbo+BmGromz8FrIgk+SaGePghEPAI7PME3rQDX9AAAAAElFTkSuQmCC"/><span>#head</span></div>
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXklEQVR4nGNgGAXDADDCGBYqQv9J0XjizjuwXhaY5iALFRLtvvMfZAgLstCle2+I0qqnJAJnM+FTWJAgAcb4AAs+yR2HHkBZHOQZcOMebo1YDeDhwusjrIDiaKQYAAA1Lxeq9wCtPwAAAABJRU5ErkJggg=="/><span>#handle</span></div>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="slot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR4nGNgoBeQU1T7D8Jka37w4tP/FZsOYBjCRIxmNU09hilTpmGVZyRGs4GRCUOazg4Gl8pnDI/u32IkygVyUM0pGTkMcq+mMMy64kG8C+SQbL5w7gxY7Nb1Sxi243UBCBDSDAKM2ARV1HX+//r1C84HaQaJ3bl5hbALLFSE/rfw/2OQYn7DwMbGBtccFB4HNhivARYqQv8LhCQYLr35AOaj2wgyGN0QJmya9zH9YDhx5x2KZpYlE7D5lgHFBbg0g1wCEgfJi/x9htUgggDkQhAmTzctAQD3C2zn1j8bfQAAAABJRU5ErkJggg=="/></div>
+    <div class="name">工匠铆接钳</div>
+    <div class="id">artisan_riveter</div>
+    <div class="sub">适配组装有耐久工具/装备部件的精密铆接工具</div>
+    <div class="layers">
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAc0lEQVR4nGNgoBeQU1T7D8Jka37w4tP/FZsOYBjCRIxmNU09hilTpmGVZyRGs4GRCUOazg4Gl8pnDI/u32IkygVyUM0pGTkMcq+mMMy64kG8C+SQbL5w7gxY7Nb1Sxi243UBCBDSjDcM5JBCG5fmUTBsAADViDP/hhXFfgAAAABJRU5ErkJggg=="/><span>#head</span></div>
+      <div class="mini"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcElEQVR4nGNgGAWjAAdQUdf5T4wYCDChC1ioCP1v4f8HpmGaQHRQeBxWQ5jQNRcISTBcevMBzL9z8wojsjzIYHRDmLBp3sf0g+HEnXcomlmWTMDqXSZkDi7NIJeAxEHyIn+fYTWIIAC5EITJ001LAAAgKjQBBG9MxAAAAABJRU5ErkJggg=="/><span>#handle</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

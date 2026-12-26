@@ -1,0 +1,28 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  140,
+    "hunger":  1,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "P P",
+                    " N ",
+                    "S S"
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "P":  {
+                          "item":  "grittycraft:iron_plate"
+                      },
+                "N":  {
+                          "item":  "minecraft:iron_nugget"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:tin_snips",
+                   "count":  1
+               }
+}

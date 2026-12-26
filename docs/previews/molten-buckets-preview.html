@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GrittyCraft 原版风格杂酚油桶 &amp; 全熔融溶液桶预览</title>
+<style>
+  body { background:#14171d; color:#e6e8ec; font-family:system-ui,sans-serif; padding:24px; max-width:1160px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { font-size:12px; color:#9aa3b2; margin-bottom:18px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
+  .card { background:#1c212b; border:1px solid #2e3645; border-radius:10px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .card img { width:64px; height:64px; image-rendering:pixelated; }
+  .zh { font-size:13px; font-weight:700; text-align:center; }
+  .en { font-size:11px; color:#9aa3b2; display:flex; align-items:center; gap:5px; }
+  .sw { width:10px; height:10px; border-radius:2px; display:inline-block; border:1px solid rgba(255,255,255,0.25); }
+  code { background:#11151d; padding:1px 5px; border-radius:4px; color:#d4c0a8; }
+</style>
+</head>
+<body>
+<h1>GrittyCraft 原版风格溶液桶（<code>creosote_bucket</code> + 全 53 种 <code>molten_metal_bucket</code>）</h1>
+<div class="sub">
+  <strong>杂酚油桶</strong>直接基于原版 <code>bucket.png</code> + <code>water_bucket.png</code> 液面轮廓绘制；<strong>全部 53 种熔融金属/合金/炉渣桶</strong>采用双层解耦模型（<code>layer0: minecraft:item/bucket</code> 不染色 + <code>layer1: grittycraft:item/molten_bucket_fluid</code> 按原版岩浆桶液面独立着色），下方展示杂酚油桶与 23 种代表性熔融液桶效果。
+</div>
+<div class="grid">
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGElEQVR4nKWTsWqEQBCG/90zSkyOEyEpjitSCLY2lj6iz2Dho9i5ja3EIkUIhIAcIQbO5M4we0nYeGNC8AfBmZ3/mx3XBWZKcMk4jgcur5Q6qRec0Xu50/HV0v5RfDusT0DCNJPxYbuDbUmszi287vZ67e1w3FD/fsDac7C9vPmGSLMDmanrxnOwdBZwnYXOU3wmhV6jGlOWGbibEB2Ap/saF/YRQM/jc4+u32O4DuCuMA3I8xxVVSFNU9CmOxMOIEkSBEGALMt4ACmKIg0iEYzUti2apgEnySXDMMSUfN+fBlSfHf8jaQZlWf5poHFYgFJKFEWh3+u6Zs1fH9D8keS4aDzGuOOvIxCZjnAMoRPgupNmX6bZ+gCZz3E6XM/k8QAAAABJRU5ErkJggg==" alt="杂酚油桶">
+      <div class="zh">杂酚油桶</div>
+      <div class="en"><span class="sw" style="background:#4A2C16"></span>Creosote Oil</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKElEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWls5/7A8O3vPwZ2Jiaw+Juff8D0hL8iGAYxImuu5XjH8Pn3PwZtfg4UjSLsLGD2yx9/wOyabwJwQ1iQXQDSLM4BEQJpAClGZ4MMQQZMyBxpLlaGu19+Mlz9+AMuBmIja4axsRogMW0TA39JF8OXP3/BBp18+xXMBhkCcsVZq0CGu+GFKAawoIeqgYEBA8OSXWD2hQsXwPS7d+8YGBZ1g9laayYwMDDwY3cBDKirqzOgA5DtIPAirQlFnAmZA7MRGzA+th6rOBMy59SpUzgNgLkA7B1sBpw+fZrx8OHDYPbNmzexGqKiosIwf/58lITEhK4I3RvoNuL1Asjk3t5eDEPu3LmD1XYQoDgzUQwAebeMvnJDKdAAAAAASUVORK5CYII=" alt="熔融铁桶">
+      <div class="zh">熔融铁桶</div>
+      <div class="en"><span class="sw" style="background:#D94A2B"></span>Molten Iron</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABK0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWmcZvaf4evvvwzsLExg8ddffoPp5uvsGAYxImvuNvzD8OnHXwY9SW4UjaI8rGD288+/wOy800xwQ1iQXQDSLMnLBtcMUozOBhnCwABxCQgwIRsgK8DOcOvtN4ZLz7/CxUBsZM0wNlYDOLMWMzAH1DF8/vUHbNDRhx/BbJAhIFccEHFhOK+TjGIAC3qoGhgYMDAYrAOzL1y4AKafvHvHwHBiBtjlljfmM8zH5QIYUFdXZ0AHINtB4KZVMYo4EzIHZiM24PBmD1ZxJmTOqVOncBoAc8E7kHewGXD69GnGw4cPQ5x58yZWQ1RUVBjmz5+PkpCY0BWhewPdRrxeAJnc29uLYcidO3ew2g4CFGcmigEAP36LVb8nJoYAAAAASUVORK5CYII=" alt="熔融铜桶">
+      <div class="zh">熔融铜桶</div>
+      <div class="en"><span class="sw" style="background:#EA7C3C"></span>Molten Copper</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKElEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWlc0cbH8OXbHwYOdmaw+Ms3P8F08cRfGAYxImueU8PF8PHzHwYjbX4UjeIi7GD205c/wOyY2s9wQ1iQXQDSLC3OAdcMUozOBhmCDJiQOQrSnAzX735mOHf1I1wMxEbWDGPDAAsy55vkFIYvLy8wMHzoY/j05TfYMJghIJdtOGfOoKKiwsDAMB+7ASBgYGDAwMCwCMy+cOECmH707h0DA8NSMNtHcx2SdjQvwIC6ujqGGMh2EDj2MgVFnAmZA7MRGwgwOolVnAmZc+rUKZwGwFzwDuwdLAacPn2a8fDhw2D2zZs3sRoCCsD58+ejJCQmdEXo3kC3Ea8XQCb39vZiGHLnzh2stoMAxZmJYgAAWQOGj+IPQx4AAAAASUVORK5CYII=" alt="熔融金桶">
+      <div class="zh">熔融金桶</div>
+      <div class="en"><span class="sw" style="background:#FFD84D"></span>Molten Gold</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJElEQVR4nKVTTUvDQBB9CYWAN2n8RhAJhGIPUQj4x/SkeFC8SA7+gvyYXCQLkkNFAivFm2ljCDXkWpm1CdvtxkveZWce897MLLtATxg60vf9pY5njG3UD3TCu8cAdV3DsizBf+fzv4Lnp6VqZMjiq5t7VD8LjM7GK2EuzqFti3iWfWFo7+Dh9ro1GcgTkHh3b78Vk1CNyUSGKSeHR8eYfnC8v01ajmJZTBN03sHJwTbKbAvzssK04sKsMaHJJq8vcByn24DgeR4aJEkizqLIMVtxp6NzAKF+hQau60IFdSeU2ecab8pJ01GH8cWlljflJI7jToNmgqIo9AaMMSOKIhGnaao1oQsMw3DtIZlqkbqG2vHfFcg5CIINE865tjuh92fqjV8bpYYuTMykzQAAAABJRU5ErkJggg==" alt="熔融锡桶">
+      <div class="zh">熔融锡桶</div>
+      <div class="en"><span class="sw" style="background:#D0D8E0"></span>Molten Tin</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGk0t/Nl+PXrJwMLCytY/OuXTzAl/9ENYkHWbGjhxvDzx3cGHh4+sNgXqEZJKTkwW8vAloEbIvcfZggLsgtAmnn5BOCakQ2CsT9/+oDiBSZkjoCgMMOb1y8Ynj97BBcDsZE1Q12A3YDMpGCGAC87hp8/f4ANenD/FpgNMgTkCmFeBgYdVTHcgQgCBgYGYAwCFy5cANPv3r1jOHn+DtiAmw/eM+B0AQyoq6szoAOQZhCwNFLGbcAFqI3YwNvP2MWZkDmnTp3CaQDMBSDvYDXg9OnTjIcPHwazb968idUQFRUVhvnz56MkJCZ0RejeQLcRrxdAJvf29mIYcufOHay2gwDFmYliAACuzoLllcwtrwAAAABJRU5ErkJggg==" alt="熔融铅桶">
+      <div class="zh">熔融铅桶</div>
+      <div class="en"><span class="sw" style="background:#7D8596"></span>Molten Lead</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABI0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGnMqmph+PH9GwMbGztY/P27t1AVk/6jG8SIrDmpsIrh65cvDCrqWlCNb8C0oJAImP329SsGQSFhhhmd9XBDWJBdANIsLCoG1wzSiM4GGYIMmJA54pLSDI8f3GO4c/MaXAzERtYMcgHuMFCVYmD9+orh1vP3DN++fgEbBjME5LJnN84zcKmo4DYABAwMDBgMDMBMhgsXLoDpd+/eMbx9DRHjldVgwOkFGFBXV2dAByDbQQDkQpwGXIDaiA1IaRhiFWdC5pw6dQqnATAXgLyD1YDTp08zHj58GMy+efMmVkNUVFQY5s+fj5KQmNAVoXsD3Ua8XgCZ3Nvbi2HInTt3sNoOAhRnJooBALJThcBbqNfKAAAAAElFTkSuQmCC" alt="熔融锌桶">
+      <div class="zh">熔融锌桶</div>
+      <div class="en"><span class="sw" style="background:#B8CAD6"></span>Molten Zinc</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJElEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWmcNms+w9evXxnY2dnB4q9fvwLTzfXVGAYxImvu7p/C8OnTRwY9fQOIxlcQjaJiYmD28+fPGERFxRjyslLhhrAguwCkWVJSCq4ZpBGdDTIEGTAhc2Tl5Blu3brJcOniBbgYiI2sGeQCZMCCzOFk+c/A/P83w+fPnxk+f74JNgxmCMhlB/bsYFBRUcHtAhAwMDBgMNbXBmOQYSD85MEduNMt7ZwZ8BoAAurq6gzoAGQ7CNy8ch63ARcuIPyODhxcPLCKMyFzTp06hdMAmAvevXuH3YDTp08zHj58GOLMm5DAQwegAJw/fz5KQmJCV4TuDXQb8XoBZHJvby+GIXfu3MFqOwhQnJkoBgC/YYnD014E4gAAAABJRU5ErkJggg==" alt="熔融银桶">
+      <div class="zh">熔融银桶</div>
+      <div class="en"><span class="sw" style="background:#EAEFF5"></span>Molten Silver</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJklEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWls653C8O3bVwZ2dnaw+JvXb8D0xO4WDIMYkTXXNHcyfP70mUFbRxei8c1rMC0iIgpmv3zxgkFEVIShtqwAbggLsgtAmsUlJOCaQRrR2SBDkAETMkdaVpbh7p3bDFevXIaLgdjImkEuQAYsyBxJQS6Gl1wsDB++fGb4cucz2DCYISCXnTtxkEFFRQW3ASBgYGDAAAMXLlwA0+/ePIWLaRpaMDDMn4/dCzCgrq7OgA5AtoPAy4e3UMSZkDkwG7EBIwt7rOJMyJxTp07hNADmgnfv3mE34PTp04yHDx8Gs2/evInVEFAAzp8/HyUhMaErQvcGuo14vQAyube3F8OQO3fuYLUdBCjOTBQDAFkshFSxUVMlAAAAAElFTkSuQmCC" alt="熔融铝桶">
+      <div class="zh">熔融铝桶</div>
+      <div class="en"><span class="sw" style="background:#D8E0E8"></span>Molten Aluminum</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABH0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGlsrAhj+Pb9BwM7GytY/O27T2B6KgPDf3SDGJE1l+f7MXz58p1BU10eRaOwEB+Y/er1ezC7qXst3BAWZBeANIuJCsI1gxSjs0GGIAMmZI6UpAjDvQfPGK7ffAgXA7GRNcPYWMNATt2L4d33Cwxvnp5k+PL1O9gwmCEgl1269YNBRUUGtwEgYGBgACLA7AsXLoDpd+/eMbx6/QTMVpH+wYDTCzCgrq7OgA5AtoPAu+9SuA24ALURG9BT48AqzoTMOXXqFE4D4C549w67AadPn2Y8fPgwmH3z5k2shqioqDDMnz8fJSExoStC9wa6jXi9ADK5t7cXw5A7d+5gtR0EKM5MFAMAF9SIs5GWHQUAAAAASUVORK5CYII=" alt="熔融镍桶">
+      <div class="zh">熔融镍桶</div>
+      <div class="en"><span class="sw" style="background:#D2C8A0"></span>Molten Nickel</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABH0lEQVR4nKVTMUvDQBh9CYXsjbZUF5GDUNohS/6Vqy6CLi4O8S/kx2TLLRkqJRCpUBBsbBBMCk6V75qE83rXJW+57x7fe9/7jgToCUtHBkGw1/Gc86P+gU549/iM3a6G4ziCL7fbpuNlrxpZsvjm9gF1VcGbzhrhlziH7pmoi80nhq6L8Om+MxnICUh8Php3YhKqNZnIsOXL5OIS76s3ZMvXjqNaFlMC4xtMr0b4/f7AuvhBvaqEWWtCyfIFB2PMbEDwfR++qIA0TcVZliWKzYGbXM9hXKGF53lQQdMJlNBokDYTdWDzQMvb8iVJEqNBm4DW0Rpwzq04jkWdZZk+BWOIoujfh2SrTeoa6sSTK5BzGIZHJnmea6cTev9MvfEHFVOHTFvTHvoAAAAASUVORK5CYII=" alt="熔融铬桶">
+      <div class="zh">熔融铬桶</div>
+      <div class="en"><span class="sw" style="background:#C5D0DB"></span>Molten Chromium</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWmUUdZh+P37NwMzMzNY/Mf3b2D63YsHGAaxIGsWl1Nn+P3rJwMHJxcDBydCo5CIGIQtoQCWM2Vg+A8zhAXZBSDNXNw8cFtBitHZ375+QfECEzKHm5eP4eP7dwzv3ryCi4HYyJphbKwGtNWVMqQlRjL8/vULbNDLZ0/AbJAhIFdoq8oyuDuYoxjAgh6qBgYGDNMmGoDZFy5cgLji3TuGjdv3MzAwCDLsOXIWtwtgQF1dnQEdgGwHgTA/V9wGXIDaiA1cvf0YqzgTMufUqVM4DYC5AOQdrAacPn2a8fDhw2D2zZs3sRqioqLCMH/+fJSExISuCN0b6Dbi9QLI5N7eXgxD7ty5g9V2EKA4M1EMABZxh0rkmtztAAAAAElFTkSuQmCC" alt="熔融钨桶">
+      <div class="zh">熔融钨桶</div>
+      <div class="en"><span class="sw" style="background:#5D6570"></span>Molten Tungsten</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABI0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGkM9Ypn+PHzBwMrCxtY/NPnDzAl/9ENYkHW7OsczvD9+zcGPl4BBj5ehEZ5WSUw28XKFywHMghmCAuyC0CaBQWE4LZCFaOw3394h+IFJmSOiJAYw7MXTxkePr4HFwOxkTXD2FgN8A53YLBw1Gf4/uM72KAbt6+C2SBDQK74yfyBgV8KxdEMqDwGBgYDAwMwBoELFy6A6Xfv3jE8vvmGgYGZgeH7aybcLoABdXV1BnQAsh0EpNXxeOEC1EZsgP0vqkasBpw6dQqnATAXgLyD1YDTp08zHj58GMy+efMmVkNUVFQY5s+fj5KQmNAVoXsD3Ua8XgCZ3Nvbi2HInTt3sNoOAhRnJooBAK9Jhl3pZLQxAAAAAElFTkSuQmCC" alt="熔融锰桶">
+      <div class="zh">熔融锰桶</div>
+      <div class="en"><span class="sw" style="background:#9F92AB"></span>Molten Manganese</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJ0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGnMjq1h+PHjGwMrKztY/MPHtzAl/9ENYkTWnBxaxPD12xcGFUUNsNj7j+/AtCC/EJj99t0rBgF+YYYZy9rhhrAguwCkWVhIDK4ZpBGdDTIEGTAhc8RFpRgeP73PcOf+DbgYiI2sGeQCnGFg4qzMwHLhM8Pt8y8Yvj29DzYMZgjIZU8/XWfgFFPBbQAIGBgYMBgYgJkMFy5cANPv3r1jePsK4nS+//IMOL0AA+rq6gzoAGQ7CLAIf8ZtwAWojdiANJ8mVnEmZM6pU6dwGgBzAcg7WA04ffo04+HDh8HsmzdvYjVERUWFYf78+SgJiQldEbo30G3E6wWQyb29vRiG3LlzB6vtIEBxZqIYAACDaYYH9v2hwQAAAABJRU5ErkJggg==" alt="熔融钛桶">
+      <div class="zh">熔融钛桶</div>
+      <div class="en"><span class="sw" style="background:#B9A8CC"></span>Molten Titanium</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABK0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGlsd/jH8O3XXwZ2Fiaw+Jsvv8H0BAaIPLJBjMiaa61+M3z+8ZdBW4obRaMIDyuY/fLTLzC75hAz3BAWZBeANIvzscE1gxSjs0GGMDAww/UwIRsgLcjOcPfVd4arz77CxUBsZM0wNlYDJBKWMPB71jF8+fEXbNDJe5/AbJAhIFec5XZluKucgjsQQcDAwICBwWAdmH3hwgUw/e7dOwaGi9MZGLgZGLQezUOJPCYGLEBdXR1DDGQ7CLwwKEERZ0LmwGzEBoy/7sYqzoTMOXXqFE4DYC4AewebAadPn2Y8fPgwmH3z5k2shqioqDDMnz8fJSExoStC9wa6jXi9ADK5t7cXw5A7d+5gtR0EKM5MFAMAtEOLTwzSH3YAAAAASUVORK5CYII=" alt="熔融锡青铜桶">
+      <div class="zh">熔融锡青铜桶</div>
+      <div class="en"><span class="sw" style="background:#D9873B"></span>Molten Tin Bronze</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABMklEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGmcUviX4ev3fwzsbBD1b979BtMtDBB5ZIMYkTV3Zvxm+PzlD4OuGjdY7PV7iEZRQVYw+8XrXwwiQqwMBZNY4IawILsApFlClA2uGaQRnQ0yBFkbE7IBshLsDLcffme4fOsrXAzERtYMcgHOMODSX8rA8v8Cw+f7jQyfH34HGwYzBOSygw/dGFRYVRgYGOZjNwAEDAwMGBgM1oPZFy5cANNP371jYHg9Dcy2EJ7LMB/J4UwMWIC6ujqGGMh2ELj1vxRFnAmZA7MRG7CX34VVnAmZc+rUKZwGwFzwDuQdbAacPn2a8fDhw2D2zZs3sRqioqLCMH/+fJSExISuCN0b6Dbi9QLI5N7eXgxD7ty5g9V2EKA4M1EMAIbXh9EZbnwlAAAAAElFTkSuQmCC" alt="熔融黄铜桶">
+      <div class="zh">熔融黄铜桶</div>
+      <div class="en"><span class="sw" style="background:#E8BF3A"></span>Molten Brass</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGn08A1j+PnzBwMrKytY/POnTzAl/9ENYkHW7Ojmx/Dj+3cGXj4+Bl4GPrhGGTl5MNvS1hUsBzIIZggLsgtAmvkFBOG2QhWjsD9+eI/iBSZkjpCwCMPLF88Ynjx6CBcDsZE1w9hYDYgI9mJwsjNn+PHjO9igO7dugNkgQ0CuYGH4wSAthmoAC3qoGhgYgDEIXLhwAUy/e/eO4cadJ2DFr97/wO0CGFBXV2dAByDbQUBDWQq3ARegNmIDfxg4sIozIXNOnTqF0wCYC0DewWrA6dOnGQ8fPgxm37x5E6shKioqDPPnz0dJSEzoitC9gW4jXi+ATO7t7cUw5M6dO1htBwGKMxPFAABngoSMZsJU5AAAAABJRU5ErkJggg==" alt="熔融碳钢桶">
+      <div class="zh">熔融碳钢桶</div>
+      <div class="en"><span class="sw" style="background:#9096A0"></span>Molten Carbon Steel</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABLklEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGnsjRVl+PbzDwM7KxNY/PXHn2C6mwEij2wQI7Lm5jBBhk/ffjPoKAqAxd58gGgUEWAHs1+8/84gys/OULb0LdwQFmQXgDRLCHLCNYM0orNBhiADJmSOrCgXw52nnxiu3P8AFwOxkTWDXIDTAEGnXgYuwxyGL99+gw06cfU1mA0yBOSKEx8NGa6z+eEORBAwMDBgYDCYA2ZfuHABTL95946B4fVqMNuQYSvDfAYcLoABdXV1BnQAsh0EHgrFoogzIXNgNmIDFvznsYozIXNOnTqF0wCYC96BvIPNgNOnTzMePnwYzL558yZWQ1RUVBjmz5+PkpCY0BWhewPdRrxeAJnc29uLYcidO3ew2g4CFGcmigEA5EyKyv1hQhUAAAAASUVORK5CYII=" alt="熔融铝青铜桶">
+      <div class="zh">熔融铝青铜桶</div>
+      <div class="en"><span class="sw" style="background:#E0A955"></span>Molten Al-Bronze</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABI0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWnsnTiD4du3Lwzs7Bxg8devX4Pp7vZGDIMYkTU3t/cwfPr0mUFHVw8s9gaqUURUFMx+8eI5g6ioKENZUQ7cEBZkF4A0S0hIwjWDNKKzQYYgAyZkjqysLMOdO7cYrly+BBcDsZE1g1yADFiQOYK87AxcbIwMX758ZrhzB4RvwQ0BuezEkX0MKioquF0AAgYGBgxWZoZgDDIMhN+8eAR3uqGpNQNeA0BAXV2dAR2AbAeBh3ev4zbgwoULDLiAhY0TVnEmZM6pU6dwGgBzwbt377AbcPr0acbDhw+D2Tdv3sRqCCgA58+fj5KQmNAVoXsD3Ua8XgCZ3Nvbi2HInTt3sNoOAhRnJooBAGBqg4rdq9u5AAAAAElFTkSuQmCC" alt="熔融白铜桶">
+      <div class="zh">熔融白铜桶</div>
+      <div class="en"><span class="sw" style="background:#E0E5EC"></span>Molten Cupronickel</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABHElEQVR4nKVTwUrDQBSchFLvWqvVU3EhtL0EIX/ltTf1prcU/IJ8TG5ZKLkUCaRUvDXVoLRa6KXytk3Ybl+8ZC47O7yZ996SADVhcaLneVtOl1Ie1Tc44/DxGev1L5rNE6Xnnx/7ipetGWTp5rvhPVbLJZze4MB4etZSfJHNFR89PZQhDX0CMp+3L0ozFZucQnTY+qVzdY232RTJ66TUiOvmgrNv0O92sPme4z37ws9spcKKEJpsOhnDEqI6gOC6LlzFgDiO1ZnnORbZTrvs9lC5QgHHcWCCuhNowsqAeN+Rw83gltVt/RJFUWVAMQGtwwZIKa0wDBVPkoQNEUIgCIKDD8k2i8w1zI7/rkDJvu8fhaRpynYn1P6ZauMP0+yHNEhZi2QAAAAASUVORK5CYII=" alt="熔融304不锈钢桶">
+      <div class="zh">熔融304不锈钢桶</div>
+      <div class="en"><span class="sw" style="background:#C4CFD8"></span>Molten 304 Stainless</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABMUlEQVR4nGNgoBAwYhM0NTX9j0389OnTGOoZsWnUEGZk+P3nLwMzMxNY/NuPX2D6yTc2DIMYkTUr8/9j+Pn7D4OoAA9Y7PvP32Cak50VzP7y/ScDFwcbw613CENYkF0A0szDyQ7XDNKIzgYZwsAAcQkIMCEbwMfNwfD+8zeG1x++wMVAbGTNIBcgAyZkTmXfQoaY3Bqw/0EGPXvzEcwGGQJyhaKxM4O1fyKKASzooWpgYMBgMHcNmH3hwgUw/e7dO4bdK2cyiDIwMJzcshC3C2BAXV2dAR2AbAcBz7hC3AZcgNqIDdw/uxerOBMy59SpUzgNgLkA5B2sBpw+fZrx8OHDYPbNmzexGqKiosIwf/58lITEhK4I3RvoNuL1Asjk3t5eDEPu3LmD1XYQoDgzUQwA1gOLabxoUM8AAAAASUVORK5CYII=" alt="熔融炉渣桶">
+      <div class="zh">熔融炉渣桶</div>
+      <div class="en"><span class="sw" style="background:#6B533E"></span>Molten Slag</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKElEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGmcEubB8PXHTwZ2Vlaw+JtPn8F0CwPDf3SDGJE1d/o5Mnz+/oNBV14GLPYaqlGUjxfMfvH+I4MIHy9DwdpdcENYkF0A0iwhyA/XDNKIzgYZggyYkDmyIkIMt5+9ZLj88AlcDMRG1gxyAc4w4PKKYGC5cIHh88l9YNeADIMZAnLZwR8sDCoy0rgNAAEDAwMQAWZfuHABTD99946B4ckNsHKLH68Y5jPg8AIMqKurM6ADkO0gcEtKA0WcCZkDsxEbsOf4g1WcCZlz6tQpnAbAXPAO5B1sBpw+fZrx8OHDYPbNmzexGqKiosIwf/58lITEhK4I3RvoNuL1Asjk3t5eDEPu3LmD1XYQoDgzUQwA1giFVq79Z9wAAAAASUVORK5CYII=" alt="熔融玫瑰金桶">
+      <div class="zh">熔融玫瑰金桶</div>
+      <div class="en"><span class="sw" style="background:#E8A090"></span>Molten Rose Gold</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJUlEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGnk1q5n+Pv7GwMTMztY/Oe3txB5Bob/6AYxImvmUCtl+P3zCwO/mCaKRnYuYTD7x5dXYPa36y1wQ1iQXQDSzMEjBtcMUozOBhmCDJiQOVx8Ugxf3t1n+PjqOlwMxEbWDGNjNWBamQJDSZQow59fX8EGvX1yBswGGQJyhZXcFYZwi6e4AxEEDAwMGJYYgJkMFy5cANPv3r1jWLTvFQODEAPDmjNKDDhdAAPq6uoM6ABkOwikuX3AbcAFqI3YwLFHOljFmZA5p06dwmkAzAUg72A14PTp04yHDx8Gs2/evInVEBUVFYb58+ejJCQmdEXo3kC3Ea8XQCb39vZiGHLnzh2stoMAxZmJYgAAmseK6cPq630AAAAASUVORK5CYII=" alt="熔融蓝金桶">
+      <div class="zh">熔融蓝金桶</div>
+      <div class="en"><span class="sw" style="background:#4A6FD0"></span>Molten Blue Gold</div>
+    </div>
+    <div class="card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABK0lEQVR4nGNgoBAwYhM0NTX9j0389OnTGOpZsGmUtaxj+PPrOwMzCxtY/PvXtxB5Bob/6AYxImuWNC5l+PXzM4OwpCZE4xeIRk4eYTD72+dXDJzcwgxPTrbCDWFBdgFIMxevGFwzSCM6G2QIMmBC5vAISDF8fHOf4e3z63AxEBtZM8gFOA1oSVdkSPUTY/j98yvYoBcPzoDZIENArtASvMrgqvUMdyCCgIGBAcNUAzCT4cKFC2D63bt3DJtOv2JgEGRg2HdbkQGnC2BAXV2dAR2AbAeBEPOPuA24ALURG7j2XhurOBMy59SpUzgNgLkA5B2sBpw+fZrx8OHDYPbNmzexGqKiosIwf/58lITEhK4I3RvoNuL1Asjk3t5eDEPu3LmD1XYQoDgzUQwAciuKV+UrqTUAAAAASUVORK5CYII=" alt="熔融超导合金桶">
+      <div class="zh">熔融超导合金桶</div>
+      <div class="en"><span class="sw" style="background:#5F7FCF"></span>Molten Superconductor</div>
+    </div></div>
+</body>
+</html>

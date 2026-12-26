@@ -37,11 +37,15 @@ public final class GrittyItems {
     public static final DeferredHolder<Item, Item> GRASS_FIBER = ITEMS.register("grass_fiber", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> GRASS_ROPE = ITEMS.register("grass_rope", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> VINE_ROPE = ITEMS.register("vine_rope", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> BRANCH = ITEMS.register("branch", () -> new HandleItem(HandleType.BRANCH, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SPIDER_ROPE = ITEMS.register("spider_rope", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ROPE_NET = ITEMS.register("rope_net", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> SOFT_BRANCH = ITEMS.register("soft_branch", () -> new HandleItem(HandleType.SOFT, new Item.Properties()));
     public static final DeferredHolder<Item, Item> TREE_RESIN = ITEMS.register("tree_resin", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> BLOOD_GLUE = ITEMS.register("blood_glue", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> GLUE = ITEMS.register("glue", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SAWDUST = ITEMS.register("sawdust", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> STONE_CHUNK = ITEMS.register("stone_chunk", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SANDSTONE_CHUNK = ITEMS.register("sandstone_chunk", () -> new Item(new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> AXE_BLADE = ITEMS.register("axe_blade", () -> new BladeItem(ToolType.AXE, new Item.Properties()));
     public static final DeferredHolder<Item, Item> SHOVEL_BLADE = ITEMS.register("shovel_blade", () -> new BladeItem(ToolType.SHOVEL, new Item.Properties()));
@@ -49,6 +53,7 @@ public final class GrittyItems {
     public static final DeferredHolder<Item, Item> HOE_BLADE = ITEMS.register("hoe_blade", () -> new BladeItem(ToolType.HOE, new Item.Properties()));
     public static final DeferredHolder<Item, Item> SPEAR_BLADE = ITEMS.register("spear_blade", () -> new BladeItem(ToolType.SPEAR, new Item.Properties()));
     public static final DeferredHolder<Item, Item> DAGGER_BLADE = ITEMS.register("dagger_blade", () -> new BladeItem(ToolType.DAGGER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> HAMMER_HEAD = ITEMS.register("hammer_head", () -> new BladeItem(ToolType.HAMMER, new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> FLINT_AXE = ITEMS.register(
             "flint_axe",
@@ -131,10 +136,23 @@ public final class GrittyItems {
                         .attributes(ModularToolStats.createAttributes(stats)));
             }
     );
-
+    public static final DeferredHolder<Item, Item> MODULAR_HAMMER = ITEMS.register(
+            "modular_hammer",
+            () -> {
+                ModularToolStats stats = ModularToolStats.compute(ToolType.HAMMER, ToolPartsComponent.DEFAULT);
+                return new ModularPickaxeItem(ToolType.HAMMER, new Item.Properties()
+                        .stacksTo(1)
+                        .durability(stats.maxDamage())
+                        .attributes(ModularToolStats.createAttributes(stats)));
+            }
+    );
     public static final DeferredHolder<Item, Item> ORE_PROSPECTOR = ITEMS.register(
             "ore_prospector",
             () -> new BlockItem(GrittyBlocks.ORE_PROSPECTOR.get(), new Item.Properties())
+    );
+    public static final DeferredHolder<Item, Item> MAGNETIC_COMPASS = ITEMS.register(
+            "magnetic_compass",
+            () -> new com.grittycraft.item.MagneticCompassItem(new Item.Properties())
     );
 
     static {
@@ -144,7 +162,7 @@ public final class GrittyItems {
         Blades.registerBladeItem(ToolType.HOE, HOE_BLADE);
         Blades.registerBladeItem(ToolType.SPEAR, SPEAR_BLADE);
         Blades.registerBladeItem(ToolType.DAGGER, DAGGER_BLADE);
-        Handles.registerHandleItem(HandleType.BRANCH, BRANCH);
+        Blades.registerBladeItem(ToolType.HAMMER, HAMMER_HEAD);
         Handles.registerHandleItem(HandleType.SOFT, SOFT_BRANCH);
     }
 

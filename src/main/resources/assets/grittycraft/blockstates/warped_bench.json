@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "grittycraft:block/warped_bench"
+    },
+    "facing=east": {
+      "model": "grittycraft:block/warped_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "grittycraft:block/warped_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "grittycraft:block/warped_bench",
+      "y": 270
+    }
+  }
+}

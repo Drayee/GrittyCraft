@@ -1,0 +1,20 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "building",
+  "tier": 3,
+  "time": 80,
+  "hunger": 0.25,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:spruce_planks"
+    }
+  },
+  "result": {
+    "id": "minecraft:spruce_slab",
+    "count": 6
+  }
+}

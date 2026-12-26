@@ -1,0 +1,17 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 80,
+  "hunger": 0.25,
+  "tool": "grittycraft:tools/plane",
+  "ingredients": [
+    {
+      "item": "grittycraft:rough_oak_plank"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:planed_oak_plank",
+    "count": 1
+  }
+}

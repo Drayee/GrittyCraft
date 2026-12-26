@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  2,
+    "time":  100,
+    "hunger":  0.6,
+    "tool":  "grittycraft:tools/chisel",
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:brass_blank_cast"
+                        },
+                        {
+                            "item":  "grittycraft:hand_saw"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:hand_saw_blade_cast",
+                   "count":  1
+               }
+}

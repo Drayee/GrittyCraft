@@ -1,0 +1,23 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 60,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/stir",
+  "ingredients": [
+    {
+      "tag": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "grittycraft:sawdust"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:casting_sand",
+    "count": 4
+  }
+}

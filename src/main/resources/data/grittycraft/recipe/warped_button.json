@@ -1,0 +1,17 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "redstone",
+  "tier": 2,
+  "time": 40,
+  "hunger": 0.25,
+  "tool": "grittycraft:tools/chisel",
+  "ingredients": [
+    {
+      "item": "grittycraft:planed_warped_plank"
+    }
+  ],
+  "result": {
+    "id": "minecraft:warped_button",
+    "count": 2
+  }
+}

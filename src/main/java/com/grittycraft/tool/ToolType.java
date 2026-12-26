@@ -10,7 +10,8 @@ public enum ToolType {
     PICKAXE("pickaxe", 1.0F, -2.8F, BlockTags.MINEABLE_WITH_PICKAXE, false),
     HOE("hoe", 0.0F, -3.0F, BlockTags.MINEABLE_WITH_HOE, false),
     SPEAR("spear", 4.0F, -2.6F, null, true),
-    DAGGER("dagger", 2.0F, -1.8F, null, true);
+    DAGGER("dagger", 2.0F, -1.8F, null, true),
+    HAMMER("hammer", 5.5F, -3.1F, BlockTags.MINEABLE_WITH_PICKAXE, false);
 
     private final String id;
     private final float baseDamage;

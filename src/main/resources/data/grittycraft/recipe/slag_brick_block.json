@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  80,
+    "hunger":  0.5,
+    "pattern":  [
+                    "SS",
+                    "SS"
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "grittycraft:slag_brick"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:slag_brick_block",
+                   "count":  1
+               }
+}

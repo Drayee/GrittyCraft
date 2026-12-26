@@ -1,0 +1,42 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  220,
+    "hunger":  1.8,
+    "tool":  "grittycraft:tools/wrench",
+    "pattern":  [
+                    "IPI",
+                    "CHC",
+                    "IRI"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "grittycraft:copper_plate"
+                      },
+                "R":  {
+                          "item":  "grittycraft:refractory_brick"
+                      },
+                "P":  {
+                          "item":  "grittycraft:molten_pipe"
+                      },
+                "I":  {
+                          "item":  "grittycraft:carbon_steel_plate"
+                      },
+                "H":  {
+                          "item":  "minecraft:hopper"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  2,
+                       "ingredient":  {
+                                          "item":  "minecraft:iron_nugget"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:continuous_caster",
+                   "count":  1
+               }
+}

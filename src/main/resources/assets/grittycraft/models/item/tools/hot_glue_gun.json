@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "grittycraft:item/tools/handle_hot_glue_gun",
+    "layer1": "grittycraft:item/tools/head_hot_glue_gun"
+  }
+}

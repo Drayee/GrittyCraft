@@ -1,0 +1,32 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 1,
+  "time": 90,
+  "hunger": 0.8,
+  "tool": "grittycraft:tools/hammer",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "extras": [
+    {
+      "count": 1,
+      "ingredient": {
+        "tag": "grittycraft:ropes"
+      }
+    }
+  ],
+  "result": {
+    "id": "grittycraft:stone_chisel",
+    "count": 1
+  }
+}

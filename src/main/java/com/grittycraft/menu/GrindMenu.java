@@ -57,7 +57,7 @@ public class GrindMenu extends AbstractContainerMenu {
             return false;
         }
         Item blade = BLADES.get(id).get();
-        if (!GrindManager.start(serverPlayer, this.pos, blade)) {
+        if (!GrindManager.start(serverPlayer, this.pos, blade, held)) {
             return false;
         }
         held.shrink(1);
@@ -73,6 +73,7 @@ public class GrindMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        return player.level().getBlockState(this.pos).is(GrittyTags.GRINDABLE_BLOCKS)
+                && player.distanceToSqr(Vec3.atCenterOf(this.pos)) <= MAX_DISTANCE_SQR;
     }
 }

@@ -1,0 +1,23 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  2,
+    "time":  60,
+    "hunger":  0.5,
+    "tool":  "grittycraft:tools/knife",
+    "ingredients":  [
+                        {
+                            "tag":  "minecraft:wool"
+                        },
+                        {
+                            "item":  "minecraft:leather"
+                        },
+                        {
+                            "item":  "minecraft:string"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:polishing_cloth",
+                   "count": 1
+               }
+}

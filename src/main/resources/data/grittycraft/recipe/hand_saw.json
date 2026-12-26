@@ -1,0 +1,36 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  150,
+    "hunger":  1.2,
+    "tool":  "grittycraft:tools/file",
+    "pattern":  [
+                    "II ",
+                    "IP ",
+                    "S  "
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "P":  {
+                          "tag":  "grittycraft:planed_planks"
+                      },
+                "I":  {
+                          "item":  "grittycraft:iron_plate"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:hand_saw",
+                   "count":  1
+               }
+}

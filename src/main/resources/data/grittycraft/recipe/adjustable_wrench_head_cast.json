@@ -1,0 +1,20 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  3,
+    "time":  100,
+    "hunger":  0.6,
+    "tool":  "grittycraft:tools/artisan_tool_kit",
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:iron_blank_cast"
+                        },
+                        {
+                            "item":  "grittycraft:adjustable_wrench"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:adjustable_wrench_head_cast",
+                   "count":  1
+               }
+}

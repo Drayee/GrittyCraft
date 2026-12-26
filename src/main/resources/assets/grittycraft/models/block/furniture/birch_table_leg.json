@@ -1,0 +1,8 @@
+{
+  "parent": "grittycraft:block/furniture/wooden_table_leg",
+  "textures": {
+    "particle": "grittycraft:block/furniture/birch/wood",
+    "wood": "grittycraft:block/furniture/birch/wood",
+    "dark": "grittycraft:block/furniture/birch/dark"
+  }
+}

@@ -5,8 +5,6 @@ package com.grittycraft.tool;
  * {@link ModularToolData#HANDLE_MATERIAL}.
  */
 public enum HandleType {
-    /** The plain branch handle (item {@code grittycraft:branch}). */
-    BRANCH("branch"),
     /** The soft handle (item {@code grittycraft:soft_branch}). */
     SOFT("soft");
 

@@ -1,0 +1,16 @@
+{
+  "type": "grittycraft:workbench_shapeless",
+  "category": "misc",
+  "tier": 1,
+  "time": 1200,
+  "hunger": 1.0,
+  "ingredients": [
+    {
+      "tag": "minecraft:dirt"
+    }
+  ],
+  "result": {
+    "id": "grittycraft:dirt_workbench",
+    "count": 1
+  }
+}

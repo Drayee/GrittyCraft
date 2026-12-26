@@ -18,13 +18,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Registers the four item forms of every alloy: ingot, plate, powder and block.
+ * Registers the five forms of every alloy: ingot, plate, nugget, powder and block.
  */
 public final class AlloyCatalog {
     public record Entries(
             AlloyMaterial material,
             DeferredHolder<Item, Item> ingot,
             DeferredHolder<Item, Item> plate,
+            DeferredHolder<Item, Item> nugget,
             DeferredHolder<Item, Item> powder,
             DeferredHolder<Block, Block> block,
             DeferredHolder<Item, Item> blockItem
@@ -43,6 +44,8 @@ public final class AlloyCatalog {
                     path + "_ingot", () -> new AlloyItem(material, AlloyForm.INGOT, new Item.Properties()));
             DeferredHolder<Item, Item> plate = GrittyItems.ITEMS.register(
                     path + "_plate", () -> new AlloyItem(material, AlloyForm.PLATE, new Item.Properties()));
+            DeferredHolder<Item, Item> nugget = GrittyItems.ITEMS.register(
+                    path + "_nugget", () -> new AlloyItem(material, AlloyForm.NUGGET, new Item.Properties()));
             DeferredHolder<Item, Item> powder = GrittyItems.ITEMS.register(
                     path + "_powder", () -> new AlloyItem(material, AlloyForm.POWDER, new Item.Properties()));
             DeferredHolder<Block, Block> block = GrittyBlocks.BLOCKS.register(
@@ -53,7 +56,7 @@ public final class AlloyCatalog {
                             .requiresCorrectToolForDrops()));
             DeferredHolder<Item, Item> blockItem = GrittyItems.ITEMS.register(
                     path + "_block", () -> new AlloyBlockItem(block.get(), material, new Item.Properties()));
-            BY_ID.put(path, new Entries(material, ingot, plate, powder, block, blockItem));
+            BY_ID.put(path, new Entries(material, ingot, plate, nugget, powder, block, blockItem));
         }
     }
 

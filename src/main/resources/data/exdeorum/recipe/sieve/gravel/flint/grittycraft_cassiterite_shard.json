@@ -1,0 +1,24 @@
+{
+    "neoforge:conditions":  [
+                                {
+                                    "type":  "neoforge:mod_loaded",
+                                    "modid":  "exdeorum"
+                                }
+                            ],
+    "type":  "exdeorum:sieve",
+    "ingredient":  {
+                       "item":  "minecraft:gravel"
+                   },
+    "mesh":  {
+                 "tag":  "grittycraft:meshes/tier_2_plus"
+             },
+    "result":  {
+                   "id":  "grittycraft:cassiterite_shard",
+                   "count":  1
+               },
+    "result_amount":  {
+                          "p":  0.02,
+                          "type":  "minecraft:binomial",
+                          "n":  1
+                      }
+}

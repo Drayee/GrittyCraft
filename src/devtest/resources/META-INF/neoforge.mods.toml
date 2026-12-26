@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="grittycraft_devtest"
+version="0.1.0"
+displayName="GrittyCraft DevTest Harness"
+authors="GrittyCraft DevTest"
+description='''Development-only GameTest suite and local client playtest bridge. Never shipped in release JAR.'''
+
+[[dependencies.grittycraft_devtest]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.grittycraft_devtest]]
+    modId="grittycraft"
+    type="required"
+    versionRange="[0.0.1,)"
+    ordering="AFTER"
+    side="BOTH"

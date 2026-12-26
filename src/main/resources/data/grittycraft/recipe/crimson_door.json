@@ -1,0 +1,22 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "redstone",
+  "tier": 3,
+  "time": 120,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/saw",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:planed_crimson_plank"
+    }
+  },
+  "result": {
+    "id": "minecraft:crimson_door",
+    "count": 2
+  }
+}

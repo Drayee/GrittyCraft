@@ -1,0 +1,24 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "redstone",
+  "tier": 3,
+  "time": 100,
+  "hunger": 0.5,
+  "tool": "grittycraft:tools/drill",
+  "pattern": [
+    "SPS",
+    "SPS"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:acacia_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "minecraft:acacia_fence_gate",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "grittycraft:block/wooden_cabinet",
+  "textures": {
+    "particle": "grittycraft:block/furniture/cherry/wood",
+    "wood": "grittycraft:block/furniture/cherry/wood",
+    "dark": "grittycraft:block/furniture/cherry/dark",
+    "top": "grittycraft:block/furniture/cherry/table_top",
+    "door": "grittycraft:block/furniture/cherry/cabinet_door"
+  }
+}

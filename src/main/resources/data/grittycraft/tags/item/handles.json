@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "grittycraft:branch",
     "grittycraft:soft_branch",
     "minecraft:stick"
   ]

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,pouring=false": {
+      "model": "grittycraft:block/foundry/foundry_faucet"
+    },
+    "facing=north,pouring=true": {
+      "model": "grittycraft:block/foundry/foundry_faucet"
+    },
+    "facing=east,pouring=false": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 90
+    },
+    "facing=east,pouring=true": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 90
+    },
+    "facing=south,pouring=false": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 180
+    },
+    "facing=south,pouring=true": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 180
+    },
+    "facing=west,pouring=false": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 270
+    },
+    "facing=west,pouring=true": {
+      "model": "grittycraft:block/foundry/foundry_faucet",
+      "y": 270
+    }
+  }
+}

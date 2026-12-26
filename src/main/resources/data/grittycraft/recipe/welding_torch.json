@@ -1,0 +1,36 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  3,
+    "time":  240,
+    "hunger":  2,
+    "tool":  "grittycraft:tools/wrench",
+    "pattern":  [
+                    "  F",
+                    " B ",
+                    "CBC"
+                ],
+    "key":  {
+                "C":  {
+                          "item":  "grittycraft:copper_plate"
+                      },
+                "F":  {
+                          "item":  "minecraft:flint_and_steel"
+                      },
+                "B":  {
+                          "item":  "grittycraft:brass_ingot"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  2,
+                       "ingredient":  {
+                                          "item":  "minecraft:iron_nugget"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:welding_torch",
+                   "count":  1
+               }
+}

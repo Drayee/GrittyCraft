@@ -1,0 +1,33 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  100,
+    "hunger":  0.8,
+    "tool":  "grittycraft:tools/saw",
+    "pattern":  [
+                    "P P",
+                    "PBP",
+                    "PPP"
+                ],
+    "key":  {
+                "B":  {
+                          "item":  "minecraft:water_bucket"
+                      },
+                "P":  {
+                          "tag":  "grittycraft:mortise_planks"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:quench_trough",
+                   "count":  1
+               }
+}

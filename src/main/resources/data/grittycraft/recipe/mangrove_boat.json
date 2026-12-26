@@ -1,0 +1,29 @@
+{
+  "type": "grittycraft:workbench_shaped",
+  "category": "misc",
+  "tier": 3,
+  "time": 160,
+  "hunger": 1.0,
+  "tool": "grittycraft:tools/adze",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "grittycraft:mortise_mangrove_plank"
+    }
+  },
+  "extras": [
+    {
+      "ingredient": {
+        "tag": "grittycraft:glues"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:mangrove_boat",
+    "count": 1
+  }
+}

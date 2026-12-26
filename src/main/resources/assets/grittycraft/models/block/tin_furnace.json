@@ -1,0 +1,10 @@
+{
+  "parent": "grittycraft:block/template_metal_furnace",
+  "textures": {
+    "material": "grittycraft:block/tin_furnace_material",
+    "frame": "grittycraft:block/tin_furnace_frame",
+    "front": "grittycraft:block/tin_furnace_front",
+    "top": "grittycraft:block/tin_furnace_top",
+    "fire": "grittycraft:block/metal_furnace_fire_off"
+  }
+}

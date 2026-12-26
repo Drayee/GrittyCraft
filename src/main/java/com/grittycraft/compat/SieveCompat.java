@@ -39,9 +39,10 @@ public final class SieveCompat {
      * With Ex Deorum loaded this removes its mesh crafting recipes and switches its sieve
      * recipes from Ex Deorum mesh items to GrittyCraft mesh tiers.
      */
-    public static List<RecipeHolder<?>> transformRecipes(List<RecipeHolder<?>> recipes) {
+    public static List<RecipeHolder<?>> transformRecipes(List<RecipeHolder<?>> recipes,
+                                                         net.minecraft.core.RegistryAccess registries) {
         if (CompatHooks.exDeorum()) {
-            return ExDeorumSieveCompat.filterAndRewrite(recipes);
+            return ExDeorumSieveCompat.filterAndRewrite(recipes, registries);
         }
         return recipes;
     }

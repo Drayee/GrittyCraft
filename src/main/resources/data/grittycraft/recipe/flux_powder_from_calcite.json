@@ -1,0 +1,17 @@
+{
+    "type":  "grittycraft:workbench_shapeless",
+    "category":  "misc",
+    "tier":  1,
+    "time":  60,
+    "hunger":  0.4,
+    "tool":  "grittycraft:tools/hammer",
+    "ingredients":  [
+                        {
+                            "item":  "grittycraft:calcite_shard"
+                        }
+                    ],
+    "result":  {
+                   "id":  "grittycraft:flux_powder",
+                   "count":  2
+               }
+}

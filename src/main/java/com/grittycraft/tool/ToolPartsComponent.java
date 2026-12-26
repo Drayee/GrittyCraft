@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 public record ToolPartsComponent(ResourceLocation head, ResourceLocation handle, ResourceLocation binding) {
     public static final ToolPartsComponent DEFAULT = new ToolPartsComponent(
             ToolMaterials.FLINT_ID,
-            ToolMaterials.BRANCH_ID,
+            ToolMaterials.SOFT_BRANCH_ID,
             ToolMaterials.GRASS_ROPE_ID
     );
 

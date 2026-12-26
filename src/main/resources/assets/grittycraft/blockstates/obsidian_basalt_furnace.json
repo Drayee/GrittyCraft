@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
       "model": "grittycraft:block/obsidian_basalt_furnace"
+    },
+    "lit=true": {
+      "model": "grittycraft:block/obsidian_basalt_furnace_lit"
     }
   }
 }

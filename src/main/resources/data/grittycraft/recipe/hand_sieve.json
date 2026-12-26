@@ -2,14 +2,14 @@
   "type": "grittycraft:workbench_shapeless",
   "category": "misc",
   "tier": 1,
-  "time": 80,
+  "time": 300,
   "hunger": 0.5,
   "ingredients": [
     {
       "tag": "minecraft:planks"
     },
     {
-      "item": "grittycraft:branch"
+      "item": "grittycraft:soft_branch"
     },
     {
       "tag": "grittycraft:ropes"

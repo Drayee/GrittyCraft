@@ -1,0 +1,25 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  140,
+    "hunger":  1,
+    "tool":  "grittycraft:tools/chisel",
+    "pattern":  [
+                    "RGR",
+                    "G G",
+                    "RRR"
+                ],
+    "key":  {
+                "R":  {
+                          "item":  "grittycraft:refractory_brick"
+                      },
+                "G":  {
+                          "item":  "minecraft:glass"
+                      }
+            },
+    "result":  {
+                   "id":  "grittycraft:molten_tank",
+                   "count":  1
+               }
+}

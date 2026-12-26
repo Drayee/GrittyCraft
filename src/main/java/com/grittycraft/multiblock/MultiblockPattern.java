@@ -73,8 +73,44 @@ public final class MultiblockPattern {
         return this.id;
     }
 
+    public int width() {
+        return this.width;
+    }
+
+    public int depth() {
+        return this.depth;
+    }
+
+    public int height() {
+        return this.height;
+    }
+
+    public int controllerX() {
+        return this.controllerX;
+    }
+
+    public int controllerY() {
+        return this.controllerY;
+    }
+
+    public int controllerZ() {
+        return this.controllerZ;
+    }
+
+    public BlockPos worldPosFor(BlockPos controllerPos, Direction facing, int lx, int ly, int lz) {
+        Direction right = facing.getClockWise();
+        Direction back = facing.getOpposite();
+        int dx = lx - this.controllerX;
+        int dy = ly - this.controllerY;
+        int dz = lz - this.controllerZ;
+        return controllerPos.relative(right, dx).relative(back, dz).above(dy);
+    }
+
     public String dimensionsLabel() {
         return this.width + "×" + this.depth + "×" + this.height;
+    }
+
+    public record MemberCell(BlockPos pos, int lx, int ly, int lz) {
     }
 
     public record MatchResult(
@@ -82,7 +118,7 @@ public final class MultiblockPattern {
             Direction facing,
             BlockPos missingPos,
             String expectedHint,
-            List<BlockPos> members
+            List<MemberCell> members
     ) {
     }
 
@@ -90,7 +126,7 @@ public final class MultiblockPattern {
      * Checks the structure assuming the controller faces {@code facing}.
      */
     public MatchResult check(Level level, BlockPos controllerPos, Direction facing) {
-        List<BlockPos> members = new ArrayList<>();
+        List<MemberCell> members = new ArrayList<>();
         Direction right = facing.getClockWise();
         Direction back = facing.getOpposite();
 
@@ -111,7 +147,7 @@ public final class MultiblockPattern {
                         return new MatchResult(false, facing, worldPos, this.expectedNames.getOrDefault(ch, "?"), List.of());
                     }
                     if (!worldPos.equals(controllerPos)) {
-                        members.add(worldPos);
+                        members.add(new MemberCell(worldPos, x, y, z));
                     }
                 }
             }

@@ -1,0 +1,33 @@
+{
+    "type":  "grittycraft:workbench_shaped",
+    "category":  "misc",
+    "tier":  2,
+    "time":  140,
+    "hunger":  1,
+    "tool":  "grittycraft:tools/hammer",
+    "pattern":  [
+                    "  P",
+                    " P ",
+                    "S  "
+                ],
+    "key":  {
+                "S":  {
+                          "item":  "minecraft:stick"
+                      },
+                "P":  {
+                          "item":  "grittycraft:iron_plate"
+                      }
+            },
+    "extras":  [
+                   {
+                       "count":  1,
+                       "ingredient":  {
+                                          "tag":  "grittycraft:glues"
+                                      }
+                   }
+               ],
+    "result":  {
+                   "id":  "grittycraft:metal_file",
+                   "count":  1
+               }
+}
